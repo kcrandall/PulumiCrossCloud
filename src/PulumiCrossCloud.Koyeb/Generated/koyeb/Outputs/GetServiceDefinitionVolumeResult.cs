@@ -13,18 +13,18 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionVolumeResult
     {
-        public readonly string Id;
-        public readonly string Path;
-        public readonly double ReplicaIndex;
+        public readonly string? Id;
+        public readonly string? Path;
+        public readonly double? ReplicaIndex;
         public readonly ImmutableArray<string> Scopes;
 
         [OutputConstructor]
         private GetServiceDefinitionVolumeResult(
-            string id,
+            string? id,
 
-            string path,
+            string? path,
 
-            double replicaIndex,
+            double? replicaIndex,
 
             ImmutableArray<string> scopes)
         {

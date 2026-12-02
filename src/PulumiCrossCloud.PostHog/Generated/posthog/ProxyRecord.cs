@@ -37,7 +37,7 @@ namespace Pulumi.Posthog
         public Output<string> Message { get; private set; } = null!;
 
         /// <summary>
-        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
         /// </summary>
         [Output("organizationId")]
         public Output<string> OrganizationId { get; private set; } = null!;
@@ -49,7 +49,7 @@ namespace Pulumi.Posthog
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The PostHog-managed CNAME target that your DNS record must point to.
+        /// The PostHog-managed CNAME target that your DNS record must point to. Normalised without a trailing dot, ready to use as DNS record content. If your DNS provider requires the DNS-canonical dotted form (e.g. `hashicorp/dns`), append it yourself: `"${posthog_proxy_record.example.target_cname}."`.
         /// </summary>
         [Output("targetCname")]
         public Output<string> TargetCname { get; private set; } = null!;
@@ -113,7 +113,7 @@ namespace Pulumi.Posthog
         public Input<string> Domain { get; set; } = null!;
 
         /// <summary>
-        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
         /// </summary>
         [Input("organizationId")]
         public Input<string>? OrganizationId { get; set; }
@@ -151,7 +151,7 @@ namespace Pulumi.Posthog
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
         /// </summary>
         [Input("organizationId")]
         public Input<string>? OrganizationId { get; set; }
@@ -163,7 +163,7 @@ namespace Pulumi.Posthog
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The PostHog-managed CNAME target that your DNS record must point to.
+        /// The PostHog-managed CNAME target that your DNS record must point to. Normalised without a trailing dot, ready to use as DNS record content. If your DNS provider requires the DNS-canonical dotted form (e.g. `hashicorp/dns`), append it yourself: `"${posthog_proxy_record.example.target_cname}."`.
         /// </summary>
         [Input("targetCname")]
         public Input<string>? TargetCname { get; set; }

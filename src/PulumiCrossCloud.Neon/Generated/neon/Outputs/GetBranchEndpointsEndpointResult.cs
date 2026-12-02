@@ -14,18 +14,38 @@ namespace Pulumi.Neon.Outputs
     public sealed class GetBranchEndpointsEndpointResult
     {
         /// <summary>
+        /// Maximal value of the compute autoscaling limit.
+        /// </summary>
+        public readonly double AutoscalingLimitMaxCu;
+        /// <summary>
+        /// Minimal value of the compute autoscaling limit.
+        /// </summary>
+        public readonly double AutoscalingLimitMinCu;
+        /// <summary>
         /// Endpoint URI.
         /// </summary>
         public readonly string Host;
         /// <summary>
+        /// Endpoint URI for connection pooling.
+        /// </summary>
+        public readonly string HostPooling;
+        /// <summary>
         /// Endpoint ID.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Compute name.
+        /// </summary>
+        public readonly string Name;
         public readonly string ProxyHost;
         /// <summary>
         /// Deployment region: https://neon.tech/docs/introduction/regions
         /// </summary>
         public readonly string RegionId;
+        /// <summary>
+        /// Duration of inactivity in seconds after which the compute endpoint is automatically suspended.
+        /// </summary>
+        public readonly double SuspendTimeoutSeconds;
         /// <summary>
         /// Access type.
         /// </summary>
@@ -33,20 +53,35 @@ namespace Pulumi.Neon.Outputs
 
         [OutputConstructor]
         private GetBranchEndpointsEndpointResult(
+            double autoscalingLimitMaxCu,
+
+            double autoscalingLimitMinCu,
+
             string host,
 
+            string hostPooling,
+
             string id,
+
+            string name,
 
             string proxyHost,
 
             string regionId,
 
+            double suspendTimeoutSeconds,
+
             string type)
         {
+            AutoscalingLimitMaxCu = autoscalingLimitMaxCu;
+            AutoscalingLimitMinCu = autoscalingLimitMinCu;
             Host = host;
+            HostPooling = hostPooling;
             Id = id;
+            Name = name;
             ProxyHost = proxyHost;
             RegionId = regionId;
+            SuspendTimeoutSeconds = suspendTimeoutSeconds;
             Type = type;
         }
     }

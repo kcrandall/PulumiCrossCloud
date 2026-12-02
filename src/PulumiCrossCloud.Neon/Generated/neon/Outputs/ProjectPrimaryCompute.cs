@@ -11,16 +11,26 @@ namespace Pulumi.Neon.Outputs
 {
 
     [OutputType]
-    public sealed class ProjectDefaultEndpointSettings
+    public sealed class ProjectPrimaryCompute
     {
+        /// <summary>
+        /// Maximal value of the autoscaling limit for the primary project compute.
+        /// </summary>
         public readonly double? AutoscalingLimitMaxCu;
+        /// <summary>
+        /// Minimal value of the autoscaling limit for the primary project compute.
+        /// </summary>
         public readonly double? AutoscalingLimitMinCu;
         /// <summary>
         /// Endpoint ID.
         /// </summary>
         public readonly string? Id;
         /// <summary>
-        /// Duration of inactivity in seconds after which the compute endpoint is automatically suspended.
+        /// Compute name.
+        /// </summary>
+        public readonly string? Name;
+        /// <summary>
+        /// Duration of inactivity in seconds after which the default compute endpoint is automatically suspended.
         /// The value 0 means use the global default.
         /// The value -1 means never suspend. The default value is 300 seconds (5 minutes).
         /// The maximum value is 604800 seconds (1 week)
@@ -28,18 +38,21 @@ namespace Pulumi.Neon.Outputs
         public readonly double? SuspendTimeoutSeconds;
 
         [OutputConstructor]
-        private ProjectDefaultEndpointSettings(
+        private ProjectPrimaryCompute(
             double? autoscalingLimitMaxCu,
 
             double? autoscalingLimitMinCu,
 
             string? id,
 
+            string? name,
+
             double? suspendTimeoutSeconds)
         {
             AutoscalingLimitMaxCu = autoscalingLimitMaxCu;
             AutoscalingLimitMinCu = autoscalingLimitMinCu;
             Id = id;
+            Name = name;
             SuspendTimeoutSeconds = suspendTimeoutSeconds;
         }
     }

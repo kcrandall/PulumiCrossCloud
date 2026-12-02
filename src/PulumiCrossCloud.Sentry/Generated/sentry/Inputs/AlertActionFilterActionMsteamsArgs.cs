@@ -30,6 +30,12 @@ namespace Pulumi.Sentry.Inputs
         [Input("teamId", required: true)]
         public Input<string> TeamId { get; set; } = null!;
 
+        /// <summary>
+        /// The Microsoft Teams team's underlying thread ID, as resolved and returned by Sentry (e.g. `19:xxxxxxxx@thread.tacv2`). Sentry resolves &lt;span pulumi-lang-nodejs="`teamId`" pulumi-lang-dotnet="`TeamId`" pulumi-lang-go="`teamId`" pulumi-lang-python="`team_id`" pulumi-lang-yaml="`teamId`" pulumi-lang-java="`teamId`" pulumi-lang-hcl="`team_id`"&gt;`teamId`&lt;/span&gt; into this value server-side.
+        /// </summary>
+        [Input("teamThreadId")]
+        public Input<string>? TeamThreadId { get; set; }
+
         public AlertActionFilterActionMsteamsArgs()
         {
         }

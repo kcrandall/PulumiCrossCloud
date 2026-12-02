@@ -8,7 +8,7 @@
   <ItemGroup>
     <PackageReference Include="OpenTelemetry.Api" Version="1.20.1" />
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
-    <PackageReference Include="Pulumi" Version="3.116.1" />
+    <PackageReference Include="Pulumi" Version="3.121.0" />
     <PackageReference Include="Pulumi.Command" Version="1.2.1" />
     <PackageReference Include="Pulumi.Docker" Version="5.2.0" />
     <PackageReference Include="Pulumi.DockerBuild" Version="0.0.22" />

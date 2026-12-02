@@ -39,7 +39,7 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Timestamp horizon for the data to be present in the new branch.
-        /// **Note**: it's defined as Unix epoch.'
+        /// **Note**: it's defined as Unix epoch.
         /// </summary>
         [Output("parentTimestamp")]
         public Output<double> ParentTimestamp { get; private set; } = null!;
@@ -124,7 +124,7 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Timestamp horizon for the data to be present in the new branch.
-        /// **Note**: it's defined as Unix epoch.'
+        /// **Note**: it's defined as Unix epoch.
         /// </summary>
         [Input("parentTimestamp")]
         public Input<double>? ParentTimestamp { get; set; }
@@ -177,7 +177,7 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Timestamp horizon for the data to be present in the new branch.
-        /// **Note**: it's defined as Unix epoch.'
+        /// **Note**: it's defined as Unix epoch.
         /// </summary>
         [Input("parentTimestamp")]
         public Input<double>? ParentTimestamp { get; set; }

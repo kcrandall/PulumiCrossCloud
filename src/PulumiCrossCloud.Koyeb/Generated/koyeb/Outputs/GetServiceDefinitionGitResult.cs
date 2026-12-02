@@ -13,26 +13,26 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionGitResult
     {
-        public readonly string Branch;
+        public readonly string? Branch;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionGitBuildpackResult> Buildpacks;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionGitDockerfileResult> Dockerfiles;
-        public readonly bool NoDeployOnPush;
-        public readonly string Repository;
-        public readonly string Workdir;
+        public readonly bool? NoDeployOnPush;
+        public readonly string? Repository;
+        public readonly string? Workdir;
 
         [OutputConstructor]
         private GetServiceDefinitionGitResult(
-            string branch,
+            string? branch,
 
             ImmutableArray<Outputs.GetServiceDefinitionGitBuildpackResult> buildpacks,
 
             ImmutableArray<Outputs.GetServiceDefinitionGitDockerfileResult> dockerfiles,
 
-            bool noDeployOnPush,
+            bool? noDeployOnPush,
 
-            string repository,
+            string? repository,
 
-            string workdir)
+            string? workdir)
         {
             Branch = branch;
             Buildpacks = buildpacks;

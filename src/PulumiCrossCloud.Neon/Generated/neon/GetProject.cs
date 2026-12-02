@@ -15,10 +15,10 @@ namespace Pulumi.Neon
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetProjectResult>("neon:index/getProject:getProject", args ?? new GetProjectArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetProjectResult> Invoke(GetProjectInvokeArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetProjectResult>("neon:index/getProject:getProject", args ?? new GetProjectInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetProjectResult>("neon:index/getProject:getProject", args ?? new GetProjectInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetProjectResult> Invoke(GetProjectInvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetProjectResult>("neon:index/getProject:getProject", args ?? new GetProjectInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetProjectResult>("neon:index/getProject:getProject", args ?? new GetProjectInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
     }
 
 
@@ -49,7 +49,9 @@ namespace Pulumi.Neon
     public sealed class GetProjectResult
     {
         public readonly string ConnectionUri;
+        public readonly string ConnectionUriPooler;
         public readonly string DatabaseHost;
+        public readonly string DatabaseHostPooler;
         public readonly string DatabaseName;
         public readonly string DatabasePassword;
         public readonly string DatabaseUser;
@@ -61,7 +63,11 @@ namespace Pulumi.Neon
         private GetProjectResult(
             string connectionUri,
 
+            string connectionUriPooler,
+
             string databaseHost,
+
+            string databaseHostPooler,
 
             string databaseName,
 
@@ -76,7 +82,9 @@ namespace Pulumi.Neon
             string name)
         {
             ConnectionUri = connectionUri;
+            ConnectionUriPooler = connectionUriPooler;
             DatabaseHost = databaseHost;
+            DatabaseHostPooler = databaseHostPooler;
             DatabaseName = databaseName;
             DatabasePassword = databasePassword;
             DatabaseUser = databaseUser;

@@ -67,12 +67,12 @@ namespace Pulumi.Fly
         {
             return new global::Pulumi.RegisterPackageRequest(
                 name: "terraform-provider",
-                version: "1.1.3",
+                version: "1.1.4",
                 downloadUrl: "",
                 parameterization: new global::Pulumi.RegisterPackageRequest.PackageParameterization(
                     name: "fly",
-                    version: "0.2.3",
-                    value: global::System.Convert.FromBase64String("eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL3N0YXRlZ3JhcGgvZmx5IiwidmVyc2lvbiI6IjAuMi4zIn19")));
+                    version: "0.2.4",
+                    value: global::System.Convert.FromBase64String("eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL3N0YXRlZ3JhcGgvZmx5IiwidmVyc2lvbiI6IjAuMi40In19")));
         }
 
         private readonly static string version;

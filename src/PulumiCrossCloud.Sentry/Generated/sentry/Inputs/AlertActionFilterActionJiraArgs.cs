@@ -12,6 +12,30 @@ namespace Pulumi.Sentry.Inputs
 
     public sealed class AlertActionFilterActionJiraArgs : global::Pulumi.ResourceArgs
     {
+        [Input("additionalFields")]
+        private InputMap<string>? _additionalFields;
+
+        /// <summary>
+        /// Additional Jira fields to set on the created issue, keyed by Jira field ID (e.g. &lt;span pulumi-lang-nodejs="`customfield10101`" pulumi-lang-dotnet="`Customfield10101`" pulumi-lang-go="`customfield10101`" pulumi-lang-python="`customfield_10101`" pulumi-lang-yaml="`customfield10101`" pulumi-lang-java="`customfield10101`" pulumi-lang-hcl="`customfield_10101`"&gt;`customfield10101`&lt;/span&gt;). Use this for custom fields and any built-in field not exposed above. Sentry's API converts camelCase keys to&lt;span pulumi-lang-nodejs=" snakeCase " pulumi-lang-dotnet=" SnakeCase " pulumi-lang-go=" snakeCase " pulumi-lang-python=" snake_case " pulumi-lang-yaml=" snakeCase " pulumi-lang-java=" snakeCase " pulumi-lang-hcl=" snake_case "&gt; snakeCase &lt;/span&gt;on write, which corrupts them, so camelCase field IDs must be written all-lowercase: use &lt;span pulumi-lang-nodejs="`fixversions`" pulumi-lang-dotnet="`Fixversions`" pulumi-lang-go="`fixversions`" pulumi-lang-python="`fixversions`" pulumi-lang-yaml="`fixversions`" pulumi-lang-java="`fixversions`" pulumi-lang-hcl="`fixversions`"&gt;`fixversions`&lt;/span&gt;, not `fixVersions`. Jira matches field IDs case-insensitively, so the lowercase spelling resolves to the same field.
+        /// </summary>
+        public InputMap<string> AdditionalFields
+        {
+            get => _additionalFields ?? (_additionalFields = new InputMap<string>());
+            set => _additionalFields = value;
+        }
+
+        [Input("components")]
+        private InputList<string>? _components;
+
+        /// <summary>
+        /// The IDs of the Jira components to assign to the issue, used for triage routing. These are component IDs, not names.
+        /// </summary>
+        public InputList<string> Components
+        {
+            get => _components ?? (_components = new InputList<string>());
+            set => _components = value;
+        }
+
         /// <summary>
         /// The ID of the Jira integration.
         /// </summary>
@@ -25,10 +49,28 @@ namespace Pulumi.Sentry.Inputs
         public Input<string> IssueType { get; set; } = null!;
 
         /// <summary>
+        /// A comma-separated list of labels to add to the issue (e.g. `oncall,triage`). Note: unlike the &lt;span pulumi-lang-nodejs="`github`" pulumi-lang-dotnet="`Github`" pulumi-lang-go="`github`" pulumi-lang-python="`github`" pulumi-lang-yaml="`github`" pulumi-lang-java="`github`" pulumi-lang-hcl="`github`"&gt;`github`&lt;/span&gt; action's &lt;span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`"&gt;`labels`&lt;/span&gt;, Jira expects a single comma-separated string rather than a list.
+        /// </summary>
+        [Input("labels")]
+        public Input<string>? Labels { get; set; }
+
+        /// <summary>
+        /// The ID of the priority to set on the issue. This is a priority ID, not a name.
+        /// </summary>
+        [Input("priority")]
+        public Input<string>? Priority { get; set; }
+
+        /// <summary>
         /// The ID of the Jira project.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
+
+        /// <summary>
+        /// The Jira account ID of the user to set as the reporter of the issue. Useful for attributing automated tickets to a service account.
+        /// </summary>
+        [Input("reporter")]
+        public Input<string>? Reporter { get; set; }
 
         public AlertActionFilterActionJiraArgs()
         {

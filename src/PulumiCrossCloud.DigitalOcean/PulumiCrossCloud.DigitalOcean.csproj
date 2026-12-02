@@ -4,7 +4,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Pulumi.DigitalOcean" Version="4.84.1" />
+    <PackageReference Include="Pulumi.DigitalOcean" Version="4.86.0" />
   </ItemGroup>
 
   <PropertyGroup>

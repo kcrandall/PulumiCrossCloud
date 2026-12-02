@@ -19,6 +19,7 @@ public sealed class FlyContainerRegistry : ComponentResource, IContainerRegistry
     public Output<string> Arn => RegistryUrlOutput;
     public Resource Resource => this;
     public CloudProvider Provider => CloudProvider.Fly;
+    public bool IsRepositoryScoped => true;
     public Output<string> RegistryUrlOutput => Output.Create(_registryUrl);
 
     public InputList<RegistryArgs> GetDockerBuildRegistryConfig() => [];

@@ -13,26 +13,26 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionHealthCheckResult
     {
-        public readonly double GracePeriod;
+        public readonly double? GracePeriod;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionHealthCheckHttpResult> Https;
-        public readonly double Interval;
-        public readonly double RestartLimit;
+        public readonly double? Interval;
+        public readonly double? RestartLimit;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionHealthCheckTcpResult> Tcps;
-        public readonly double Timeout;
+        public readonly double? Timeout;
 
         [OutputConstructor]
         private GetServiceDefinitionHealthCheckResult(
-            double gracePeriod,
+            double? gracePeriod,
 
             ImmutableArray<Outputs.GetServiceDefinitionHealthCheckHttpResult> https,
 
-            double interval,
+            double? interval,
 
-            double restartLimit,
+            double? restartLimit,
 
             ImmutableArray<Outputs.GetServiceDefinitionHealthCheckTcpResult> tcps,
 
-            double timeout)
+            double? timeout)
         {
             GracePeriod = gracePeriod;
             Https = https;

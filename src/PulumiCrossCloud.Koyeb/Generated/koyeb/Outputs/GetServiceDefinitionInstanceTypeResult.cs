@@ -14,13 +14,13 @@ namespace Pulumi.Koyeb.Outputs
     public sealed class GetServiceDefinitionInstanceTypeResult
     {
         public readonly ImmutableArray<string> Scopes;
-        public readonly string Type;
+        public readonly string? Type;
 
         [OutputConstructor]
         private GetServiceDefinitionInstanceTypeResult(
             ImmutableArray<string> scopes,
 
-            string type)
+            string? type)
         {
             Scopes = scopes;
             Type = type;

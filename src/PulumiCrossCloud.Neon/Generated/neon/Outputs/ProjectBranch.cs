@@ -14,7 +14,7 @@ namespace Pulumi.Neon.Outputs
     public sealed class ProjectBranch
     {
         /// <summary>
-        /// The name of the default database provisioned upon creation of new project. It's owned by the default role (&lt;span pulumi-lang-nodejs="`roleName`" pulumi-lang-dotnet="`RoleName`" pulumi-lang-go="`roleName`" pulumi-lang-python="`role_name`" pulumi-lang-yaml="`roleName`" pulumi-lang-java="`roleName`"&gt;`role_name`&lt;/span&gt;).
+        /// The name of the default database provisioned upon creation of new project. It's owned by the default role (&lt;span pulumi-lang-nodejs="`roleName`" pulumi-lang-dotnet="`RoleName`" pulumi-lang-go="`roleName`" pulumi-lang-python="`role_name`" pulumi-lang-yaml="`roleName`" pulumi-lang-java="`roleName`" pulumi-lang-hcl="`role_name`"&gt;`roleName`&lt;/span&gt;).
         /// If not specified, the default database name will be used.
         /// </summary>
         public readonly string? DatabaseName;
@@ -23,7 +23,7 @@ namespace Pulumi.Neon.Outputs
         /// </summary>
         public readonly string? Id;
         /// <summary>
-        /// The name of the default branch provisioned upon creation of new project. 
+        /// The name of the default branch provisioned upon creation of new project.
         /// If not specified, the default branch name will be used.
         /// </summary>
         public readonly string? Name;

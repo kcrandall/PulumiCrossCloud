@@ -693,6 +693,7 @@ public class AwsFargateComputeTests
                 {
                     Backend = AwsFargateBackend.Eks,
                     ClusterName = "shared-eks",
+                    EksExecAuth = new() { Profile = "ops", RoleArn = "runtime-role" },
                     SubnetIds = ["subnet-a", "subnet-b"],
                     EksCreateNamespace = false,
                 }
@@ -703,7 +704,29 @@ public class AwsFargateComputeTests
         var provider = Assert.Single(mocks.CreatedResources(KubernetesProviderType));
         var kubeconfig = Assert.IsType<string>(provider.Inputs["kubeconfig"]);
         Assert.Contains("\"command\":\"aws\"", kubeconfig, StringComparison.Ordinal);
-        Assert.Contains("get-token", kubeconfig, StringComparison.Ordinal);
+        using var config = JsonDocument.Parse(kubeconfig);
+        var exec = config
+            .RootElement.GetProperty("users")[0]
+            .GetProperty("user")
+            .GetProperty("exec");
+        Assert.Equal(
+            new[]
+            {
+                "eks",
+                "get-token",
+                "--cluster-name",
+                "shared-eks",
+                "--region",
+                "us-east-1",
+                "--output",
+                "json",
+                "--profile",
+                "ops",
+                "--role-arn",
+                "runtime-role",
+            },
+            exec.GetProperty("args").EnumerateArray().Select(arg => arg.GetString())
+        );
         Assert.Contains("us-east-1", kubeconfig, StringComparison.Ordinal);
         Assert.DoesNotContain("\"token\":", kubeconfig, StringComparison.Ordinal);
     }

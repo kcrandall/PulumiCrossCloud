@@ -13,10 +13,10 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionScalingTargetRequestsPerSecondResult
     {
-        public readonly double Value;
+        public readonly double? Value;
 
         [OutputConstructor]
-        private GetServiceDefinitionScalingTargetRequestsPerSecondResult(double value)
+        private GetServiceDefinitionScalingTargetRequestsPerSecondResult(double? value)
         {
             Value = value;
         }

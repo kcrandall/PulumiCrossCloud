@@ -13,17 +13,17 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionGitBuildpackResult
     {
-        public readonly string BuildCommand;
-        public readonly bool Privileged;
-        public readonly string RunCommand;
+        public readonly string? BuildCommand;
+        public readonly bool? Privileged;
+        public readonly string? RunCommand;
 
         [OutputConstructor]
         private GetServiceDefinitionGitBuildpackResult(
-            string buildCommand,
+            string? buildCommand,
 
-            bool privileged,
+            bool? privileged,
 
-            string runCommand)
+            string? runCommand)
         {
             BuildCommand = buildCommand;
             Privileged = privileged;

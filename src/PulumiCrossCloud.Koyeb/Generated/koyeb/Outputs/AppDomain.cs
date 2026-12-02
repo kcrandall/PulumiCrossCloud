@@ -13,47 +13,47 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class AppDomain
     {
-        public readonly string AppName;
-        public readonly string CreatedAt;
-        public readonly string DeploymentGroup;
-        public readonly string Id;
-        public readonly string IntendedCname;
-        public readonly string Messages;
-        public readonly string Name;
-        public readonly string OrganizationId;
-        public readonly string Status;
-        public readonly string Type;
-        public readonly string UpdatedAt;
-        public readonly string VerifiedAt;
-        public readonly string Version;
+        public readonly string? AppName;
+        public readonly string? CreatedAt;
+        public readonly string? DeploymentGroup;
+        public readonly string? Id;
+        public readonly string? IntendedCname;
+        public readonly string? Messages;
+        public readonly string? Name;
+        public readonly string? OrganizationId;
+        public readonly string? Status;
+        public readonly string? Type;
+        public readonly string? UpdatedAt;
+        public readonly string? VerifiedAt;
+        public readonly string? Version;
 
         [OutputConstructor]
         private AppDomain(
-            string appName,
+            string? appName,
 
-            string createdAt,
+            string? createdAt,
 
-            string deploymentGroup,
+            string? deploymentGroup,
 
-            string id,
+            string? id,
 
-            string intendedCname,
+            string? intendedCname,
 
-            string messages,
+            string? messages,
 
-            string name,
+            string? name,
 
-            string organizationId,
+            string? organizationId,
 
-            string status,
+            string? status,
 
-            string type,
+            string? type,
 
-            string updatedAt,
+            string? updatedAt,
 
-            string verifiedAt,
+            string? verifiedAt,
 
-            string version)
+            string? version)
         {
             AppName = appName;
             CreatedAt = createdAt;

@@ -65,6 +65,7 @@ namespace Pulumi.Sentry
         public readonly string Name;
         public readonly string Organization;
         public readonly string ProviderKey;
+        public readonly string RawJson;
 
         [OutputConstructor]
         private GetOrganizationIntegrationResult(
@@ -76,13 +77,16 @@ namespace Pulumi.Sentry
 
             string organization,
 
-            string providerKey)
+            string providerKey,
+
+            string rawJson)
         {
             Id = id;
             InternalId = internalId;
             Name = name;
             Organization = organization;
             ProviderKey = providerKey;
+            RawJson = rawJson;
         }
     }
 }

@@ -30,11 +30,21 @@ namespace Pulumi.Sentry.Inputs
         [Input("scrapeJavascript")]
         public Input<bool>? ScrapeJavascript { get; set; }
 
+        [Input("securityToken")]
+        private Input<string>? _securityToken;
+
         /// <summary>
         /// Security Token. Outbound requests matching Allowed Domains will have the header "{security_token_header}: {security_token}" appended.
         /// </summary>
-        [Input("securityToken")]
-        public Input<string>? SecurityToken { get; set; }
+        public Input<string>? SecurityToken
+        {
+            get => _securityToken;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _securityToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// Security Token Header. Outbound requests matching Allowed Domains will have the header "{security_token_header}: {security_token}" appended.

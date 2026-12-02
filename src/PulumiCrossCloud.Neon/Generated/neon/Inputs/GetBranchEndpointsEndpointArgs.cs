@@ -13,16 +13,40 @@ namespace Pulumi.Neon.Inputs
     public sealed class GetBranchEndpointsEndpointInputArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Maximal value of the compute autoscaling limit.
+        /// </summary>
+        [Input("autoscalingLimitMaxCu", required: true)]
+        public Input<double> AutoscalingLimitMaxCu { get; set; } = null!;
+
+        /// <summary>
+        /// Minimal value of the compute autoscaling limit.
+        /// </summary>
+        [Input("autoscalingLimitMinCu", required: true)]
+        public Input<double> AutoscalingLimitMinCu { get; set; } = null!;
+
+        /// <summary>
         /// Endpoint URI.
         /// </summary>
         [Input("host", required: true)]
         public Input<string> Host { get; set; } = null!;
 
         /// <summary>
+        /// Endpoint URI for connection pooling.
+        /// </summary>
+        [Input("hostPooling", required: true)]
+        public Input<string> HostPooling { get; set; } = null!;
+
+        /// <summary>
         /// Endpoint ID.
         /// </summary>
         [Input("id", required: true)]
         public Input<string> Id { get; set; } = null!;
+
+        /// <summary>
+        /// Compute name.
+        /// </summary>
+        [Input("name", required: true)]
+        public Input<string> Name { get; set; } = null!;
 
         [Input("proxyHost", required: true)]
         public Input<string> ProxyHost { get; set; } = null!;
@@ -32,6 +56,12 @@ namespace Pulumi.Neon.Inputs
         /// </summary>
         [Input("regionId", required: true)]
         public Input<string> RegionId { get; set; } = null!;
+
+        /// <summary>
+        /// Duration of inactivity in seconds after which the compute endpoint is automatically suspended.
+        /// </summary>
+        [Input("suspendTimeoutSeconds", required: true)]
+        public Input<double> SuspendTimeoutSeconds { get; set; } = null!;
 
         /// <summary>
         /// Access type.

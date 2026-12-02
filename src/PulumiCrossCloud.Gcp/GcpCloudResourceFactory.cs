@@ -1,16 +1,86 @@
+using System.Collections.Immutable;
 using Pulumi;
 using PulumiCrossCloud.Core;
+using Compute = global::Pulumi.Gcp.Compute;
 
 namespace PulumiCrossCloud.Gcp;
 
-public class GcpCloudResourceFactory : CloudResourceFactory
+public class GcpCloudResourceFactory
+    : CloudResourceFactory,
+        IFixedMachineFactory<Compute.InstanceArgs>,
+        IKubernetesClusterFactory<Pulumi.Gcp.Container.ClusterArgs>
 {
     private readonly Pulumi.Gcp.Provider? _gcpProvider;
+
+    /// <summary>Make the Kubernetes auth plugin use Application Default Credentials on the deployment runner.</summary>
+    public bool UseApplicationDefaultCredentialsForKubernetes { get; init; }
 
     public GcpCloudResourceFactory(Pulumi.Gcp.Provider? provider = null)
         : base(CloudProvider.GCP)
     {
         _gcpProvider = provider;
+    }
+
+    IKubernetesCluster IKubernetesClusterFactory<Pulumi.Gcp.Container.ClusterArgs>.CreateKubernetesCluster(string name, Pulumi.Gcp.Container.ClusterArgs args, CustomResourceOptions? options)
+        => CreateKubernetesCluster(name, args, options);
+
+    /// <inheritdoc cref="IKubernetesClusterFactory{TArgs}.CreateKubernetesCluster"/>
+    public GcpKubernetesCluster CreateKubernetesCluster(
+        string name,
+        Pulumi.Gcp.Container.ClusterArgs args,
+        CustomResourceOptions? options = null
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _gcpProvider },
+            options
+        );
+        return new GcpKubernetesCluster(
+            name,
+            new Pulumi.Gcp.Container.Cluster(name, args, resourceOptions),
+            UseApplicationDefaultCredentialsForKubernetes
+        );
+    }
+
+    /// <summary>Creates an individually managed Instance with its native provider arguments.</summary>
+    public IFixedMachine CreateMachine(
+        string name,
+        Compute.InstanceArgs args,
+        CustomResourceOptions? options = null
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _gcpProvider },
+            options
+        );
+        return new FixedMachine(name, new Compute.Instance(name, args, resourceOptions));
+    }
+
+    private sealed class FixedMachine(string name, Compute.Instance machine) : IFixedMachine
+    {
+        public string Name => name;
+        public CloudProvider Provider => CloudProvider.GCP;
+        public Output<string> Arn => machine.Id;
+        public Output<ImmutableArray<string>> PublicAddresses { get; } =
+            machine.NetworkInterfaces.Apply(GetPublicAddresses);
+
+        private static ImmutableArray<string> GetPublicAddresses(
+            ImmutableArray<Compute.Outputs.InstanceNetworkInterface> interfaces
+        )
+        {
+            var addresses = ImmutableArray.CreateBuilder<string>();
+            foreach (var nic in interfaces.AsSpan())
+            {
+                foreach (var ipv4 in nic.AccessConfigs.AsSpan())
+                    if (!string.IsNullOrWhiteSpace(ipv4.NatIp))
+                        addresses.Add(ipv4.NatIp);
+
+                foreach (var ipv6 in nic.Ipv6AccessConfigs.AsSpan())
+                    if (!string.IsNullOrWhiteSpace(ipv6.ExternalIpv6))
+                        addresses.Add(ipv6.ExternalIpv6);
+            }
+            return addresses.ToImmutable();
+        }
     }
 
     public override ISecret CreateSecret(

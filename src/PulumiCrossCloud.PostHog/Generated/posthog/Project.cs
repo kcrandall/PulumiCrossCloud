@@ -25,7 +25,7 @@ namespace Pulumi.Posthog
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
         /// </summary>
         [Output("organizationId")]
         public Output<string> OrganizationId { get; private set; } = null!;
@@ -99,7 +99,7 @@ namespace Pulumi.Posthog
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
         /// </summary>
         [Input("organizationId")]
         public Input<string>? OrganizationId { get; set; }
@@ -141,7 +141,7 @@ namespace Pulumi.Posthog
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+        /// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
         /// </summary>
         [Input("organizationId")]
         public Input<string>? OrganizationId { get; set; }

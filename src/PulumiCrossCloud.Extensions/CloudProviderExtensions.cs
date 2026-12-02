@@ -16,6 +16,7 @@ public static class CloudProviderExtensions
             CloudProvider.GCP => "Google Cloud Platform",
             CloudProvider.Koyeb => "Koyeb",
             CloudProvider.Fly => "Fly.io",
+            CloudProvider.BetterStack => "Better Stack",
             CloudProvider.DigitalOcean => "DigitalOcean",
             _ => provider.ToString(),
         };
@@ -68,6 +69,7 @@ public static class CloudProviderExtensions
             CloudProvider.Koyeb => new[] { ComputeServiceType.KoyebService },
             CloudProvider.Fly => new[] { ComputeServiceType.FlyMachine },
             CloudProvider.DigitalOcean => new[] { ComputeServiceType.DigitalOceanAppPlatform },
+            CloudProvider.BetterStack => [ComputeServiceType.BetterStackKubernetes],
             _ => Enumerable.Empty<ComputeServiceType>(),
         };
     }
@@ -96,6 +98,7 @@ public static class CloudProviderExtensions
             CloudProvider.Koyeb => ComputeServiceType.KoyebService,
             CloudProvider.Fly => ComputeServiceType.FlyMachine,
             CloudProvider.DigitalOcean => ComputeServiceType.DigitalOceanAppPlatform,
+            CloudProvider.BetterStack => ComputeServiceType.BetterStackKubernetes,
             _ => throw new ArgumentException($"No default compute type for provider: {provider}"),
         };
     }
@@ -114,6 +117,7 @@ public static class CloudProviderExtensions
             CloudProvider.Koyeb => "koyeb://resource/id",
             CloudProvider.Fly => "fly://app/resource/id",
             CloudProvider.DigitalOcean => "do://resource/id",
+            CloudProvider.BetterStack => "Cloud resource ID or Kubernetes namespace/name",
             _ => "unknown",
         };
     }

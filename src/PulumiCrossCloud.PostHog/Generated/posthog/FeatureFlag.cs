@@ -19,6 +19,24 @@ namespace Pulumi.Posthog
         public Output<bool> Active { get; private set; } = null!;
 
         /// <summary>
+        /// Whether the flag is archived and hidden from the default flag list. Archived flags must have `active = false`. Unarchiving does not enable the flag. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Output("archived")]
+        public Output<bool> Archived { get; private set; } = null!;
+
+        /// <summary>
+        /// Identifier used to assign rollout buckets and variants: &lt;span pulumi-lang-nodejs="`distinctId`" pulumi-lang-dotnet="`DistinctId`" pulumi-lang-go="`distinctId`" pulumi-lang-python="`distinct_id`" pulumi-lang-yaml="`distinctId`" pulumi-lang-java="`distinctId`" pulumi-lang-hcl="`distinct_id`"&gt;`distinctId`&lt;/span&gt; (the API default) or &lt;span pulumi-lang-nodejs="`deviceId`" pulumi-lang-dotnet="`DeviceId`" pulumi-lang-go="`deviceId`" pulumi-lang-python="`device_id`" pulumi-lang-yaml="`deviceId`" pulumi-lang-java="`deviceId`" pulumi-lang-hcl="`device_id`"&gt;`deviceId`&lt;/span&gt;. Device bucketing cannot be combined with &lt;span pulumi-lang-nodejs="`ensureExperienceContinuity " pulumi-lang-dotnet="`EnsureExperienceContinuity " pulumi-lang-go="`ensureExperienceContinuity " pulumi-lang-python="`ensure_experience_continuity " pulumi-lang-yaml="`ensureExperienceContinuity " pulumi-lang-java="`ensureExperienceContinuity " pulumi-lang-hcl="`ensure_experience_continuity "&gt;`ensureExperienceContinuity &lt;/span&gt;= true`. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Output("bucketingIdentifier")]
+        public Output<string> BucketingIdentifier { get; private set; } = null!;
+
+        /// <summary>
+        /// Deprecated create-time option. PostHog no longer creates a saved usage dashboard when a flag is created, so &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt; is rejected for new flags instead of silently doing nothing. Omit this attribute for new configurations. Existing flags with this setting remain readable, and usage charts are available on the flag's Usage tab.
+        /// </summary>
+        [Output("createUsageDashboard")]
+        public Output<bool?> CreateUsageDashboard { get; private set; } = null!;
+
+        /// <summary>
         /// Whether the feature flag is soft-deleted. Terraform will restore soft-deleted flags on apply.
         /// </summary>
         [Output("deleted")]
@@ -31,16 +49,40 @@ namespace Pulumi.Posthog
         public Output<bool> EnsureExperienceContinuity { get; private set; } = null!;
 
         /// <summary>
+        /// Contexts in which the flag evaluates, such as &lt;span pulumi-lang-nodejs="`web`" pulumi-lang-dotnet="`Web`" pulumi-lang-go="`web`" pulumi-lang-python="`web`" pulumi-lang-yaml="`web`" pulumi-lang-java="`web`" pulumi-lang-hcl="`web`"&gt;`web`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`checkout`" pulumi-lang-dotnet="`Checkout`" pulumi-lang-go="`checkout`" pulumi-lang-python="`checkout`" pulumi-lang-yaml="`checkout`" pulumi-lang-java="`checkout`" pulumi-lang-hcl="`checkout`"&gt;`checkout`&lt;/span&gt;. Use lowercase names without surrounding whitespace (up to 50 names, each 1–255 characters). Matching contexts must also be configured in the SDK. Omit to preserve existing contexts, or set `[]` to clear them where project policy permits. PostHog applies contexts only when evaluation contexts are enabled for your organization; otherwise the apply fails with an error that says so.
+        /// </summary>
+        [Output("evaluationContexts")]
+        public Output<ImmutableArray<string>> EvaluationContexts { get; private set; } = null!;
+
+        /// <summary>
+        /// Where the flag is evaluated: &lt;span pulumi-lang-nodejs="`server`" pulumi-lang-dotnet="`Server`" pulumi-lang-go="`server`" pulumi-lang-python="`server`" pulumi-lang-yaml="`server`" pulumi-lang-java="`server`" pulumi-lang-hcl="`server`"&gt;`server`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`client`" pulumi-lang-dotnet="`Client`" pulumi-lang-go="`client`" pulumi-lang-python="`client`" pulumi-lang-yaml="`client`" pulumi-lang-java="`client`" pulumi-lang-hcl="`client`"&gt;`client`&lt;/span&gt;, or &lt;span pulumi-lang-nodejs="`all`" pulumi-lang-dotnet="`All`" pulumi-lang-go="`all`" pulumi-lang-python="`all`" pulumi-lang-yaml="`all`" pulumi-lang-java="`all`" pulumi-lang-hcl="`all`"&gt;`all`&lt;/span&gt;. PostHog defaults new flags to &lt;span pulumi-lang-nodejs="`all`" pulumi-lang-dotnet="`All`" pulumi-lang-go="`all`" pulumi-lang-python="`all`" pulumi-lang-yaml="`all`" pulumi-lang-java="`all`" pulumi-lang-hcl="`all`"&gt;`all`&lt;/span&gt;. When omitted, the existing runtime is preserved, including on import; updates leave it unknown until the API response so a saved plan cannot overwrite a newer remote value. This controls remote evaluation; it does not restrict server-side local evaluation.
+        /// </summary>
+        [Output("evaluationRuntime")]
+        public Output<string> EvaluationRuntime { get; private set; } = null!;
+
+        /// <summary>
         /// Feature Flag ID
         /// </summary>
         [Output("featureFlagId")]
         public Output<double> FeatureFlagId { get; private set; } = null!;
 
         /// <summary>
-        /// Feature flag filters as JSON
+        /// Feature flag filters as JSON. Compared semantically, so key ordering and whitespace differences from the PostHog API do not produce a diff. Fields present in the API response but absent from this config are kept in state so remote changes surface as drift — except the top-level keys listed in &lt;span pulumi-lang-nodejs="`ignoreFilterFields`" pulumi-lang-dotnet="`IgnoreFilterFields`" pulumi-lang-go="`ignoreFilterFields`" pulumi-lang-python="`ignore_filter_fields`" pulumi-lang-yaml="`ignoreFilterFields`" pulumi-lang-java="`ignoreFilterFields`" pulumi-lang-hcl="`ignore_filter_fields`"&gt;`ignoreFilterFields`&lt;/span&gt; and an undeclared &lt;span pulumi-lang-nodejs="`featureEnrollment`" pulumi-lang-dotnet="`FeatureEnrollment`" pulumi-lang-go="`featureEnrollment`" pulumi-lang-python="`feature_enrollment`" pulumi-lang-yaml="`featureEnrollment`" pulumi-lang-java="`featureEnrollment`" pulumi-lang-hcl="`feature_enrollment`"&gt;`featureEnrollment`&lt;/span&gt; marker owned by Early Access Features.
         /// </summary>
         [Output("filters")]
         public Output<string> Filters { get; private set; } = null!;
+
+        /// <summary>
+        /// Top-level keys inside &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt; that Terraform does not track for drift (state mirrors config for them, so changes made outside Terraform don't show as a diff). When unset, defaults to the keys other PostHog products wire into a flag — `[&lt;span pulumi-lang-nodejs=""featureEnrollment"" pulumi-lang-dotnet=""FeatureEnrollment"" pulumi-lang-go=""featureEnrollment"" pulumi-lang-python=""feature_enrollment"" pulumi-lang-yaml=""featureEnrollment"" pulumi-lang-java=""featureEnrollment"" pulumi-lang-hcl=""feature_enrollment""&gt;"featureEnrollment"&lt;/span&gt;, &lt;span pulumi-lang-nodejs=""superGroups"" pulumi-lang-dotnet=""SuperGroups"" pulumi-lang-go=""superGroups"" pulumi-lang-python=""super_groups"" pulumi-lang-yaml=""superGroups"" pulumi-lang-java=""superGroups"" pulumi-lang-hcl=""super_groups""&gt;"superGroups"&lt;/span&gt;, &lt;span pulumi-lang-nodejs=""holdoutGroups"" pulumi-lang-dotnet=""HoldoutGroups"" pulumi-lang-go=""holdoutGroups"" pulumi-lang-python=""holdout_groups"" pulumi-lang-yaml=""holdoutGroups"" pulumi-lang-java=""holdoutGroups"" pulumi-lang-hcl=""holdout_groups""&gt;"holdoutGroups"&lt;/span&gt;, "holdout"]` (Early Access Features and Experiments). Set to `[]` to track other filter keys, including Experiment wiring, or provide your own set to replace the default. &lt;span pulumi-lang-nodejs="`featureEnrollment`" pulumi-lang-dotnet="`FeatureEnrollment`" pulumi-lang-go="`featureEnrollment`" pulumi-lang-python="`feature_enrollment`" pulumi-lang-yaml="`featureEnrollment`" pulumi-lang-java="`featureEnrollment`" pulumi-lang-hcl="`feature_enrollment`"&gt;`featureEnrollment`&lt;/span&gt; is always ignored when absent from &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;: PostHog owns this marker while an Early Access Feature is linked and preserves it on flag updates, so Terraform cannot clear it by omission. A key you also declare inside &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt; is always tracked (explicit config wins over the ignore list).
+        /// </summary>
+        [Output("ignoreFilterFields")]
+        public Output<ImmutableArray<string>> IgnoreFilterFields { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether the flag delivers remote configuration. Payloads are configured through `filters.payloads`. On creation, PostHog defaults missing or zero rollout percentages to 100; when supplying filters, provide explicit nonzero group rollout percentages. A top-level &lt;span pulumi-lang-nodejs="`rolloutPercentage`" pulumi-lang-dotnet="`RolloutPercentage`" pulumi-lang-go="`rolloutPercentage`" pulumi-lang-python="`rollout_percentage`" pulumi-lang-yaml="`rolloutPercentage`" pulumi-lang-java="`rolloutPercentage`" pulumi-lang-hcl="`rollout_percentage`"&gt;`rolloutPercentage`&lt;/span&gt; must match the first group when both are configured. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Output("isRemoteConfiguration")]
+        public Output<bool> IsRemoteConfiguration { get; private set; } = null!;
 
         /// <summary>
         /// Feature flag key (unique identifier)
@@ -49,7 +91,7 @@ namespace Pulumi.Posthog
         public Output<string> Key { get; private set; } = null!;
 
         /// <summary>
-        /// Feature flag name/description (PostHog's UI labels this as 'Description'). The API does not expose a separate dedicated description field for feature flags.
+        /// Feature flag name/description (PostHog's UI labels this as 'Description'). The API does not expose a separate dedicated description field for feature flags. Empty strings are preserved. PostHog trims surrounding whitespace; Terraform retains the configured spelling when only that whitespace differs.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -61,13 +103,13 @@ namespace Pulumi.Posthog
         public Output<string> ProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// Rollout percentage (0-100)
+        /// Rollout percentage (0-100) of the flag's first release condition (`filters.groups[0]`). Without &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;, changing it changes only that condition's rollout and keeps the flag's other conditions, targeting, variants and payloads, so a flag created in the PostHog UI and imported keeps its targeting. With &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;, leave it out or set it to the first condition's &lt;span pulumi-lang-nodejs="`rolloutPercentage`" pulumi-lang-dotnet="`RolloutPercentage`" pulumi-lang-go="`rolloutPercentage`" pulumi-lang-python="`rollout_percentage`" pulumi-lang-yaml="`rolloutPercentage`" pulumi-lang-java="`rolloutPercentage`" pulumi-lang-hcl="`rollout_percentage`"&gt;`rolloutPercentage`&lt;/span&gt;.
         /// </summary>
         [Output("rolloutPercentage")]
         public Output<double> RolloutPercentage { get; private set; } = null!;
 
         /// <summary>
-        /// Set of tags for the feature flag
+        /// Set of tags for the feature flag. When omitted, the flag keeps the tags it has in PostHog; set `[]` to remove them.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
@@ -125,6 +167,24 @@ namespace Pulumi.Posthog
         public Input<bool>? Active { get; set; }
 
         /// <summary>
+        /// Whether the flag is archived and hidden from the default flag list. Archived flags must have `active = false`. Unarchiving does not enable the flag. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Input("archived")]
+        public Input<bool>? Archived { get; set; }
+
+        /// <summary>
+        /// Identifier used to assign rollout buckets and variants: &lt;span pulumi-lang-nodejs="`distinctId`" pulumi-lang-dotnet="`DistinctId`" pulumi-lang-go="`distinctId`" pulumi-lang-python="`distinct_id`" pulumi-lang-yaml="`distinctId`" pulumi-lang-java="`distinctId`" pulumi-lang-hcl="`distinct_id`"&gt;`distinctId`&lt;/span&gt; (the API default) or &lt;span pulumi-lang-nodejs="`deviceId`" pulumi-lang-dotnet="`DeviceId`" pulumi-lang-go="`deviceId`" pulumi-lang-python="`device_id`" pulumi-lang-yaml="`deviceId`" pulumi-lang-java="`deviceId`" pulumi-lang-hcl="`device_id`"&gt;`deviceId`&lt;/span&gt;. Device bucketing cannot be combined with &lt;span pulumi-lang-nodejs="`ensureExperienceContinuity " pulumi-lang-dotnet="`EnsureExperienceContinuity " pulumi-lang-go="`ensureExperienceContinuity " pulumi-lang-python="`ensure_experience_continuity " pulumi-lang-yaml="`ensureExperienceContinuity " pulumi-lang-java="`ensureExperienceContinuity " pulumi-lang-hcl="`ensure_experience_continuity "&gt;`ensureExperienceContinuity &lt;/span&gt;= true`. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Input("bucketingIdentifier")]
+        public Input<string>? BucketingIdentifier { get; set; }
+
+        /// <summary>
+        /// Deprecated create-time option. PostHog no longer creates a saved usage dashboard when a flag is created, so &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt; is rejected for new flags instead of silently doing nothing. Omit this attribute for new configurations. Existing flags with this setting remain readable, and usage charts are available on the flag's Usage tab.
+        /// </summary>
+        [Input("createUsageDashboard")]
+        public Input<bool>? CreateUsageDashboard { get; set; }
+
+        /// <summary>
         /// Whether the feature flag is soft-deleted. Terraform will restore soft-deleted flags on apply.
         /// </summary>
         [Input("deleted")]
@@ -136,11 +196,47 @@ namespace Pulumi.Posthog
         [Input("ensureExperienceContinuity")]
         public Input<bool>? EnsureExperienceContinuity { get; set; }
 
+        [Input("evaluationContexts")]
+        private InputList<string>? _evaluationContexts;
+
         /// <summary>
-        /// Feature flag filters as JSON
+        /// Contexts in which the flag evaluates, such as &lt;span pulumi-lang-nodejs="`web`" pulumi-lang-dotnet="`Web`" pulumi-lang-go="`web`" pulumi-lang-python="`web`" pulumi-lang-yaml="`web`" pulumi-lang-java="`web`" pulumi-lang-hcl="`web`"&gt;`web`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`checkout`" pulumi-lang-dotnet="`Checkout`" pulumi-lang-go="`checkout`" pulumi-lang-python="`checkout`" pulumi-lang-yaml="`checkout`" pulumi-lang-java="`checkout`" pulumi-lang-hcl="`checkout`"&gt;`checkout`&lt;/span&gt;. Use lowercase names without surrounding whitespace (up to 50 names, each 1–255 characters). Matching contexts must also be configured in the SDK. Omit to preserve existing contexts, or set `[]` to clear them where project policy permits. PostHog applies contexts only when evaluation contexts are enabled for your organization; otherwise the apply fails with an error that says so.
+        /// </summary>
+        public InputList<string> EvaluationContexts
+        {
+            get => _evaluationContexts ?? (_evaluationContexts = new InputList<string>());
+            set => _evaluationContexts = value;
+        }
+
+        /// <summary>
+        /// Where the flag is evaluated: &lt;span pulumi-lang-nodejs="`server`" pulumi-lang-dotnet="`Server`" pulumi-lang-go="`server`" pulumi-lang-python="`server`" pulumi-lang-yaml="`server`" pulumi-lang-java="`server`" pulumi-lang-hcl="`server`"&gt;`server`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`client`" pulumi-lang-dotnet="`Client`" pulumi-lang-go="`client`" pulumi-lang-python="`client`" pulumi-lang-yaml="`client`" pulumi-lang-java="`client`" pulumi-lang-hcl="`client`"&gt;`client`&lt;/span&gt;, or &lt;span pulumi-lang-nodejs="`all`" pulumi-lang-dotnet="`All`" pulumi-lang-go="`all`" pulumi-lang-python="`all`" pulumi-lang-yaml="`all`" pulumi-lang-java="`all`" pulumi-lang-hcl="`all`"&gt;`all`&lt;/span&gt;. PostHog defaults new flags to &lt;span pulumi-lang-nodejs="`all`" pulumi-lang-dotnet="`All`" pulumi-lang-go="`all`" pulumi-lang-python="`all`" pulumi-lang-yaml="`all`" pulumi-lang-java="`all`" pulumi-lang-hcl="`all`"&gt;`all`&lt;/span&gt;. When omitted, the existing runtime is preserved, including on import; updates leave it unknown until the API response so a saved plan cannot overwrite a newer remote value. This controls remote evaluation; it does not restrict server-side local evaluation.
+        /// </summary>
+        [Input("evaluationRuntime")]
+        public Input<string>? EvaluationRuntime { get; set; }
+
+        /// <summary>
+        /// Feature flag filters as JSON. Compared semantically, so key ordering and whitespace differences from the PostHog API do not produce a diff. Fields present in the API response but absent from this config are kept in state so remote changes surface as drift — except the top-level keys listed in &lt;span pulumi-lang-nodejs="`ignoreFilterFields`" pulumi-lang-dotnet="`IgnoreFilterFields`" pulumi-lang-go="`ignoreFilterFields`" pulumi-lang-python="`ignore_filter_fields`" pulumi-lang-yaml="`ignoreFilterFields`" pulumi-lang-java="`ignoreFilterFields`" pulumi-lang-hcl="`ignore_filter_fields`"&gt;`ignoreFilterFields`&lt;/span&gt; and an undeclared &lt;span pulumi-lang-nodejs="`featureEnrollment`" pulumi-lang-dotnet="`FeatureEnrollment`" pulumi-lang-go="`featureEnrollment`" pulumi-lang-python="`feature_enrollment`" pulumi-lang-yaml="`featureEnrollment`" pulumi-lang-java="`featureEnrollment`" pulumi-lang-hcl="`feature_enrollment`"&gt;`featureEnrollment`&lt;/span&gt; marker owned by Early Access Features.
         /// </summary>
         [Input("filters")]
         public Input<string>? Filters { get; set; }
+
+        [Input("ignoreFilterFields")]
+        private InputList<string>? _ignoreFilterFields;
+
+        /// <summary>
+        /// Top-level keys inside &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt; that Terraform does not track for drift (state mirrors config for them, so changes made outside Terraform don't show as a diff). When unset, defaults to the keys other PostHog products wire into a flag — `[&lt;span pulumi-lang-nodejs=""featureEnrollment"" pulumi-lang-dotnet=""FeatureEnrollment"" pulumi-lang-go=""featureEnrollment"" pulumi-lang-python=""feature_enrollment"" pulumi-lang-yaml=""featureEnrollment"" pulumi-lang-java=""featureEnrollment"" pulumi-lang-hcl=""feature_enrollment""&gt;"featureEnrollment"&lt;/span&gt;, &lt;span pulumi-lang-nodejs=""superGroups"" pulumi-lang-dotnet=""SuperGroups"" pulumi-lang-go=""superGroups"" pulumi-lang-python=""super_groups"" pulumi-lang-yaml=""superGroups"" pulumi-lang-java=""superGroups"" pulumi-lang-hcl=""super_groups""&gt;"superGroups"&lt;/span&gt;, &lt;span pulumi-lang-nodejs=""holdoutGroups"" pulumi-lang-dotnet=""HoldoutGroups"" pulumi-lang-go=""holdoutGroups"" pulumi-lang-python=""holdout_groups"" pulumi-lang-yaml=""holdoutGroups"" pulumi-lang-java=""holdoutGroups"" pulumi-lang-hcl=""holdout_groups""&gt;"holdoutGroups"&lt;/span&gt;, "holdout"]` (Early Access Features and Experiments). Set to `[]` to track other filter keys, including Experiment wiring, or provide your own set to replace the default. &lt;span pulumi-lang-nodejs="`featureEnrollment`" pulumi-lang-dotnet="`FeatureEnrollment`" pulumi-lang-go="`featureEnrollment`" pulumi-lang-python="`feature_enrollment`" pulumi-lang-yaml="`featureEnrollment`" pulumi-lang-java="`featureEnrollment`" pulumi-lang-hcl="`feature_enrollment`"&gt;`featureEnrollment`&lt;/span&gt; is always ignored when absent from &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;: PostHog owns this marker while an Early Access Feature is linked and preserves it on flag updates, so Terraform cannot clear it by omission. A key you also declare inside &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt; is always tracked (explicit config wins over the ignore list).
+        /// </summary>
+        public InputList<string> IgnoreFilterFields
+        {
+            get => _ignoreFilterFields ?? (_ignoreFilterFields = new InputList<string>());
+            set => _ignoreFilterFields = value;
+        }
+
+        /// <summary>
+        /// Whether the flag delivers remote configuration. Payloads are configured through `filters.payloads`. On creation, PostHog defaults missing or zero rollout percentages to 100; when supplying filters, provide explicit nonzero group rollout percentages. A top-level &lt;span pulumi-lang-nodejs="`rolloutPercentage`" pulumi-lang-dotnet="`RolloutPercentage`" pulumi-lang-go="`rolloutPercentage`" pulumi-lang-python="`rollout_percentage`" pulumi-lang-yaml="`rolloutPercentage`" pulumi-lang-java="`rolloutPercentage`" pulumi-lang-hcl="`rollout_percentage`"&gt;`rolloutPercentage`&lt;/span&gt; must match the first group when both are configured. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Input("isRemoteConfiguration")]
+        public Input<bool>? IsRemoteConfiguration { get; set; }
 
         /// <summary>
         /// Feature flag key (unique identifier)
@@ -149,7 +245,7 @@ namespace Pulumi.Posthog
         public Input<string> Key { get; set; } = null!;
 
         /// <summary>
-        /// Feature flag name/description (PostHog's UI labels this as 'Description'). The API does not expose a separate dedicated description field for feature flags.
+        /// Feature flag name/description (PostHog's UI labels this as 'Description'). The API does not expose a separate dedicated description field for feature flags. Empty strings are preserved. PostHog trims surrounding whitespace; Terraform retains the configured spelling when only that whitespace differs.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -161,7 +257,7 @@ namespace Pulumi.Posthog
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Rollout percentage (0-100)
+        /// Rollout percentage (0-100) of the flag's first release condition (`filters.groups[0]`). Without &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;, changing it changes only that condition's rollout and keeps the flag's other conditions, targeting, variants and payloads, so a flag created in the PostHog UI and imported keeps its targeting. With &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;, leave it out or set it to the first condition's &lt;span pulumi-lang-nodejs="`rolloutPercentage`" pulumi-lang-dotnet="`RolloutPercentage`" pulumi-lang-go="`rolloutPercentage`" pulumi-lang-python="`rollout_percentage`" pulumi-lang-yaml="`rolloutPercentage`" pulumi-lang-java="`rolloutPercentage`" pulumi-lang-hcl="`rollout_percentage`"&gt;`rolloutPercentage`&lt;/span&gt;.
         /// </summary>
         [Input("rolloutPercentage")]
         public Input<double>? RolloutPercentage { get; set; }
@@ -170,7 +266,7 @@ namespace Pulumi.Posthog
         private InputList<string>? _tags;
 
         /// <summary>
-        /// Set of tags for the feature flag
+        /// Set of tags for the feature flag. When omitted, the flag keeps the tags it has in PostHog; set `[]` to remove them.
         /// </summary>
         public InputList<string> Tags
         {
@@ -193,6 +289,24 @@ namespace Pulumi.Posthog
         public Input<bool>? Active { get; set; }
 
         /// <summary>
+        /// Whether the flag is archived and hidden from the default flag list. Archived flags must have `active = false`. Unarchiving does not enable the flag. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Input("archived")]
+        public Input<bool>? Archived { get; set; }
+
+        /// <summary>
+        /// Identifier used to assign rollout buckets and variants: &lt;span pulumi-lang-nodejs="`distinctId`" pulumi-lang-dotnet="`DistinctId`" pulumi-lang-go="`distinctId`" pulumi-lang-python="`distinct_id`" pulumi-lang-yaml="`distinctId`" pulumi-lang-java="`distinctId`" pulumi-lang-hcl="`distinct_id`"&gt;`distinctId`&lt;/span&gt; (the API default) or &lt;span pulumi-lang-nodejs="`deviceId`" pulumi-lang-dotnet="`DeviceId`" pulumi-lang-go="`deviceId`" pulumi-lang-python="`device_id`" pulumi-lang-yaml="`deviceId`" pulumi-lang-java="`deviceId`" pulumi-lang-hcl="`device_id`"&gt;`deviceId`&lt;/span&gt;. Device bucketing cannot be combined with &lt;span pulumi-lang-nodejs="`ensureExperienceContinuity " pulumi-lang-dotnet="`EnsureExperienceContinuity " pulumi-lang-go="`ensureExperienceContinuity " pulumi-lang-python="`ensure_experience_continuity " pulumi-lang-yaml="`ensureExperienceContinuity " pulumi-lang-java="`ensureExperienceContinuity " pulumi-lang-hcl="`ensure_experience_continuity "&gt;`ensureExperienceContinuity &lt;/span&gt;= true`. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Input("bucketingIdentifier")]
+        public Input<string>? BucketingIdentifier { get; set; }
+
+        /// <summary>
+        /// Deprecated create-time option. PostHog no longer creates a saved usage dashboard when a flag is created, so &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt; is rejected for new flags instead of silently doing nothing. Omit this attribute for new configurations. Existing flags with this setting remain readable, and usage charts are available on the flag's Usage tab.
+        /// </summary>
+        [Input("createUsageDashboard")]
+        public Input<bool>? CreateUsageDashboard { get; set; }
+
+        /// <summary>
         /// Whether the feature flag is soft-deleted. Terraform will restore soft-deleted flags on apply.
         /// </summary>
         [Input("deleted")]
@@ -204,6 +318,24 @@ namespace Pulumi.Posthog
         [Input("ensureExperienceContinuity")]
         public Input<bool>? EnsureExperienceContinuity { get; set; }
 
+        [Input("evaluationContexts")]
+        private InputList<string>? _evaluationContexts;
+
+        /// <summary>
+        /// Contexts in which the flag evaluates, such as &lt;span pulumi-lang-nodejs="`web`" pulumi-lang-dotnet="`Web`" pulumi-lang-go="`web`" pulumi-lang-python="`web`" pulumi-lang-yaml="`web`" pulumi-lang-java="`web`" pulumi-lang-hcl="`web`"&gt;`web`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`checkout`" pulumi-lang-dotnet="`Checkout`" pulumi-lang-go="`checkout`" pulumi-lang-python="`checkout`" pulumi-lang-yaml="`checkout`" pulumi-lang-java="`checkout`" pulumi-lang-hcl="`checkout`"&gt;`checkout`&lt;/span&gt;. Use lowercase names without surrounding whitespace (up to 50 names, each 1–255 characters). Matching contexts must also be configured in the SDK. Omit to preserve existing contexts, or set `[]` to clear them where project policy permits. PostHog applies contexts only when evaluation contexts are enabled for your organization; otherwise the apply fails with an error that says so.
+        /// </summary>
+        public InputList<string> EvaluationContexts
+        {
+            get => _evaluationContexts ?? (_evaluationContexts = new InputList<string>());
+            set => _evaluationContexts = value;
+        }
+
+        /// <summary>
+        /// Where the flag is evaluated: &lt;span pulumi-lang-nodejs="`server`" pulumi-lang-dotnet="`Server`" pulumi-lang-go="`server`" pulumi-lang-python="`server`" pulumi-lang-yaml="`server`" pulumi-lang-java="`server`" pulumi-lang-hcl="`server`"&gt;`server`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`client`" pulumi-lang-dotnet="`Client`" pulumi-lang-go="`client`" pulumi-lang-python="`client`" pulumi-lang-yaml="`client`" pulumi-lang-java="`client`" pulumi-lang-hcl="`client`"&gt;`client`&lt;/span&gt;, or &lt;span pulumi-lang-nodejs="`all`" pulumi-lang-dotnet="`All`" pulumi-lang-go="`all`" pulumi-lang-python="`all`" pulumi-lang-yaml="`all`" pulumi-lang-java="`all`" pulumi-lang-hcl="`all`"&gt;`all`&lt;/span&gt;. PostHog defaults new flags to &lt;span pulumi-lang-nodejs="`all`" pulumi-lang-dotnet="`All`" pulumi-lang-go="`all`" pulumi-lang-python="`all`" pulumi-lang-yaml="`all`" pulumi-lang-java="`all`" pulumi-lang-hcl="`all`"&gt;`all`&lt;/span&gt;. When omitted, the existing runtime is preserved, including on import; updates leave it unknown until the API response so a saved plan cannot overwrite a newer remote value. This controls remote evaluation; it does not restrict server-side local evaluation.
+        /// </summary>
+        [Input("evaluationRuntime")]
+        public Input<string>? EvaluationRuntime { get; set; }
+
         /// <summary>
         /// Feature Flag ID
         /// </summary>
@@ -211,10 +343,28 @@ namespace Pulumi.Posthog
         public Input<double>? FeatureFlagId { get; set; }
 
         /// <summary>
-        /// Feature flag filters as JSON
+        /// Feature flag filters as JSON. Compared semantically, so key ordering and whitespace differences from the PostHog API do not produce a diff. Fields present in the API response but absent from this config are kept in state so remote changes surface as drift — except the top-level keys listed in &lt;span pulumi-lang-nodejs="`ignoreFilterFields`" pulumi-lang-dotnet="`IgnoreFilterFields`" pulumi-lang-go="`ignoreFilterFields`" pulumi-lang-python="`ignore_filter_fields`" pulumi-lang-yaml="`ignoreFilterFields`" pulumi-lang-java="`ignoreFilterFields`" pulumi-lang-hcl="`ignore_filter_fields`"&gt;`ignoreFilterFields`&lt;/span&gt; and an undeclared &lt;span pulumi-lang-nodejs="`featureEnrollment`" pulumi-lang-dotnet="`FeatureEnrollment`" pulumi-lang-go="`featureEnrollment`" pulumi-lang-python="`feature_enrollment`" pulumi-lang-yaml="`featureEnrollment`" pulumi-lang-java="`featureEnrollment`" pulumi-lang-hcl="`feature_enrollment`"&gt;`featureEnrollment`&lt;/span&gt; marker owned by Early Access Features.
         /// </summary>
         [Input("filters")]
         public Input<string>? Filters { get; set; }
+
+        [Input("ignoreFilterFields")]
+        private InputList<string>? _ignoreFilterFields;
+
+        /// <summary>
+        /// Top-level keys inside &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt; that Terraform does not track for drift (state mirrors config for them, so changes made outside Terraform don't show as a diff). When unset, defaults to the keys other PostHog products wire into a flag — `[&lt;span pulumi-lang-nodejs=""featureEnrollment"" pulumi-lang-dotnet=""FeatureEnrollment"" pulumi-lang-go=""featureEnrollment"" pulumi-lang-python=""feature_enrollment"" pulumi-lang-yaml=""featureEnrollment"" pulumi-lang-java=""featureEnrollment"" pulumi-lang-hcl=""feature_enrollment""&gt;"featureEnrollment"&lt;/span&gt;, &lt;span pulumi-lang-nodejs=""superGroups"" pulumi-lang-dotnet=""SuperGroups"" pulumi-lang-go=""superGroups"" pulumi-lang-python=""super_groups"" pulumi-lang-yaml=""superGroups"" pulumi-lang-java=""superGroups"" pulumi-lang-hcl=""super_groups""&gt;"superGroups"&lt;/span&gt;, &lt;span pulumi-lang-nodejs=""holdoutGroups"" pulumi-lang-dotnet=""HoldoutGroups"" pulumi-lang-go=""holdoutGroups"" pulumi-lang-python=""holdout_groups"" pulumi-lang-yaml=""holdoutGroups"" pulumi-lang-java=""holdoutGroups"" pulumi-lang-hcl=""holdout_groups""&gt;"holdoutGroups"&lt;/span&gt;, "holdout"]` (Early Access Features and Experiments). Set to `[]` to track other filter keys, including Experiment wiring, or provide your own set to replace the default. &lt;span pulumi-lang-nodejs="`featureEnrollment`" pulumi-lang-dotnet="`FeatureEnrollment`" pulumi-lang-go="`featureEnrollment`" pulumi-lang-python="`feature_enrollment`" pulumi-lang-yaml="`featureEnrollment`" pulumi-lang-java="`featureEnrollment`" pulumi-lang-hcl="`feature_enrollment`"&gt;`featureEnrollment`&lt;/span&gt; is always ignored when absent from &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;: PostHog owns this marker while an Early Access Feature is linked and preserves it on flag updates, so Terraform cannot clear it by omission. A key you also declare inside &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt; is always tracked (explicit config wins over the ignore list).
+        /// </summary>
+        public InputList<string> IgnoreFilterFields
+        {
+            get => _ignoreFilterFields ?? (_ignoreFilterFields = new InputList<string>());
+            set => _ignoreFilterFields = value;
+        }
+
+        /// <summary>
+        /// Whether the flag delivers remote configuration. Payloads are configured through `filters.payloads`. On creation, PostHog defaults missing or zero rollout percentages to 100; when supplying filters, provide explicit nonzero group rollout percentages. A top-level &lt;span pulumi-lang-nodejs="`rolloutPercentage`" pulumi-lang-dotnet="`RolloutPercentage`" pulumi-lang-go="`rolloutPercentage`" pulumi-lang-python="`rollout_percentage`" pulumi-lang-yaml="`rolloutPercentage`" pulumi-lang-java="`rolloutPercentage`" pulumi-lang-hcl="`rollout_percentage`"&gt;`rolloutPercentage`&lt;/span&gt; must match the first group when both are configured. When omitted, updates preserve the remote setting.
+        /// </summary>
+        [Input("isRemoteConfiguration")]
+        public Input<bool>? IsRemoteConfiguration { get; set; }
 
         /// <summary>
         /// Feature flag key (unique identifier)
@@ -223,7 +373,7 @@ namespace Pulumi.Posthog
         public Input<string>? Key { get; set; }
 
         /// <summary>
-        /// Feature flag name/description (PostHog's UI labels this as 'Description'). The API does not expose a separate dedicated description field for feature flags.
+        /// Feature flag name/description (PostHog's UI labels this as 'Description'). The API does not expose a separate dedicated description field for feature flags. Empty strings are preserved. PostHog trims surrounding whitespace; Terraform retains the configured spelling when only that whitespace differs.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -235,7 +385,7 @@ namespace Pulumi.Posthog
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Rollout percentage (0-100)
+        /// Rollout percentage (0-100) of the flag's first release condition (`filters.groups[0]`). Without &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;, changing it changes only that condition's rollout and keeps the flag's other conditions, targeting, variants and payloads, so a flag created in the PostHog UI and imported keeps its targeting. With &lt;span pulumi-lang-nodejs="`filters`" pulumi-lang-dotnet="`Filters`" pulumi-lang-go="`filters`" pulumi-lang-python="`filters`" pulumi-lang-yaml="`filters`" pulumi-lang-java="`filters`" pulumi-lang-hcl="`filters`"&gt;`filters`&lt;/span&gt;, leave it out or set it to the first condition's &lt;span pulumi-lang-nodejs="`rolloutPercentage`" pulumi-lang-dotnet="`RolloutPercentage`" pulumi-lang-go="`rolloutPercentage`" pulumi-lang-python="`rollout_percentage`" pulumi-lang-yaml="`rolloutPercentage`" pulumi-lang-java="`rolloutPercentage`" pulumi-lang-hcl="`rollout_percentage`"&gt;`rolloutPercentage`&lt;/span&gt;.
         /// </summary>
         [Input("rolloutPercentage")]
         public Input<double>? RolloutPercentage { get; set; }
@@ -244,7 +394,7 @@ namespace Pulumi.Posthog
         private InputList<string>? _tags;
 
         /// <summary>
-        /// Set of tags for the feature flag
+        /// Set of tags for the feature flag. When omitted, the flag keeps the tags it has in PostHog; set `[]` to remove them.
         /// </summary>
         public InputList<string> Tags
         {

@@ -1,8 +1,14 @@
+using System.Collections.Immutable;
+using Pulumi;
+using Pulumi.Aws.Ec2;
 using PulumiCrossCloud.Core;
 
 namespace PulumiCrossCloud.Aws;
 
-public class AwsCloudResourceFactory : CloudResourceFactory<AwsFargateOptions>
+public class AwsCloudResourceFactory
+    : CloudResourceFactory<AwsFargateOptions>,
+        IFixedMachineFactory<InstanceArgs>,
+        IKubernetesClusterFactory<Pulumi.Aws.Eks.ClusterArgs>
 {
     private readonly Pulumi.Aws.Provider? _awsProvider;
 
@@ -10,6 +16,65 @@ public class AwsCloudResourceFactory : CloudResourceFactory<AwsFargateOptions>
         : base(CloudProvider.AWS)
     {
         _awsProvider = provider;
+    }
+
+    public AwsKubernetesCluster CreateKubernetesCluster(
+        string name,
+        Pulumi.Aws.Eks.ClusterArgs args,
+        CustomResourceOptions? options = null
+    ) => CreateKubernetesCluster(name, args, options, null);
+
+    public AwsKubernetesCluster CreateKubernetesCluster(
+        string name,
+        Pulumi.Aws.Eks.ClusterArgs args,
+        CustomResourceOptions? options,
+        AwsEksExecAuthOptions? execAuth
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _awsProvider },
+            options
+        );
+        return new AwsKubernetesCluster(
+            name,
+            new Pulumi.Aws.Eks.Cluster(name, args, resourceOptions),
+            execAuth
+        );
+    }
+
+    IKubernetesCluster IKubernetesClusterFactory<Pulumi.Aws.Eks.ClusterArgs>.CreateKubernetesCluster(
+        string name,
+        Pulumi.Aws.Eks.ClusterArgs args,
+        CustomResourceOptions? options
+    ) => CreateKubernetesCluster(name, args, options);
+
+    /// <summary>Creates one EC2 instance, using per-machine provider options over the factory default.</summary>
+    /// <remarks>PublicAddresses exposes the instance resource's primary public IPv4 address
+    /// when assigned. Read additional interface and IPv6 addresses from their networking resources.</remarks>
+    public IFixedMachine CreateMachine(
+        string name,
+        InstanceArgs args,
+        CustomResourceOptions? options = null
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _awsProvider },
+            options
+        );
+        return new Ec2Machine(name, new Instance(name, args, resourceOptions));
+    }
+
+    private sealed class Ec2Machine(string name, Instance instance) : IFixedMachine
+    {
+        public string Name => name;
+        public Output<string> Arn => instance.Arn;
+        public CloudProvider Provider => CloudProvider.AWS;
+        public Output<ImmutableArray<string>> PublicAddresses { get; } =
+            instance.PublicIp.Apply(ip =>
+                string.IsNullOrWhiteSpace(ip)
+                    ? ImmutableArray<string>.Empty
+                    : ImmutableArray.Create(ip)
+            );
     }
 
     public override ISecret CreateSecret(

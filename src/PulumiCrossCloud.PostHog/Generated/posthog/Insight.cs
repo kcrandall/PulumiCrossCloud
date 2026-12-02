@@ -13,7 +13,7 @@ namespace Pulumi.Posthog
     public partial class Insight : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The folder where the insight is created.
+        /// Folder identifier used only during insight creation.
         /// </summary>
         [Output("createInFolder")]
         public Output<string?> CreateInFolder { get; private set; } = null!;
@@ -61,10 +61,22 @@ namespace Pulumi.Posthog
         public Output<string> ProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// Raw JSON serialized query payload accepted by PostHog (for example an `InsightVizNode` with a `TrendsQuery`).
+        /// Raw JSON serialized query payload accepted by PostHog (for example an `InsightVizNode` with a `TrendsQuery`). Mutually exclusive with &lt;span pulumi-lang-nodejs="`querySql`" pulumi-lang-dotnet="`QuerySql`" pulumi-lang-go="`querySql`" pulumi-lang-python="`query_sql`" pulumi-lang-yaml="`querySql`" pulumi-lang-java="`querySql`" pulumi-lang-hcl="`query_sql`"&gt;`querySql`&lt;/span&gt;; exactly one must be set.
         /// </summary>
         [Output("queryJson")]
-        public Output<string> QueryJson { get; private set; } = null!;
+        public Output<string?> QueryJson { get; private set; } = null!;
+
+        /// <summary>
+        /// Raw HogQL SQL for the insight (for example `SELECT count() FROM events`). The provider wraps it in a `DataVisualizationNode`/`HogQLQuery` query. Use `file("queries/x.sql")` to load from a `.sql` file. Mutually exclusive with &lt;span pulumi-lang-nodejs="`queryJson`" pulumi-lang-dotnet="`QueryJson`" pulumi-lang-go="`queryJson`" pulumi-lang-python="`query_json`" pulumi-lang-yaml="`queryJson`" pulumi-lang-java="`queryJson`" pulumi-lang-hcl="`query_json`"&gt;`queryJson`&lt;/span&gt;; exactly one must be set. For chart or column display options, use &lt;span pulumi-lang-nodejs="`queryJson`" pulumi-lang-dotnet="`QueryJson`" pulumi-lang-go="`queryJson`" pulumi-lang-python="`query_json`" pulumi-lang-yaml="`queryJson`" pulumi-lang-java="`queryJson`" pulumi-lang-hcl="`query_json`"&gt;`queryJson`&lt;/span&gt; instead.
+        /// </summary>
+        [Output("querySql")]
+        public Output<string?> QuerySql { get; private set; } = null!;
+
+        /// <summary>
+        /// Short ID of the insight (the value shown in the insight's URL). Use this with the &lt;span pulumi-lang-nodejs="`posthog.Insight`" pulumi-lang-dotnet="`posthog.Insight`" pulumi-lang-go="`Insight`" pulumi-lang-python="`Insight`" pulumi-lang-yaml="`posthog.Insight`" pulumi-lang-java="`posthog.Insight`" pulumi-lang-hcl="`posthog_insight`"&gt;`posthog.Insight`&lt;/span&gt; data source to look up the insight.
+        /// </summary>
+        [Output("shortId")]
+        public Output<string> ShortId { get; private set; } = null!;
 
         /// <summary>
         /// List of tags to apply to the insight.
@@ -80,7 +92,7 @@ namespace Pulumi.Posthog
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public Insight(string name, InsightArgs args, CustomResourceOptions? options = null)
+        public Insight(string name, InsightArgs? args = null, CustomResourceOptions? options = null)
             : base("posthog:index/insight:Insight", name, args ?? new InsightArgs(), MakeResourceOptions(options, ""), Utilities.PackageParameterization())
         {
         }
@@ -119,7 +131,7 @@ namespace Pulumi.Posthog
     public sealed class InsightArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The folder where the insight is created.
+        /// Folder identifier used only during insight creation.
         /// </summary>
         [Input("createInFolder")]
         public Input<string>? CreateInFolder { get; set; }
@@ -167,10 +179,16 @@ namespace Pulumi.Posthog
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Raw JSON serialized query payload accepted by PostHog (for example an `InsightVizNode` with a `TrendsQuery`).
+        /// Raw JSON serialized query payload accepted by PostHog (for example an `InsightVizNode` with a `TrendsQuery`). Mutually exclusive with &lt;span pulumi-lang-nodejs="`querySql`" pulumi-lang-dotnet="`QuerySql`" pulumi-lang-go="`querySql`" pulumi-lang-python="`query_sql`" pulumi-lang-yaml="`querySql`" pulumi-lang-java="`querySql`" pulumi-lang-hcl="`query_sql`"&gt;`querySql`&lt;/span&gt;; exactly one must be set.
         /// </summary>
-        [Input("queryJson", required: true)]
-        public Input<string> QueryJson { get; set; } = null!;
+        [Input("queryJson")]
+        public Input<string>? QueryJson { get; set; }
+
+        /// <summary>
+        /// Raw HogQL SQL for the insight (for example `SELECT count() FROM events`). The provider wraps it in a `DataVisualizationNode`/`HogQLQuery` query. Use `file("queries/x.sql")` to load from a `.sql` file. Mutually exclusive with &lt;span pulumi-lang-nodejs="`queryJson`" pulumi-lang-dotnet="`QueryJson`" pulumi-lang-go="`queryJson`" pulumi-lang-python="`query_json`" pulumi-lang-yaml="`queryJson`" pulumi-lang-java="`queryJson`" pulumi-lang-hcl="`query_json`"&gt;`queryJson`&lt;/span&gt;; exactly one must be set. For chart or column display options, use &lt;span pulumi-lang-nodejs="`queryJson`" pulumi-lang-dotnet="`QueryJson`" pulumi-lang-go="`queryJson`" pulumi-lang-python="`query_json`" pulumi-lang-yaml="`queryJson`" pulumi-lang-java="`queryJson`" pulumi-lang-hcl="`query_json`"&gt;`queryJson`&lt;/span&gt; instead.
+        /// </summary>
+        [Input("querySql")]
+        public Input<string>? QuerySql { get; set; }
 
         [Input("tags")]
         private InputList<string>? _tags;
@@ -193,7 +211,7 @@ namespace Pulumi.Posthog
     public sealed class InsightState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The folder where the insight is created.
+        /// Folder identifier used only during insight creation.
         /// </summary>
         [Input("createInFolder")]
         public Input<string>? CreateInFolder { get; set; }
@@ -247,10 +265,22 @@ namespace Pulumi.Posthog
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Raw JSON serialized query payload accepted by PostHog (for example an `InsightVizNode` with a `TrendsQuery`).
+        /// Raw JSON serialized query payload accepted by PostHog (for example an `InsightVizNode` with a `TrendsQuery`). Mutually exclusive with &lt;span pulumi-lang-nodejs="`querySql`" pulumi-lang-dotnet="`QuerySql`" pulumi-lang-go="`querySql`" pulumi-lang-python="`query_sql`" pulumi-lang-yaml="`querySql`" pulumi-lang-java="`querySql`" pulumi-lang-hcl="`query_sql`"&gt;`querySql`&lt;/span&gt;; exactly one must be set.
         /// </summary>
         [Input("queryJson")]
         public Input<string>? QueryJson { get; set; }
+
+        /// <summary>
+        /// Raw HogQL SQL for the insight (for example `SELECT count() FROM events`). The provider wraps it in a `DataVisualizationNode`/`HogQLQuery` query. Use `file("queries/x.sql")` to load from a `.sql` file. Mutually exclusive with &lt;span pulumi-lang-nodejs="`queryJson`" pulumi-lang-dotnet="`QueryJson`" pulumi-lang-go="`queryJson`" pulumi-lang-python="`query_json`" pulumi-lang-yaml="`queryJson`" pulumi-lang-java="`queryJson`" pulumi-lang-hcl="`query_json`"&gt;`queryJson`&lt;/span&gt;; exactly one must be set. For chart or column display options, use &lt;span pulumi-lang-nodejs="`queryJson`" pulumi-lang-dotnet="`QueryJson`" pulumi-lang-go="`queryJson`" pulumi-lang-python="`query_json`" pulumi-lang-yaml="`queryJson`" pulumi-lang-java="`queryJson`" pulumi-lang-hcl="`query_json`"&gt;`queryJson`&lt;/span&gt; instead.
+        /// </summary>
+        [Input("querySql")]
+        public Input<string>? QuerySql { get; set; }
+
+        /// <summary>
+        /// Short ID of the insight (the value shown in the insight's URL). Use this with the &lt;span pulumi-lang-nodejs="`posthog.Insight`" pulumi-lang-dotnet="`posthog.Insight`" pulumi-lang-go="`Insight`" pulumi-lang-python="`Insight`" pulumi-lang-yaml="`posthog.Insight`" pulumi-lang-java="`posthog.Insight`" pulumi-lang-hcl="`posthog_insight`"&gt;`posthog.Insight`&lt;/span&gt; data source to look up the insight.
+        /// </summary>
+        [Input("shortId")]
+        public Input<string>? ShortId { get; set; }
 
         [Input("tags")]
         private InputList<string>? _tags;

@@ -71,8 +71,8 @@ namespace Pulumi.Posthog
                 downloadUrl: "",
                 parameterization: new global::Pulumi.RegisterPackageRequest.PackageParameterization(
                     name: "posthog",
-                    version: "1.0.13",
-                    value: global::System.Convert.FromBase64String("eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL3Bvc3Rob2cvcG9zdGhvZyIsInZlcnNpb24iOiIxLjAuMTMifX0=")));
+                    version: "1.1.4",
+                    value: global::System.Convert.FromBase64String("eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL3Bvc3Rob2cvcG9zdGhvZyIsInZlcnNpb24iOiIxLjEuNCJ9fQ==")));
         }
 
         private readonly static string version;

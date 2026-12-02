@@ -14,25 +14,25 @@ namespace Pulumi.Koyeb.Outputs
     public sealed class GetServiceDefinitionDockerResult
     {
         public readonly ImmutableArray<string> Args;
-        public readonly string Command;
+        public readonly string? Command;
         public readonly ImmutableArray<string> Entrypoints;
-        public readonly string Image;
-        public readonly string ImageRegistrySecret;
-        public readonly bool Privileged;
+        public readonly string? Image;
+        public readonly string? ImageRegistrySecret;
+        public readonly bool? Privileged;
 
         [OutputConstructor]
         private GetServiceDefinitionDockerResult(
             ImmutableArray<string> args,
 
-            string command,
+            string? command,
 
             ImmutableArray<string> entrypoints,
 
-            string image,
+            string? image,
 
-            string imageRegistrySecret,
+            string? imageRegistrySecret,
 
-            bool privileged)
+            bool? privileged)
         {
             Args = args;
             Command = command;

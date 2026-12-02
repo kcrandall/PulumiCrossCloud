@@ -64,20 +64,37 @@ public class AwsSearchDatabase : ISearchDatabase
             customResourceOptions
         );
 
-        var encryptionConfig = new ServerlessCollectionEncryptionConfigArgs();
-        if (awsOptions.KmsKeyArn is null)
-            encryptionConfig.AwsOwnedKey = awsOptions.AwsOwnedKey;
-        else
-            encryptionConfig.KmsKeyArn = awsOptions.KmsKeyArn;
-
         var collectionArgs = new ServerlessCollectionArgs
         {
             Name = collectionName,
             Type = awsOptions.CollectionType,
             CollectionGroupName = _collectionGroup.Name,
             StandbyReplicas = awsOptions.StandbyReplicas,
-            EncryptionConfigs = { encryptionConfig },
         };
+
+        if (awsOptions.KmsKeyArn is { } kmsKeyArn)
+            collectionArgs.EncryptionConfigs.Add(new ServerlessCollectionEncryptionConfigArgs
+            {
+                AwsOwnedKey = false,
+                KmsKeyArn = kmsKeyArn,
+            });
+        else
+        {
+            // The native inline encryption input requires a KMS ARN even for AWS-owned keys.
+            var policyArgs = new ServerlessSecurityPolicyArgs
+            {
+                Type = "encryption",
+                Policy = System.Text.Json.JsonSerializer.Serialize(new
+                {
+                    Rules = new[] { new { ResourceType = "collection", Resource = new[] { $"collection/{collectionName}" } } },
+                    AWSOwnedKey = true,
+                }),
+            };
+            if (!string.IsNullOrWhiteSpace(awsOptions.Region))
+                policyArgs.Region = awsOptions.Region;
+            var policy = new ServerlessSecurityPolicy($"{name}-encryption", policyArgs, customResourceOptions);
+            customResourceOptions = CustomResourceOptions.Merge(customResourceOptions, new() { DependsOn = { policy } });
+        }
 
         var vectorOptions = CreateVectorOptions(awsOptions);
         if (vectorOptions is not null)
@@ -175,6 +192,7 @@ public class AwsSearchDatabase : ISearchDatabase
         if (
             string.Equals(options.Generation, "NEXTGEN", StringComparison.OrdinalIgnoreCase)
             && !string.Equals(options.CollectionType, "SEARCH", StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(options.CollectionType, "TIMESERIES", StringComparison.OrdinalIgnoreCase)
             && !string.Equals(
                 options.CollectionType,
                 "VECTORSEARCH",
@@ -182,7 +200,7 @@ public class AwsSearchDatabase : ISearchDatabase
             )
         )
             throw new ArgumentException(
-                "OpenSearch Serverless NEXTGEN collections support SEARCH and VECTORSEARCH collection types."
+                "OpenSearch Serverless NEXTGEN collections support SEARCH, VECTORSEARCH, and TIMESERIES collection types."
             );
 
         if (options.KmsKeyArn is null && !options.AwsOwnedKey)

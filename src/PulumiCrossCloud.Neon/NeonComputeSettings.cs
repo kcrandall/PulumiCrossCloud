@@ -30,10 +30,8 @@ internal static class NeonComputeSettings
         if (options.MinCu is null && options.MaxCu is null && options.SuspendTimeoutSeconds is null)
             return null;
 
-        // Project defaultEndpointSettings describes defaults for new endpoints, not the live
-        // endpoint, and the pinned provider drops -1 from those defaults. The native
-        // crosscloud-neon provider updates the implicit endpoint in place; it never creates a
-        // duplicate read/write compute or replaces a project's database.
+        // Keep the existing endpoint-settings resource identity when upgrading the Neon provider.
+        // It reconciles the project's implicit read/write endpoint in place.
         var apiKey = provider is null
             ? new Pulumi.Config("neon").RequireSecret("apiKey")
             : provider.ApiKey.Apply(value =>

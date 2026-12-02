@@ -67,12 +67,12 @@ namespace Pulumi.Koyeb
         {
             return new global::Pulumi.RegisterPackageRequest(
                 name: "terraform-provider",
-                version: "1.1.3",
+                version: "1.1.4",
                 downloadUrl: "",
                 parameterization: new global::Pulumi.RegisterPackageRequest.PackageParameterization(
                     name: "koyeb",
-                    version: "0.1.11",
-                    value: global::System.Convert.FromBase64String("eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL2tveWViL2tveWViIiwidmVyc2lvbiI6IjAuMS4xMSJ9fQ==")));
+                    version: "0.2.0",
+                    value: global::System.Convert.FromBase64String("eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL2tveWViL2tveWViIiwidmVyc2lvbiI6IjAuMi4wIn19")));
         }
 
         private readonly static string version;

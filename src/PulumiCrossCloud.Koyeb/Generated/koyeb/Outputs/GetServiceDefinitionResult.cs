@@ -18,13 +18,13 @@ namespace Pulumi.Koyeb.Outputs
         public readonly ImmutableArray<Outputs.GetServiceDefinitionGitResult> Gits;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionHealthCheckResult> HealthChecks;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionInstanceTypeResult> InstanceTypes;
-        public readonly string Name;
+        public readonly string? Name;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionPortResult> Ports;
         public readonly ImmutableArray<string> Regions;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionRouteResult> Routes;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionScalingResult> Scalings;
-        public readonly bool SkipCache;
-        public readonly string Type;
+        public readonly bool? SkipCache;
+        public readonly string? Type;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionVolumeResult> Volumes;
 
         [OutputConstructor]
@@ -39,7 +39,7 @@ namespace Pulumi.Koyeb.Outputs
 
             ImmutableArray<Outputs.GetServiceDefinitionInstanceTypeResult> instanceTypes,
 
-            string name,
+            string? name,
 
             ImmutableArray<Outputs.GetServiceDefinitionPortResult> ports,
 
@@ -49,9 +49,9 @@ namespace Pulumi.Koyeb.Outputs
 
             ImmutableArray<Outputs.GetServiceDefinitionScalingResult> scalings,
 
-            bool skipCache,
+            bool? skipCache,
 
-            string type,
+            string? type,
 
             ImmutableArray<Outputs.GetServiceDefinitionVolumeResult> volumes)
         {

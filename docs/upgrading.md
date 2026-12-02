@@ -5,8 +5,8 @@ These releases replaced shell commands (`Pulumi.Command`) with native provider p
 repository's GitHub releases. In CI, set `GITHUB_TOKEN` (any token; in GitHub Actions,
 `${{ github.token }}`) so the downloads don't hit GitHub's anonymous rate limit.
 
-The packages now need `Pulumi` 3.116.1 or later, `Pulumi.Cloudflare` 6.23.2 and `Pulumi.Gcp`
-10.2.0; raise direct references in your project to match, or the build fails with NU1605.
+The packages now need `Pulumi` 3.121.0 or later, `Pulumi.Cloudflare` 6.23.2 and `Pulumi.Gcp`
+10.6.0; raise direct references in your project to match, or the build fails with NU1605.
 
 `HealthCheckConfiguration.StartupIntervalSeconds`, `StartupTimeoutSeconds` and
 `StartupUnhealthyThreshold` now reach Cloud Run's startup probe. A stack that set them while
@@ -80,3 +80,11 @@ command, and `RawJson` was removed; use `OrganizationId` and `Slug`. A stack tha
 with `DeleteOnDestroy = true` under the old release must run
 `pulumi state delete <the organization command's URN>` first, or the old command's delete
 script removes the organization.
+
+## Bundled Neon SDK 0.18.0
+
+Applications using the bundled `Pulumi.Neon` types directly should review their native inputs before upgrading from 0.6.3. Project compute settings are now exposed through `ProjectArgs.PrimaryCompute`. For project-wide defaults on newly created endpoints, use the top-level CPU and suspend-timeout settings. Review the scope of any allowlist previously configured with `AllowedIpsPrimaryBranchOnly` before switching to `AllowedIpsProtectedBranchesOnly`. The upstream endpoint schema removed `PoolerEnabled` and `PoolerMode`. Use the pooled connection hostname when the application needs connection pooling. Callers of `GetBranches` should handle nullable IDs, names, logical sizes, and primary flags on branch results. The existing `NeonPostgresOptions` compute settings keep their current resource identity. [Neon project schema](https://registry.terraform.io/providers/kislerdm/neon/0.18.0/docs/resources/project) · [Neon endpoint schema](https://registry.terraform.io/providers/kislerdm/neon/0.18.0/docs/resources/endpoint)
+
+## Bundled PostHog SDK 1.1.4
+
+Direct SDK users should handle nullable `Alert.SeriesIndex` and `Insight.QueryJson`. SQL-based insights can expose `QuerySql`.

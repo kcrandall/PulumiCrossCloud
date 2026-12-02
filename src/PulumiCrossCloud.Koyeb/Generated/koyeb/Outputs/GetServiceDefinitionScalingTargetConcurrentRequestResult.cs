@@ -13,10 +13,10 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionScalingTargetConcurrentRequestResult
     {
-        public readonly double Value;
+        public readonly double? Value;
 
         [OutputConstructor]
-        private GetServiceDefinitionScalingTargetConcurrentRequestResult(double value)
+        private GetServiceDefinitionScalingTargetConcurrentRequestResult(double? value)
         {
             Value = value;
         }

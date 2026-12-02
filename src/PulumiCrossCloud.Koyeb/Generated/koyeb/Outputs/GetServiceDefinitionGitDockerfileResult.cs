@@ -14,25 +14,25 @@ namespace Pulumi.Koyeb.Outputs
     public sealed class GetServiceDefinitionGitDockerfileResult
     {
         public readonly ImmutableArray<string> Args;
-        public readonly string Command;
-        public readonly string Dockerfile;
+        public readonly string? Command;
+        public readonly string? Dockerfile;
         public readonly ImmutableArray<string> Entrypoints;
-        public readonly bool Privileged;
-        public readonly string Target;
+        public readonly bool? Privileged;
+        public readonly string? Target;
 
         [OutputConstructor]
         private GetServiceDefinitionGitDockerfileResult(
             ImmutableArray<string> args,
 
-            string command,
+            string? command,
 
-            string dockerfile,
+            string? dockerfile,
 
             ImmutableArray<string> entrypoints,
 
-            bool privileged,
+            bool? privileged,
 
-            string target)
+            string? target)
         {
             Args = args;
             Command = command;

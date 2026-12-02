@@ -15,10 +15,10 @@ namespace Pulumi.Neon
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetBranchEndpointsResult>("neon:index/getBranchEndpoints:getBranchEndpoints", args ?? new GetBranchEndpointsArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetBranchEndpointsResult> Invoke(GetBranchEndpointsInvokeArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetBranchEndpointsResult>("neon:index/getBranchEndpoints:getBranchEndpoints", args ?? new GetBranchEndpointsInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetBranchEndpointsResult>("neon:index/getBranchEndpoints:getBranchEndpoints", args ?? new GetBranchEndpointsInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetBranchEndpointsResult> Invoke(GetBranchEndpointsInvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetBranchEndpointsResult>("neon:index/getBranchEndpoints:getBranchEndpoints", args ?? new GetBranchEndpointsInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetBranchEndpointsResult>("neon:index/getBranchEndpoints:getBranchEndpoints", args ?? new GetBranchEndpointsInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
     }
 
 

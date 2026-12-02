@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using Pulumi;
 using PulumiCrossCloud.Core;
@@ -89,16 +88,11 @@ public partial class AwsFargateCompute
                 ],
                 Tags = ToInputMap(_options.Tags),
             },
-            new CustomResourceOptions
-            {
-                Provider = _provider,
-                DependsOn = [podExecutionAttachment],
-            }
+            new CustomResourceOptions { Provider = _provider, DependsOn = [podExecutionAttachment] }
         );
 
         Input<string> kubeconfig =
-            _options.Kubeconfig
-            ?? CreateEksKubeconfig(clusterName, eksCluster, invokeOptions);
+            _options.Kubeconfig ?? CreateEksKubeconfig(clusterName, eksCluster, invokeOptions);
         var kubernetesProvider = new Pulumi.Kubernetes.Provider(
             $"{Name}-kubernetes-provider",
             new Pulumi.Kubernetes.ProviderArgs
@@ -319,8 +313,8 @@ public partial class AwsFargateCompute
 
         var endpoint = service.Status.Apply(status =>
             status.LoadBalancer?.Ingress.FirstOrDefault()?.Hostname
-                ?? status.LoadBalancer?.Ingress.FirstOrDefault()?.Ip
-                ?? string.Empty
+            ?? status.LoadBalancer?.Ingress.FirstOrDefault()?.Ip
+            ?? string.Empty
         );
         _eksFargateProfileArn = fargateProfile.Arn;
         _arn = _eksFargateProfileArn;
@@ -328,16 +322,14 @@ public partial class AwsFargateCompute
         _serviceUrl = endpoint.Apply(value => CreateEksServiceUrl(value, primaryExternalPort));
         _dnsTarget = endpoint;
 
-        _dependencies.AddRange(
-            [
-                podExecutionRole,
-                podExecutionAttachment,
-                fargateProfile,
-                kubernetesProvider,
-                deployment,
-                service,
-            ]
-        );
+        _dependencies.AddRange([
+            podExecutionRole,
+            podExecutionAttachment,
+            fargateProfile,
+            kubernetesProvider,
+            deployment,
+            service,
+        ]);
         if (kubernetesNamespace is not null)
             _dependencies.Add(kubernetesNamespace);
         if (kubernetesSecret is not null)
@@ -357,72 +349,25 @@ public partial class AwsFargateCompute
             invokeOptions
         );
 
-        return Output.Tuple(cluster, region).Apply(values =>
-        {
-            var clusterResult = values.Item1;
-            if (clusterResult.CertificateAuthorities.Length == 0)
-                throw new InvalidOperationException(
-                    $"EKS cluster '{clusterName}' did not return certificate authority data."
-                );
-
-            var document = new Dictionary<string, object?>
+        return Output
+            .Tuple(cluster, region, AwsKubernetesCluster.ResolveExecAuth(_options.EksExecAuth))
+            .Apply(values =>
             {
-                ["apiVersion"] = "v1",
-                ["kind"] = "Config",
-                ["current-context"] = clusterName,
-                ["clusters"] = new[]
-                {
-                    new Dictionary<string, object?>
-                    {
-                        ["name"] = clusterName,
-                        ["cluster"] = new Dictionary<string, object?>
-                        {
-                            ["server"] = clusterResult.Endpoint,
-                            ["certificate-authority-data"] = clusterResult
-                                .CertificateAuthorities[0]
-                                .Data,
-                        },
-                    },
-                },
-                ["contexts"] = new[]
-                {
-                    new Dictionary<string, object?>
-                    {
-                        ["name"] = clusterName,
-                        ["context"] = new Dictionary<string, object?>
-                        {
-                            ["cluster"] = clusterName,
-                            ["user"] = clusterName,
-                        },
-                    },
-                },
-                ["users"] = new[]
-                {
-                    new Dictionary<string, object?>
-                    {
-                        ["name"] = clusterName,
-                        ["user"] = new Dictionary<string, object?>
-                        {
-                            ["exec"] = new Dictionary<string, object?>
-                            {
-                                ["apiVersion"] = "client.authentication.k8s.io/v1beta1",
-                                ["command"] = "aws",
-                                ["args"] = new[]
-                                {
-                                    "eks",
-                                    "get-token",
-                                    "--cluster-name",
-                                    clusterName,
-                                    "--region",
-                                    values.Item2.Region,
-                                },
-                            },
-                        },
-                    },
-                },
-            };
-            return JsonSerializer.Serialize(document);
-        });
+                var clusterResult = values.Item1;
+                if (clusterResult.CertificateAuthorities.Length == 0)
+                    throw new InvalidOperationException(
+                        $"EKS cluster '{clusterName}' did not return certificate authority data."
+                    );
+
+                return AwsKubernetesCluster.SerializeKubeconfig(
+                    clusterName,
+                    clusterResult.Endpoint,
+                    clusterResult.CertificateAuthorities[0].Data,
+                    values.Item2.Region,
+                    clusterResult.ClusterId,
+                    values.Item3
+                );
+            });
     }
 
     private Dictionary<string, string> CreateEksAwaitAnnotations() =>
@@ -570,9 +515,7 @@ public partial class AwsFargateCompute
 
     private static string NormalizeKubernetesProtocol(string? protocol)
     {
-        var normalized = string.IsNullOrWhiteSpace(protocol)
-            ? "TCP"
-            : protocol.ToUpperInvariant();
+        var normalized = string.IsNullOrWhiteSpace(protocol) ? "TCP" : protocol.ToUpperInvariant();
         if (normalized is not ("TCP" or "UDP" or "SCTP"))
             throw new InvalidOperationException(
                 $"Kubernetes does not support the container protocol '{protocol}'."
@@ -582,8 +525,7 @@ public partial class AwsFargateCompute
 
     private static string GetKubernetesName(string value)
     {
-        var normalized = Regex.Replace(value.ToLowerInvariant(), "[^a-z0-9-]", "-")
-            .Trim('-');
+        var normalized = Regex.Replace(value.ToLowerInvariant(), "[^a-z0-9-]", "-").Trim('-');
         if (normalized.Length > 63)
             normalized = normalized[..63].TrimEnd('-');
         if (string.IsNullOrWhiteSpace(normalized))
@@ -594,10 +536,7 @@ public partial class AwsFargateCompute
         return normalized;
     }
 
-    partial void AddEksPolicy(
-        List<IPolicyStatement> statements,
-        ComputePermissions permission
-    )
+    partial void AddEksPolicy(List<IPolicyStatement> statements, ComputePermissions permission)
     {
         switch (permission)
         {

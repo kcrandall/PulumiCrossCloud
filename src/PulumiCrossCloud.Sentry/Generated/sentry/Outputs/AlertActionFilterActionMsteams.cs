@@ -25,6 +25,10 @@ namespace Pulumi.Sentry.Outputs
         /// The integration ID associated with the Microsoft Teams team.
         /// </summary>
         public readonly string TeamId;
+        /// <summary>
+        /// The Microsoft Teams team's underlying thread ID, as resolved and returned by Sentry (e.g. `19:xxxxxxxx@thread.tacv2`). Sentry resolves &lt;span pulumi-lang-nodejs="`teamId`" pulumi-lang-dotnet="`TeamId`" pulumi-lang-go="`teamId`" pulumi-lang-python="`team_id`" pulumi-lang-yaml="`teamId`" pulumi-lang-java="`teamId`" pulumi-lang-hcl="`team_id`"&gt;`teamId`&lt;/span&gt; into this value server-side.
+        /// </summary>
+        public readonly string? TeamThreadId;
 
         [OutputConstructor]
         private AlertActionFilterActionMsteams(
@@ -32,11 +36,14 @@ namespace Pulumi.Sentry.Outputs
 
             string integrationId,
 
-            string teamId)
+            string teamId,
+
+            string? teamThreadId)
         {
             ChannelName = channelName;
             IntegrationId = integrationId;
             TeamId = teamId;
+            TeamThreadId = teamThreadId;
         }
     }
 }

@@ -14,19 +14,19 @@ namespace Pulumi.Koyeb.Outputs
     public sealed class GetServiceDefinitionHealthCheckHttpResult
     {
         public readonly ImmutableArray<Outputs.GetServiceDefinitionHealthCheckHttpHeaderResult> Headers;
-        public readonly string Method;
-        public readonly string Path;
-        public readonly double Port;
+        public readonly string? Method;
+        public readonly string? Path;
+        public readonly double? Port;
 
         [OutputConstructor]
         private GetServiceDefinitionHealthCheckHttpResult(
             ImmutableArray<Outputs.GetServiceDefinitionHealthCheckHttpHeaderResult> headers,
 
-            string method,
+            string? method,
 
-            string path,
+            string? path,
 
-            double port)
+            double? port)
         {
             Headers = headers;
             Method = method;

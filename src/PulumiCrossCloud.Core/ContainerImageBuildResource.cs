@@ -20,17 +20,35 @@ public class ContainerImageBuildResource : ComponentResource
         string imageName,
         string dockerfilePath,
         string contextPath,
-        ImageArgs? imageArgs = null,
-        bool appendImageNameToRegistryUrl = true
+        ImageArgs? imageArgs = null
+    )
+        : this(name, registry, imageName, dockerfilePath, contextPath, imageArgs, !registry.IsRepositoryScoped) { }
+
+    public ContainerImageBuildResource(
+        string name,
+        IContainerRegistry registry,
+        string imageName,
+        string dockerfilePath,
+        string contextPath,
+        bool appendImageNameToRegistryUrl
+    )
+        : this(name, registry, imageName, dockerfilePath, contextPath, null, appendImageNameToRegistryUrl) { }
+
+    public ContainerImageBuildResource(
+        string name,
+        IContainerRegistry registry,
+        string imageName,
+        string dockerfilePath,
+        string contextPath,
+        ImageArgs? imageArgs,
+        bool appendImageNameToRegistryUrl
     )
         : base("crosscloud:core:ContainerImageBuildResource", name)
     {
         var contentHash = GenerateContentHash(contextPath, dockerfilePath);
         var imageTag = $"sha-{contentHash}";
 
-        var imageRepositoryUrl = registry.RegistryUrlOutput.Apply(url =>
-            appendImageNameToRegistryUrl ? $"{url.TrimEnd('/')}/{imageName}" : url.TrimEnd('/')
-        );
+        var imageRepositoryUrl = registry.GetImageRepository(imageName, appendImageNameToRegistryUrl);
         var shaRef = imageRepositoryUrl.Apply(url => $"{url}:{imageTag}");
         var latestRef = imageRepositoryUrl.Apply(url => $"{url}:latest");
 

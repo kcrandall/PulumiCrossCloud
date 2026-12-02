@@ -11,6 +11,7 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../../src/PulumiCrossCloud.BetterStack/PulumiCrossCloud.BetterStack.csproj" />
     <ProjectReference Include="../../src/PulumiCrossCloud.Azure/PulumiCrossCloud.Azure.csproj" />
     <ProjectReference Include="../../src/PulumiCrossCloud.Mailgun/PulumiCrossCloud.Mailgun.csproj" />
     <ProjectReference Include="../../src/PulumiCrossCloud.PostHog/PulumiCrossCloud.PostHog.csproj" />

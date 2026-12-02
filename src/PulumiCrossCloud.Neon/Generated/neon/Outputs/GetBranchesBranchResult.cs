@@ -13,23 +13,23 @@ namespace Pulumi.Neon.Outputs
     [OutputType]
     public sealed class GetBranchesBranchResult
     {
-        public readonly string Id;
-        public readonly double LogicalSize;
-        public readonly string Name;
-        public readonly string ParentId;
-        public readonly bool Primary;
+        public readonly string? Id;
+        public readonly double? LogicalSize;
+        public readonly string? Name;
+        public readonly string? ParentId;
+        public readonly bool? Primary;
 
         [OutputConstructor]
         private GetBranchesBranchResult(
-            string id,
+            string? id,
 
-            double logicalSize,
+            double? logicalSize,
 
-            string name,
+            string? name,
 
-            string parentId,
+            string? parentId,
 
-            bool primary)
+            bool? primary)
         {
             Id = id;
             LogicalSize = logicalSize;

@@ -13,16 +13,16 @@ namespace Pulumi.Sentry.Inputs
     public sealed class AlertActionFilterActionSlackGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Slack channel ID to send the notification to. This is an optional field that can be used to avoid rate-limiting.
+        /// The Slack channel ID to send the notification to. If &lt;span pulumi-lang-nodejs="`channelName`" pulumi-lang-dotnet="`ChannelName`" pulumi-lang-go="`channelName`" pulumi-lang-python="`channel_name`" pulumi-lang-yaml="`channelName`" pulumi-lang-java="`channelName`" pulumi-lang-hcl="`channel_name`"&gt;`channelName`&lt;/span&gt; is omitted, Sentry resolves the channel name from this ID. Set it to avoid rate-limiting and to keep the alert valid when the channel is renamed.
         /// </summary>
         [Input("channelId")]
         public Input<string>? ChannelId { get; set; }
 
         /// <summary>
-        /// The name of the Slack channel to send the notification to (e.g., #critical, Jane Schmidt).
+        /// The name of the Slack channel to send the notification to (e.g., #critical, Jane Schmidt). If omitted, Sentry resolves the name from &lt;span pulumi-lang-nodejs="`channelId`" pulumi-lang-dotnet="`ChannelId`" pulumi-lang-go="`channelId`" pulumi-lang-python="`channel_id`" pulumi-lang-yaml="`channelId`" pulumi-lang-java="`channelId`" pulumi-lang-hcl="`channel_id`"&gt;`channelId`&lt;/span&gt;. At least one of &lt;span pulumi-lang-nodejs="`channelName`" pulumi-lang-dotnet="`ChannelName`" pulumi-lang-go="`channelName`" pulumi-lang-python="`channel_name`" pulumi-lang-yaml="`channelName`" pulumi-lang-java="`channelName`" pulumi-lang-hcl="`channel_name`"&gt;`channelName`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`channelId`" pulumi-lang-dotnet="`ChannelId`" pulumi-lang-go="`channelId`" pulumi-lang-python="`channel_id`" pulumi-lang-yaml="`channelId`" pulumi-lang-java="`channelId`" pulumi-lang-hcl="`channel_id`"&gt;`channelId`&lt;/span&gt; must be set.
         /// </summary>
-        [Input("channelName", required: true)]
-        public Input<string> ChannelName { get; set; } = null!;
+        [Input("channelName")]
+        public Input<string>? ChannelName { get; set; }
 
         /// <summary>
         /// The ID of the Slack integration.

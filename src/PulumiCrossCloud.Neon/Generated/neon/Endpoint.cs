@@ -12,9 +12,15 @@ namespace Pulumi.Neon
     [NeonResourceType("neon:index/endpoint:Endpoint")]
     public partial class Endpoint : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Maximal value of the compute autoscaling limit.
+        /// </summary>
         [Output("autoscalingLimitMaxCu")]
         public Output<double> AutoscalingLimitMaxCu { get; private set; } = null!;
 
+        /// <summary>
+        /// Minimal value of the compute autoscaling limit.
+        /// </summary>
         [Output("autoscalingLimitMinCu")]
         public Output<double> AutoscalingLimitMinCu { get; private set; } = null!;
 
@@ -43,22 +49,20 @@ namespace Pulumi.Neon
         [Output("host")]
         public Output<string> Host { get; private set; } = null!;
 
+        /// <summary>
+        /// Endpoint URI for connection pooling.
+        /// </summary>
+        [Output("hostPooling")]
+        public Output<string> HostPooling { get; private set; } = null!;
+
+        /// <summary>
+        /// Compute name.
+        /// </summary>
+        [Output("name")]
+        public Output<string> Name { get; private set; } = null!;
+
         [Output("pgSettings")]
         public Output<ImmutableDictionary<string, string>?> PgSettings { get; private set; } = null!;
-
-        /// <summary>
-        /// Activate connection pooling.
-        /// See details: https://neon.tech/docs/connect/connection-pooling
-        /// </summary>
-        [Output("poolerEnabled")]
-        public Output<bool> PoolerEnabled { get; private set; } = null!;
-
-        /// <summary>
-        /// Mode of connections pooling.
-        /// See details: https://neon.tech/docs/connect/connection-pooling
-        /// </summary>
-        [Output("poolerMode")]
-        public Output<string> PoolerMode { get; private set; } = null!;
 
         /// <summary>
         /// Project ID.
@@ -85,7 +89,7 @@ namespace Pulumi.Neon
         public Output<double> SuspendTimeoutSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// Access type. **Note** that &lt;span pulumi-lang-nodejs=""readWrite"" pulumi-lang-dotnet=""ReadWrite"" pulumi-lang-go=""readWrite"" pulumi-lang-python=""read_write"" pulumi-lang-yaml=""readWrite"" pulumi-lang-java=""readWrite""&gt;"read_write"&lt;/span&gt; is the only supported type yet.
+        /// Access type. **Note** that a single branch can have only one &lt;span pulumi-lang-nodejs=""readWrite"" pulumi-lang-dotnet=""ReadWrite"" pulumi-lang-go=""readWrite"" pulumi-lang-python=""read_write"" pulumi-lang-yaml=""readWrite"" pulumi-lang-java=""readWrite"" pulumi-lang-hcl=""read_write""&gt;"readWrite"&lt;/span&gt; endpoint.
         /// </summary>
         [Output("type")]
         public Output<string?> Type { get; private set; } = null!;
@@ -136,9 +140,15 @@ namespace Pulumi.Neon
 
     public sealed class EndpointArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Maximal value of the compute autoscaling limit.
+        /// </summary>
         [Input("autoscalingLimitMaxCu")]
         public Input<double>? AutoscalingLimitMaxCu { get; set; }
 
+        /// <summary>
+        /// Minimal value of the compute autoscaling limit.
+        /// </summary>
         [Input("autoscalingLimitMinCu")]
         public Input<double>? AutoscalingLimitMinCu { get; set; }
 
@@ -161,6 +171,12 @@ namespace Pulumi.Neon
         [Input("disabled")]
         public Input<bool>? Disabled { get; set; }
 
+        /// <summary>
+        /// Compute name.
+        /// </summary>
+        [Input("name")]
+        public Input<string>? Name { get; set; }
+
         [Input("pgSettings")]
         private InputMap<string>? _pgSettings;
         public InputMap<string> PgSettings
@@ -168,20 +184,6 @@ namespace Pulumi.Neon
             get => _pgSettings ?? (_pgSettings = new InputMap<string>());
             set => _pgSettings = value;
         }
-
-        /// <summary>
-        /// Activate connection pooling.
-        /// See details: https://neon.tech/docs/connect/connection-pooling
-        /// </summary>
-        [Input("poolerEnabled")]
-        public Input<bool>? PoolerEnabled { get; set; }
-
-        /// <summary>
-        /// Mode of connections pooling.
-        /// See details: https://neon.tech/docs/connect/connection-pooling
-        /// </summary>
-        [Input("poolerMode")]
-        public Input<string>? PoolerMode { get; set; }
 
         /// <summary>
         /// Project ID.
@@ -205,7 +207,7 @@ namespace Pulumi.Neon
         public Input<double>? SuspendTimeoutSeconds { get; set; }
 
         /// <summary>
-        /// Access type. **Note** that &lt;span pulumi-lang-nodejs=""readWrite"" pulumi-lang-dotnet=""ReadWrite"" pulumi-lang-go=""readWrite"" pulumi-lang-python=""read_write"" pulumi-lang-yaml=""readWrite"" pulumi-lang-java=""readWrite""&gt;"read_write"&lt;/span&gt; is the only supported type yet.
+        /// Access type. **Note** that a single branch can have only one &lt;span pulumi-lang-nodejs=""readWrite"" pulumi-lang-dotnet=""ReadWrite"" pulumi-lang-go=""readWrite"" pulumi-lang-python=""read_write"" pulumi-lang-yaml=""readWrite"" pulumi-lang-java=""readWrite"" pulumi-lang-hcl=""read_write""&gt;"readWrite"&lt;/span&gt; endpoint.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -218,9 +220,15 @@ namespace Pulumi.Neon
 
     public sealed class EndpointState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Maximal value of the compute autoscaling limit.
+        /// </summary>
         [Input("autoscalingLimitMaxCu")]
         public Input<double>? AutoscalingLimitMaxCu { get; set; }
 
+        /// <summary>
+        /// Minimal value of the compute autoscaling limit.
+        /// </summary>
         [Input("autoscalingLimitMinCu")]
         public Input<double>? AutoscalingLimitMinCu { get; set; }
 
@@ -249,6 +257,18 @@ namespace Pulumi.Neon
         [Input("host")]
         public Input<string>? Host { get; set; }
 
+        /// <summary>
+        /// Endpoint URI for connection pooling.
+        /// </summary>
+        [Input("hostPooling")]
+        public Input<string>? HostPooling { get; set; }
+
+        /// <summary>
+        /// Compute name.
+        /// </summary>
+        [Input("name")]
+        public Input<string>? Name { get; set; }
+
         [Input("pgSettings")]
         private InputMap<string>? _pgSettings;
         public InputMap<string> PgSettings
@@ -256,20 +276,6 @@ namespace Pulumi.Neon
             get => _pgSettings ?? (_pgSettings = new InputMap<string>());
             set => _pgSettings = value;
         }
-
-        /// <summary>
-        /// Activate connection pooling.
-        /// See details: https://neon.tech/docs/connect/connection-pooling
-        /// </summary>
-        [Input("poolerEnabled")]
-        public Input<bool>? PoolerEnabled { get; set; }
-
-        /// <summary>
-        /// Mode of connections pooling.
-        /// See details: https://neon.tech/docs/connect/connection-pooling
-        /// </summary>
-        [Input("poolerMode")]
-        public Input<string>? PoolerMode { get; set; }
 
         /// <summary>
         /// Project ID.
@@ -296,7 +302,7 @@ namespace Pulumi.Neon
         public Input<double>? SuspendTimeoutSeconds { get; set; }
 
         /// <summary>
-        /// Access type. **Note** that &lt;span pulumi-lang-nodejs=""readWrite"" pulumi-lang-dotnet=""ReadWrite"" pulumi-lang-go=""readWrite"" pulumi-lang-python=""read_write"" pulumi-lang-yaml=""readWrite"" pulumi-lang-java=""readWrite""&gt;"read_write"&lt;/span&gt; is the only supported type yet.
+        /// Access type. **Note** that a single branch can have only one &lt;span pulumi-lang-nodejs=""readWrite"" pulumi-lang-dotnet=""ReadWrite"" pulumi-lang-go=""readWrite"" pulumi-lang-python=""read_write"" pulumi-lang-yaml=""readWrite"" pulumi-lang-java=""readWrite"" pulumi-lang-hcl=""read_write""&gt;"readWrite"&lt;/span&gt; endpoint.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

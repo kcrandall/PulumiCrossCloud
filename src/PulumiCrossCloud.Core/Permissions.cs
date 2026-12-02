@@ -64,6 +64,7 @@ public enum ComputeServiceType
     KoyebService,
     FlyMachine,
     DigitalOceanAppPlatform,
+    BetterStackKubernetes,
 }
 
 public enum EmailPermissions

@@ -15,4 +15,5 @@ public enum CloudProvider
     DigitalOcean,
     Bird,
     Other,
+    BetterStack,
 }

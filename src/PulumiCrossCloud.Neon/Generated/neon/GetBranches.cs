@@ -15,10 +15,10 @@ namespace Pulumi.Neon
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetBranchesResult>("neon:index/getBranches:getBranches", args ?? new GetBranchesArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetBranchesResult> Invoke(GetBranchesInvokeArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetBranchesResult>("neon:index/getBranches:getBranches", args ?? new GetBranchesInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetBranchesResult>("neon:index/getBranches:getBranches", args ?? new GetBranchesInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetBranchesResult> Invoke(GetBranchesInvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetBranchesResult>("neon:index/getBranches:getBranches", args ?? new GetBranchesInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetBranchesResult>("neon:index/getBranches:getBranches", args ?? new GetBranchesInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
     }
 
 

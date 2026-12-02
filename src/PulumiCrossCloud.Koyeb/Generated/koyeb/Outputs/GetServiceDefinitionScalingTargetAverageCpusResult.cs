@@ -13,10 +13,10 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionScalingTargetAverageCpusResult
     {
-        public readonly double Value;
+        public readonly double? Value;
 
         [OutputConstructor]
-        private GetServiceDefinitionScalingTargetAverageCpusResult(double value)
+        private GetServiceDefinitionScalingTargetAverageCpusResult(double? value)
         {
             Value = value;
         }

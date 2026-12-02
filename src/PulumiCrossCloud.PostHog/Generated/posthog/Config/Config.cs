@@ -54,7 +54,7 @@ namespace Pulumi.Posthog
 
         private static readonly __Value<string?> _organizationId = new __Value<string?>(() => __config.Get("organizationId"));
         /// <summary>
-        /// Default organization to target. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization). Slugs and `@current` are resolved to a UUID for API calls. Can be set via `POSTHOG_ORGANIZATION_ID` environment variable.
+        /// Default organization to target. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls. `@current` is not accepted. Can be set via `POSTHOG_ORGANIZATION_ID` environment variable.
         /// </summary>
         public static string? OrganizationId
         {

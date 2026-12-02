@@ -1,0 +1,3 @@
+name: betterstack-kafka
+runtime: dotnet
+description: A private Better Stack Kafka cluster with separate producer and consumer users

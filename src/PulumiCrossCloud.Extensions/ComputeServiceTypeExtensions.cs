@@ -23,6 +23,7 @@ public static class ComputeServiceTypeExtensions
             ComputeServiceType.KoyebService => "Koyeb Service",
             ComputeServiceType.FlyMachine => "Fly.io Machine",
             ComputeServiceType.DigitalOceanAppPlatform => "DigitalOcean App Platform",
+            ComputeServiceType.BetterStackKubernetes => "Better Stack Kubernetes",
             _ => serviceType.ToString(),
         };
     }
@@ -46,6 +47,7 @@ public static class ComputeServiceTypeExtensions
             ComputeServiceType.KoyebService => CloudProvider.Koyeb,
             ComputeServiceType.FlyMachine => CloudProvider.Fly,
             ComputeServiceType.DigitalOceanAppPlatform => CloudProvider.DigitalOcean,
+            ComputeServiceType.BetterStackKubernetes => CloudProvider.BetterStack,
             _ => throw new ArgumentException($"Unknown service type: {serviceType}"),
         };
     }
@@ -92,6 +94,7 @@ public static class ComputeServiceTypeExtensions
             ComputeServiceType.EC2 => false,
             ComputeServiceType.AppService => false,
             ComputeServiceType.ComputeEngine => false,
+            ComputeServiceType.BetterStackKubernetes => true,
             _ => false,
         };
     }
@@ -170,6 +173,11 @@ public static class ComputeServiceTypeExtensions
                 "APIs",
                 "Managed container apps",
             },
+            ComputeServiceType.BetterStackKubernetes =>
+            [
+                "Containerized APIs",
+                "Background workers",
+            ],
             _ => new[] { "General purpose computing" },
         };
     }
@@ -194,6 +202,8 @@ public static class ComputeServiceTypeExtensions
             ComputeServiceType.FlyMachine => "Pay per machine resources and usage",
             ComputeServiceType.DigitalOceanAppPlatform =>
                 "Pay per App Platform instance size and count",
+            ComputeServiceType.BetterStackKubernetes =>
+                "Pay for worker nodes and provisioned cloud resources",
             _ => "Variable billing model",
         };
     }

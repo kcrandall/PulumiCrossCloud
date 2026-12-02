@@ -1,4 +1,4 @@
-# Cloud Run and Neon compute policies
+# Cloud Run, Neon, and OpenSearch scaling
 
 `GcpCloudRunCompute.CpuIdle` controls CPU allocation between requests. Leave it null
 to preserve Google's default, set it true for request-based allocation, or set it
@@ -13,8 +13,7 @@ fixed quarter-CU compute. A suspend timeout of 300 allows scale-to-zero after fi
 minutes of inactivity; -1 disables suspension and requires a paid Neon plan. Zero
 uses Neon's five-minute default. Null leaves a setting unchanged.
 
-The Neon provider's project defaults do not update the live compute, so the library
-updates that endpoint through the native `crosscloud-neon` provider
+The library manages the existing primary endpoint in place through the native `crosscloud-neon` provider
 (`NeonEndpointSettings`, see [native provider plugins](provider-plugins.md)). It needs the
 API key supplied to `NeonCloudResourceFactory` (or `neon:apiKey` when constructing the
 database without a provider). It sends only the settings that differ, waits until Neon
@@ -22,3 +21,9 @@ reports them, and never creates or deletes endpoints; removing the settings leav
 compute as it is. `NeonPostgresDatabase.ComputeSettings` exposes the confirmed policy as
 JSON, and `EndpointSettings` is the resource itself. `pulumi refresh` reports changes made
 in the Neon console, and the next `pulumi up` restores the requested values.
+
+## Amazon OpenSearch Serverless NextGen
+
+`new AwsCloudResourceFactory().CreateSearchDatabase("catalog", SearchDatabaseType.OpenSearch)` creates a NextGen collection group and a search collection in it. The default minimum is zero OCUs for both indexing and search, with a maximum of 96 OCUs each. Set the corresponding properties on `AwsSearchDatabaseOptions` to change the limits. Set `CollectionType` to `"VECTORSEARCH"` or `"TIMESERIES"` for vector search or time-series data.
+
+AWS scales idle compute to zero after ten minutes without requests across the group. The first search or indexing request after idle can take 10–30 seconds. Stored data continues to incur storage charges. Configure network and data access policies for the clients that will use the collection. [AWS scale-to-zero guide](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-scale-to-zero.html)

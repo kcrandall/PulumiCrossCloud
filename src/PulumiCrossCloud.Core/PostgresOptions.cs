@@ -13,7 +13,14 @@ public interface IPostgresOptions
 
 public class PostgresOptions : IPostgresOptions
 {
-    public int MajorVersion { get; set; } = 17;
+    /// <summary>An explicit major version, or null when the provider can use its default.</summary>
+    public int? RequestedMajorVersion { get; private set; }
+
+    public int MajorVersion
+    {
+        get => RequestedMajorVersion ?? 17;
+        set => RequestedMajorVersion = value;
+    }
     public int? MinorVersion { get; set; }
     public string? Region { get; set; }
     public bool EnableLogicalReplication { get; set; } = false;

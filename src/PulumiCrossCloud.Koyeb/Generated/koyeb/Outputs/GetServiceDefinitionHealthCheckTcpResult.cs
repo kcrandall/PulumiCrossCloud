@@ -13,10 +13,10 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionHealthCheckTcpResult
     {
-        public readonly double Port;
+        public readonly double? Port;
 
         [OutputConstructor]
-        private GetServiceDefinitionHealthCheckTcpResult(double port)
+        private GetServiceDefinitionHealthCheckTcpResult(double? port)
         {
             Port = port;
         }

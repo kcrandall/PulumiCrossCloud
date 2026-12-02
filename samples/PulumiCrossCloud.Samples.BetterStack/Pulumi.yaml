@@ -1,0 +1,3 @@
+name: betterstack-fixed-machine
+runtime: dotnet
+description: One fixed-capacity Better Stack Cloud server

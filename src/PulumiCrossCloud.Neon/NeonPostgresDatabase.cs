@@ -57,7 +57,7 @@ public class NeonPostgresDatabase : IPostgresDatabase
                 {
                     "enableLogicalReplication",
                     "branch",
-                    "defaultEndpointSettings",
+                    "primaryCompute",
                     "pgVersion",
                     "computeProvisioner",
                     "databaseHost",

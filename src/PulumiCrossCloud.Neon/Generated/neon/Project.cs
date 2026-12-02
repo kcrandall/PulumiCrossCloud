@@ -21,19 +21,39 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
-        /// Apply the allow-list to the primary branch only.
-        /// Note that the feature is available to the Neon Scale plans only.
-        /// </summary>
-        [Output("allowedIpsPrimaryBranchOnly")]
-        public Output<string?> AllowedIpsPrimaryBranchOnly { get; private set; } = null!;
-
-        /// <summary>
-        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
         /// Apply the allow-list to the protected branches only.
         /// Note that the feature is available to the Neon Scale plans only.
         /// </summary>
         [Output("allowedIpsProtectedBranchesOnly")]
         public Output<string?> AllowedIpsProtectedBranchesOnly { get; private set; } = null!;
+
+        /// <summary>
+        /// Maximal value of the project-wide autoscaling limit.
+        /// Note that it is not retrospectively applicable, i.e., existing compute resources are not affected by this configuration.
+        /// </summary>
+        [Output("autoscalingLimitMaxCu")]
+        public Output<double> AutoscalingLimitMaxCu { get; private set; } = null!;
+
+        /// <summary>
+        /// Minimal value of the project-wide autoscaling limit.
+        /// Note that it is not retrospectively applicable, i.e., existing compute resources are not affected by this configuration.
+        /// </summary>
+        [Output("autoscalingLimitMinCu")]
+        public Output<double> AutoscalingLimitMinCu { get; private set; } = null!;
+
+        /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Block connections from public internet. This supersedes the AllowedIPs list.
+        /// </summary>
+        [Output("blockPublicConnections")]
+        public Output<string?> BlockPublicConnections { get; private set; } = null!;
+
+        /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Block connections that use VPC endpoints.
+        /// </summary>
+        [Output("blockVpcConnections")]
+        public Output<string?> BlockVpcConnections { get; private set; } = null!;
 
         [Output("branch")]
         public Output<Outputs.ProjectBranch?> Branch { get; private set; } = null!;
@@ -52,10 +72,22 @@ namespace Pulumi.Neon
         public Output<string> ConnectionUri { get; private set; } = null!;
 
         /// <summary>
+        /// Default connection uri with the traffic via pooler. **Note** that it contains access credentials.
+        /// </summary>
+        [Output("connectionUriPooler")]
+        public Output<string> ConnectionUriPooler { get; private set; } = null!;
+
+        /// <summary>
         /// Default database host.
         /// </summary>
         [Output("databaseHost")]
         public Output<string> DatabaseHost { get; private set; } = null!;
+
+        /// <summary>
+        /// Default endpoint host via pooler.
+        /// </summary>
+        [Output("databaseHostPooler")]
+        public Output<string> DatabaseHostPooler { get; private set; } = null!;
 
         /// <summary>
         /// Default database name.
@@ -82,29 +114,50 @@ namespace Pulumi.Neon
         public Output<string> DefaultBranchId { get; private set; } = null!;
 
         /// <summary>
+        /// Set default branch as protected. **Note** that the default value is false.
+        /// </summary>
+        [Output("defaultBranchProtected")]
+        public Output<bool?> DefaultBranchProtected { get; private set; } = null!;
+
+        /// <summary>
         /// Default endpoint ID.
         /// </summary>
         [Output("defaultEndpointId")]
         public Output<string> DefaultEndpointId { get; private set; } = null!;
 
-        [Output("defaultEndpointSettings")]
-        public Output<Outputs.ProjectDefaultEndpointSettings?> DefaultEndpointSettings { get; private set; } = null!;
-
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
         /// Sets wal_level=logical for all compute endpoints in this project.
-        /// All active endpoints will be suspended. Once enabled, logical replication cannot be disabled.
-        /// See details: https://neon.tech/docs/introduction/logical-replication
+        /// All active endpoints will be suspended. See details: https://neon.tech/docs/introduction/logical-replication
+        /// **Note**: removal of this config from the manifest will correspond to the API call with the respective setting set to false.
+        ///
+        /// **Warning**: Once enabled, logical replication cannot be disabled.
         /// </summary>
         [Output("enableLogicalReplication")]
         public Output<string?> EnableLogicalReplication { get; private set; } = null!;
 
         /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Enable HIPAA compliance for the project.
+        /// Note that HIPAA must be configured for the organization first.
+        ///
+        /// **Warning**: Once enabled, HIPAA cannot be disabled.
+        /// </summary>
+        [Output("hipaa")]
+        public Output<string?> Hipaa { get; private set; } = null!;
+
+        /// <summary>
         /// The number of seconds to retain the point-in-time restore (PITR) backup history for this project.
-        /// Default: 7 days, see https://neon.tech/docs/reference/glossary#point-in-time-restore.
+        /// Default: 1 day, see https://neon.tech/docs/reference/glossary#point-in-time-restore.
         /// </summary>
         [Output("historyRetentionSeconds")]
         public Output<double?> HistoryRetentionSeconds { get; private set; } = null!;
+
+        /// <summary>
+        /// A time period during which Neon may perform maintenance on the project's infrastructure. During this time, the project's compute endpoints may be unavailable and existing connections can be interrupted.
+        /// </summary>
+        [Output("maintenanceWindow")]
+        public Output<Outputs.ProjectMaintenanceWindow?> MaintenanceWindow { get; private set; } = null!;
 
         /// <summary>
         /// Project name.
@@ -125,17 +178,23 @@ namespace Pulumi.Neon
         public Output<double> PgVersion { get; private set; } = null!;
 
         /// <summary>
+        /// Primary read-write compute resource provisioned with the project.
+        /// </summary>
+        [Output("primaryCompute")]
+        public Output<Outputs.ProjectPrimaryCompute?> PrimaryCompute { get; private set; } = null!;
+
+        /// <summary>
         /// Per-project consumption quota. If the quota is exceeded, all active computes
         /// are automatically suspended and it will not be possible to start them with
         /// an API method call or incoming proxy connections. The only exception is
         /// logical_size_bytes, which is applied on per-branch basis, i.e., only the
-        /// compute on the branch that exceeds the&lt;span pulumi-lang-nodejs=" logicalSize " pulumi-lang-dotnet=" LogicalSize " pulumi-lang-go=" logicalSize " pulumi-lang-python=" logical_size " pulumi-lang-yaml=" logicalSize " pulumi-lang-java=" logicalSize "&gt; logical_size &lt;/span&gt;quota will be suspended.
-        /// 
+        /// compute on the branch that exceeds the&lt;span pulumi-lang-nodejs=" logicalSize " pulumi-lang-dotnet=" LogicalSize " pulumi-lang-go=" logicalSize " pulumi-lang-python=" logical_size " pulumi-lang-yaml=" logicalSize " pulumi-lang-java=" logicalSize " pulumi-lang-hcl=" logical_size "&gt; logicalSize &lt;/span&gt;quota will be suspended.
+        ///
         /// Quotas are enforced based on per-project consumption metrics with the same names,
         /// which are reset at the end of each billing period (the first day of the month).
         /// Logical size is also an exception in this case, as it represents the total size
         /// of data stored in a branch, so it is not reset.
-        /// 
+        ///
         /// The zero value per attributed means 'unlimited'.
         /// </summary>
         [Output("quota")]
@@ -149,11 +208,20 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
-        /// Whether or not passwords are stored for roles in the Neon project. 
+        /// Whether or not passwords are stored for roles in the Neon project.
         /// Storing passwords facilitates access to Neon features that require authorization.
         /// </summary>
         [Output("storePassword")]
         public Output<string?> StorePassword { get; private set; } = null!;
+
+        /// <summary>
+        /// Duration of inactivity in seconds after which the compute endpoint is automatically suspended.
+        /// The value 0 means use the global default.
+        /// The value -1 means never suspend. The default value is 300 seconds (5 minutes).
+        /// The maximum value is 604800 seconds (1 week)
+        /// </summary>
+        [Output("suspendTimeoutSeconds")]
+        public Output<double> SuspendTimeoutSeconds { get; private set; } = null!;
 
 
         /// <summary>
@@ -181,6 +249,7 @@ namespace Pulumi.Neon
                 AdditionalSecretOutputs =
                 {
                     "connectionUri",
+                    "connectionUriPooler",
                     "databasePassword",
                 },
             };
@@ -221,19 +290,39 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
-        /// Apply the allow-list to the primary branch only.
-        /// Note that the feature is available to the Neon Scale plans only.
-        /// </summary>
-        [Input("allowedIpsPrimaryBranchOnly")]
-        public Input<string>? AllowedIpsPrimaryBranchOnly { get; set; }
-
-        /// <summary>
-        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
         /// Apply the allow-list to the protected branches only.
         /// Note that the feature is available to the Neon Scale plans only.
         /// </summary>
         [Input("allowedIpsProtectedBranchesOnly")]
         public Input<string>? AllowedIpsProtectedBranchesOnly { get; set; }
+
+        /// <summary>
+        /// Maximal value of the project-wide autoscaling limit.
+        /// Note that it is not retrospectively applicable, i.e., existing compute resources are not affected by this configuration.
+        /// </summary>
+        [Input("autoscalingLimitMaxCu")]
+        public Input<double>? AutoscalingLimitMaxCu { get; set; }
+
+        /// <summary>
+        /// Minimal value of the project-wide autoscaling limit.
+        /// Note that it is not retrospectively applicable, i.e., existing compute resources are not affected by this configuration.
+        /// </summary>
+        [Input("autoscalingLimitMinCu")]
+        public Input<double>? AutoscalingLimitMinCu { get; set; }
+
+        /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Block connections from public internet. This supersedes the AllowedIPs list.
+        /// </summary>
+        [Input("blockPublicConnections")]
+        public Input<string>? BlockPublicConnections { get; set; }
+
+        /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Block connections that use VPC endpoints.
+        /// </summary>
+        [Input("blockVpcConnections")]
+        public Input<string>? BlockVpcConnections { get; set; }
 
         [Input("branch")]
         public Input<Inputs.ProjectBranchArgs>? Branch { get; set; }
@@ -245,24 +334,45 @@ namespace Pulumi.Neon
         [Input("computeProvisioner")]
         public Input<string>? ComputeProvisioner { get; set; }
 
-        [Input("defaultEndpointSettings")]
-        public Input<Inputs.ProjectDefaultEndpointSettingsArgs>? DefaultEndpointSettings { get; set; }
+        /// <summary>
+        /// Set default branch as protected. **Note** that the default value is false.
+        /// </summary>
+        [Input("defaultBranchProtected")]
+        public Input<bool>? DefaultBranchProtected { get; set; }
 
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
         /// Sets wal_level=logical for all compute endpoints in this project.
-        /// All active endpoints will be suspended. Once enabled, logical replication cannot be disabled.
-        /// See details: https://neon.tech/docs/introduction/logical-replication
+        /// All active endpoints will be suspended. See details: https://neon.tech/docs/introduction/logical-replication
+        /// **Note**: removal of this config from the manifest will correspond to the API call with the respective setting set to false.
+        ///
+        /// **Warning**: Once enabled, logical replication cannot be disabled.
         /// </summary>
         [Input("enableLogicalReplication")]
         public Input<string>? EnableLogicalReplication { get; set; }
 
         /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Enable HIPAA compliance for the project.
+        /// Note that HIPAA must be configured for the organization first.
+        ///
+        /// **Warning**: Once enabled, HIPAA cannot be disabled.
+        /// </summary>
+        [Input("hipaa")]
+        public Input<string>? Hipaa { get; set; }
+
+        /// <summary>
         /// The number of seconds to retain the point-in-time restore (PITR) backup history for this project.
-        /// Default: 7 days, see https://neon.tech/docs/reference/glossary#point-in-time-restore.
+        /// Default: 1 day, see https://neon.tech/docs/reference/glossary#point-in-time-restore.
         /// </summary>
         [Input("historyRetentionSeconds")]
         public Input<double>? HistoryRetentionSeconds { get; set; }
+
+        /// <summary>
+        /// A time period during which Neon may perform maintenance on the project's infrastructure. During this time, the project's compute endpoints may be unavailable and existing connections can be interrupted.
+        /// </summary>
+        [Input("maintenanceWindow")]
+        public Input<Inputs.ProjectMaintenanceWindowArgs>? MaintenanceWindow { get; set; }
 
         /// <summary>
         /// Project name.
@@ -283,17 +393,23 @@ namespace Pulumi.Neon
         public Input<double>? PgVersion { get; set; }
 
         /// <summary>
+        /// Primary read-write compute resource provisioned with the project.
+        /// </summary>
+        [Input("primaryCompute")]
+        public Input<Inputs.ProjectPrimaryComputeArgs>? PrimaryCompute { get; set; }
+
+        /// <summary>
         /// Per-project consumption quota. If the quota is exceeded, all active computes
         /// are automatically suspended and it will not be possible to start them with
         /// an API method call or incoming proxy connections. The only exception is
         /// logical_size_bytes, which is applied on per-branch basis, i.e., only the
-        /// compute on the branch that exceeds the&lt;span pulumi-lang-nodejs=" logicalSize " pulumi-lang-dotnet=" LogicalSize " pulumi-lang-go=" logicalSize " pulumi-lang-python=" logical_size " pulumi-lang-yaml=" logicalSize " pulumi-lang-java=" logicalSize "&gt; logical_size &lt;/span&gt;quota will be suspended.
-        /// 
+        /// compute on the branch that exceeds the&lt;span pulumi-lang-nodejs=" logicalSize " pulumi-lang-dotnet=" LogicalSize " pulumi-lang-go=" logicalSize " pulumi-lang-python=" logical_size " pulumi-lang-yaml=" logicalSize " pulumi-lang-java=" logicalSize " pulumi-lang-hcl=" logical_size "&gt; logicalSize &lt;/span&gt;quota will be suspended.
+        ///
         /// Quotas are enforced based on per-project consumption metrics with the same names,
         /// which are reset at the end of each billing period (the first day of the month).
         /// Logical size is also an exception in this case, as it represents the total size
         /// of data stored in a branch, so it is not reset.
-        /// 
+        ///
         /// The zero value per attributed means 'unlimited'.
         /// </summary>
         [Input("quota")]
@@ -307,11 +423,20 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
-        /// Whether or not passwords are stored for roles in the Neon project. 
+        /// Whether or not passwords are stored for roles in the Neon project.
         /// Storing passwords facilitates access to Neon features that require authorization.
         /// </summary>
         [Input("storePassword")]
         public Input<string>? StorePassword { get; set; }
+
+        /// <summary>
+        /// Duration of inactivity in seconds after which the compute endpoint is automatically suspended.
+        /// The value 0 means use the global default.
+        /// The value -1 means never suspend. The default value is 300 seconds (5 minutes).
+        /// The maximum value is 604800 seconds (1 week)
+        /// </summary>
+        [Input("suspendTimeoutSeconds")]
+        public Input<double>? SuspendTimeoutSeconds { get; set; }
 
         public ProjectArgs()
         {
@@ -336,19 +461,39 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
-        /// Apply the allow-list to the primary branch only.
-        /// Note that the feature is available to the Neon Scale plans only.
-        /// </summary>
-        [Input("allowedIpsPrimaryBranchOnly")]
-        public Input<string>? AllowedIpsPrimaryBranchOnly { get; set; }
-
-        /// <summary>
-        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
         /// Apply the allow-list to the protected branches only.
         /// Note that the feature is available to the Neon Scale plans only.
         /// </summary>
         [Input("allowedIpsProtectedBranchesOnly")]
         public Input<string>? AllowedIpsProtectedBranchesOnly { get; set; }
+
+        /// <summary>
+        /// Maximal value of the project-wide autoscaling limit.
+        /// Note that it is not retrospectively applicable, i.e., existing compute resources are not affected by this configuration.
+        /// </summary>
+        [Input("autoscalingLimitMaxCu")]
+        public Input<double>? AutoscalingLimitMaxCu { get; set; }
+
+        /// <summary>
+        /// Minimal value of the project-wide autoscaling limit.
+        /// Note that it is not retrospectively applicable, i.e., existing compute resources are not affected by this configuration.
+        /// </summary>
+        [Input("autoscalingLimitMinCu")]
+        public Input<double>? AutoscalingLimitMinCu { get; set; }
+
+        /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Block connections from public internet. This supersedes the AllowedIPs list.
+        /// </summary>
+        [Input("blockPublicConnections")]
+        public Input<string>? BlockPublicConnections { get; set; }
+
+        /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Block connections that use VPC endpoints.
+        /// </summary>
+        [Input("blockVpcConnections")]
+        public Input<string>? BlockVpcConnections { get; set; }
 
         [Input("branch")]
         public Input<Inputs.ProjectBranchGetArgs>? Branch { get; set; }
@@ -376,11 +521,33 @@ namespace Pulumi.Neon
             }
         }
 
+        [Input("connectionUriPooler")]
+        private Input<string>? _connectionUriPooler;
+
+        /// <summary>
+        /// Default connection uri with the traffic via pooler. **Note** that it contains access credentials.
+        /// </summary>
+        public Input<string>? ConnectionUriPooler
+        {
+            get => _connectionUriPooler;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _connectionUriPooler = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         /// <summary>
         /// Default database host.
         /// </summary>
         [Input("databaseHost")]
         public Input<string>? DatabaseHost { get; set; }
+
+        /// <summary>
+        /// Default endpoint host via pooler.
+        /// </summary>
+        [Input("databaseHostPooler")]
+        public Input<string>? DatabaseHostPooler { get; set; }
 
         /// <summary>
         /// Default database name.
@@ -417,29 +584,50 @@ namespace Pulumi.Neon
         public Input<string>? DefaultBranchId { get; set; }
 
         /// <summary>
+        /// Set default branch as protected. **Note** that the default value is false.
+        /// </summary>
+        [Input("defaultBranchProtected")]
+        public Input<bool>? DefaultBranchProtected { get; set; }
+
+        /// <summary>
         /// Default endpoint ID.
         /// </summary>
         [Input("defaultEndpointId")]
         public Input<string>? DefaultEndpointId { get; set; }
 
-        [Input("defaultEndpointSettings")]
-        public Input<Inputs.ProjectDefaultEndpointSettingsGetArgs>? DefaultEndpointSettings { get; set; }
-
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
         /// Sets wal_level=logical for all compute endpoints in this project.
-        /// All active endpoints will be suspended. Once enabled, logical replication cannot be disabled.
-        /// See details: https://neon.tech/docs/introduction/logical-replication
+        /// All active endpoints will be suspended. See details: https://neon.tech/docs/introduction/logical-replication
+        /// **Note**: removal of this config from the manifest will correspond to the API call with the respective setting set to false.
+        ///
+        /// **Warning**: Once enabled, logical replication cannot be disabled.
         /// </summary>
         [Input("enableLogicalReplication")]
         public Input<string>? EnableLogicalReplication { get; set; }
 
         /// <summary>
+        /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
+        /// Enable HIPAA compliance for the project.
+        /// Note that HIPAA must be configured for the organization first.
+        ///
+        /// **Warning**: Once enabled, HIPAA cannot be disabled.
+        /// </summary>
+        [Input("hipaa")]
+        public Input<string>? Hipaa { get; set; }
+
+        /// <summary>
         /// The number of seconds to retain the point-in-time restore (PITR) backup history for this project.
-        /// Default: 7 days, see https://neon.tech/docs/reference/glossary#point-in-time-restore.
+        /// Default: 1 day, see https://neon.tech/docs/reference/glossary#point-in-time-restore.
         /// </summary>
         [Input("historyRetentionSeconds")]
         public Input<double>? HistoryRetentionSeconds { get; set; }
+
+        /// <summary>
+        /// A time period during which Neon may perform maintenance on the project's infrastructure. During this time, the project's compute endpoints may be unavailable and existing connections can be interrupted.
+        /// </summary>
+        [Input("maintenanceWindow")]
+        public Input<Inputs.ProjectMaintenanceWindowGetArgs>? MaintenanceWindow { get; set; }
 
         /// <summary>
         /// Project name.
@@ -460,17 +648,23 @@ namespace Pulumi.Neon
         public Input<double>? PgVersion { get; set; }
 
         /// <summary>
+        /// Primary read-write compute resource provisioned with the project.
+        /// </summary>
+        [Input("primaryCompute")]
+        public Input<Inputs.ProjectPrimaryComputeGetArgs>? PrimaryCompute { get; set; }
+
+        /// <summary>
         /// Per-project consumption quota. If the quota is exceeded, all active computes
         /// are automatically suspended and it will not be possible to start them with
         /// an API method call or incoming proxy connections. The only exception is
         /// logical_size_bytes, which is applied on per-branch basis, i.e., only the
-        /// compute on the branch that exceeds the&lt;span pulumi-lang-nodejs=" logicalSize " pulumi-lang-dotnet=" LogicalSize " pulumi-lang-go=" logicalSize " pulumi-lang-python=" logical_size " pulumi-lang-yaml=" logicalSize " pulumi-lang-java=" logicalSize "&gt; logical_size &lt;/span&gt;quota will be suspended.
-        /// 
+        /// compute on the branch that exceeds the&lt;span pulumi-lang-nodejs=" logicalSize " pulumi-lang-dotnet=" LogicalSize " pulumi-lang-go=" logicalSize " pulumi-lang-python=" logical_size " pulumi-lang-yaml=" logicalSize " pulumi-lang-java=" logicalSize " pulumi-lang-hcl=" logical_size "&gt; logicalSize &lt;/span&gt;quota will be suspended.
+        ///
         /// Quotas are enforced based on per-project consumption metrics with the same names,
         /// which are reset at the end of each billing period (the first day of the month).
         /// Logical size is also an exception in this case, as it represents the total size
         /// of data stored in a branch, so it is not reset.
-        /// 
+        ///
         /// The zero value per attributed means 'unlimited'.
         /// </summary>
         [Input("quota")]
@@ -484,11 +678,20 @@ namespace Pulumi.Neon
 
         /// <summary>
         /// Set to 'yes' to activate, 'no' to deactivate explicitly, and omit to keep the default value.
-        /// Whether or not passwords are stored for roles in the Neon project. 
+        /// Whether or not passwords are stored for roles in the Neon project.
         /// Storing passwords facilitates access to Neon features that require authorization.
         /// </summary>
         [Input("storePassword")]
         public Input<string>? StorePassword { get; set; }
+
+        /// <summary>
+        /// Duration of inactivity in seconds after which the compute endpoint is automatically suspended.
+        /// The value 0 means use the global default.
+        /// The value -1 means never suspend. The default value is 300 seconds (5 minutes).
+        /// The maximum value is 604800 seconds (1 week)
+        /// </summary>
+        [Input("suspendTimeoutSeconds")]
+        public Input<double>? SuspendTimeoutSeconds { get; set; }
 
         public ProjectState()
         {

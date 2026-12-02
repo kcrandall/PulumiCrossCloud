@@ -13,6 +13,24 @@ namespace Pulumi.Sentry.Inputs
     public sealed class AlertTriggerConditionGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Number of events seen by the workflow exceeds a threshold within an interval.
+        /// </summary>
+        [Input("eventFrequencyCount")]
+        public Input<Inputs.AlertTriggerConditionEventFrequencyCountGetArgs>? EventFrequencyCount { get; set; }
+
+        /// <summary>
+        /// Percent change in event count compared to a previous interval.
+        /// </summary>
+        [Input("eventFrequencyPercent")]
+        public Input<Inputs.AlertTriggerConditionEventFrequencyPercentGetArgs>? EventFrequencyPercent { get; set; }
+
+        /// <summary>
+        /// Number of unique users affected by the workflow exceeds a threshold within an interval.
+        /// </summary>
+        [Input("eventUniqueUserFrequencyCount")]
+        public Input<Inputs.AlertTriggerConditionEventUniqueUserFrequencyCountGetArgs>? EventUniqueUserFrequencyCount { get; set; }
+
+        /// <summary>
         /// A new issue is created.
         /// </summary>
         [Input("firstSeenEvent")]
@@ -25,6 +43,18 @@ namespace Pulumi.Sentry.Inputs
         public Input<Inputs.AlertTriggerConditionIssueResolvedTriggerGetArgs>? IssueResolvedTrigger { get; set; }
 
         /// <summary>
+        /// Percentage of sessions affected by the workflow exceeds a threshold within an interval.
+        /// </summary>
+        [Input("percentSessionsCount")]
+        public Input<Inputs.AlertTriggerConditionPercentSessionsCountGetArgs>? PercentSessionsCount { get; set; }
+
+        /// <summary>
+        /// Percent change in session-affected percentage compared to a previous interval.
+        /// </summary>
+        [Input("percentSessionsPercent")]
+        public Input<Inputs.AlertTriggerConditionPercentSessionsPercentGetArgs>? PercentSessionsPercent { get; set; }
+
+        /// <summary>
         /// An issue escalates.
         /// </summary>
         [Input("reappearedEvent")]
@@ -35,6 +65,12 @@ namespace Pulumi.Sentry.Inputs
         /// </summary>
         [Input("regressionEvent")]
         public Input<Inputs.AlertTriggerConditionRegressionEventGetArgs>? RegressionEvent { get; set; }
+
+        /// <summary>
+        /// Seer runs on an issue and reaches one of the given stages.
+        /// </summary>
+        [Input("seerActivityTrigger")]
+        public Input<Inputs.AlertTriggerConditionSeerActivityTriggerGetArgs>? SeerActivityTrigger { get; set; }
 
         public AlertTriggerConditionGetArgs()
         {

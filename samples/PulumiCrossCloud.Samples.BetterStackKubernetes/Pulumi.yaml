@@ -1,0 +1,3 @@
+name: betterstack-kubernetes-workload
+runtime: dotnet
+description: An nginx workload on an existing Better Stack Kubernetes cluster

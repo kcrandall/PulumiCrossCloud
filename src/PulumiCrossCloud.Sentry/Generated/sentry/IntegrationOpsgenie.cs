@@ -13,19 +13,32 @@ namespace Pulumi.Sentry
     public partial class IntegrationOpsgenie : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the Opsgenie integration. Source from the URL `https://&lt;organization&gt;.sentry.io/settings/integrations/opsgenie/&lt;integration-id&gt;/` or use the &lt;span pulumi-lang-nodejs="`sentry.getOrganizationIntegration`" pulumi-lang-dotnet="`sentry.getOrganizationIntegration`" pulumi-lang-go="`getOrganizationIntegration`" pulumi-lang-python="`get_organization_integration`" pulumi-lang-yaml="`sentry.getOrganizationIntegration`" pulumi-lang-java="`sentry.getOrganizationIntegration`" pulumi-lang-hcl="`data.sentry_organization_integration`"&gt;`sentry.getOrganizationIntegration`&lt;/span&gt; data source.
+        /// &lt;i style="color:red;font-weight: bold"&gt;(ForceNew)&lt;/i&gt; The ID of the Opsgenie integration. Source from the URL `https://&lt;organization&gt;.sentry.io/settings/integrations/opsgenie/&lt;integration-id&gt;/` or use the &lt;span pulumi-lang-nodejs="`sentry.getOrganizationIntegration`" pulumi-lang-dotnet="`sentry.getOrganizationIntegration`" pulumi-lang-go="`getOrganizationIntegration`" pulumi-lang-python="`get_organization_integration`" pulumi-lang-yaml="`sentry.getOrganizationIntegration`" pulumi-lang-java="`sentry.getOrganizationIntegration`" pulumi-lang-hcl="`data.sentry_organization_integration`"&gt;`sentry.getOrganizationIntegration`&lt;/span&gt; data source.
         /// </summary>
         [Output("integrationId")]
         public Output<string> IntegrationId { get; private set; } = null!;
 
         /// <summary>
-        /// The integration key of the Opsgenie service.
+        /// The integration key of the Opsgenie service. Exactly one of &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; must be set.
         /// </summary>
         [Output("integrationKey")]
-        public Output<string> IntegrationKey { get; private set; } = null!;
+        public Output<string?> IntegrationKey { get; private set; } = null!;
 
         /// <summary>
-        /// The organization of this resource.
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The integration key of the Opsgenie service. Exactly one of &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; must be set. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`integrationKeyWoVersion`" pulumi-lang-dotnet="`IntegrationKeyWoVersion`" pulumi-lang-go="`integrationKeyWoVersion`" pulumi-lang-python="`integration_key_wo_version`" pulumi-lang-yaml="`integrationKeyWoVersion`" pulumi-lang-java="`integrationKeyWoVersion`" pulumi-lang-hcl="`integration_key_wo_version`"&gt;`integrationKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        [Output("integrationKeyWo")]
+        public Output<string?> IntegrationKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; value to Sentry. Ensure that if an attribute is set, also these are set: "&lt;span pulumi-lang-nodejs="[integrationKeyWo]" pulumi-lang-dotnet="[IntegrationKeyWo]" pulumi-lang-go="[integrationKeyWo]" pulumi-lang-python="[integration_key_wo]" pulumi-lang-yaml="[integrationKeyWo]" pulumi-lang-java="[integrationKeyWo]" pulumi-lang-hcl="[integration_key_wo]"&gt;[integrationKeyWo]&lt;/span&gt;".
+        /// </summary>
+        [Output("integrationKeyWoVersion")]
+        public Output<double?> IntegrationKeyWoVersion { get; private set; } = null!;
+
+        /// <summary>
+        /// &lt;i style="color:red;font-weight: bold"&gt;(ForceNew)&lt;/i&gt; The organization of this resource.
         /// </summary>
         [Output("organization")]
         public Output<string> Organization { get; private set; } = null!;
@@ -59,6 +72,11 @@ namespace Pulumi.Sentry
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "integrationKey",
+                    "integrationKeyWo",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -83,19 +101,52 @@ namespace Pulumi.Sentry
     public sealed class IntegrationOpsgenieArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Opsgenie integration. Source from the URL `https://&lt;organization&gt;.sentry.io/settings/integrations/opsgenie/&lt;integration-id&gt;/` or use the &lt;span pulumi-lang-nodejs="`sentry.getOrganizationIntegration`" pulumi-lang-dotnet="`sentry.getOrganizationIntegration`" pulumi-lang-go="`getOrganizationIntegration`" pulumi-lang-python="`get_organization_integration`" pulumi-lang-yaml="`sentry.getOrganizationIntegration`" pulumi-lang-java="`sentry.getOrganizationIntegration`" pulumi-lang-hcl="`data.sentry_organization_integration`"&gt;`sentry.getOrganizationIntegration`&lt;/span&gt; data source.
+        /// &lt;i style="color:red;font-weight: bold"&gt;(ForceNew)&lt;/i&gt; The ID of the Opsgenie integration. Source from the URL `https://&lt;organization&gt;.sentry.io/settings/integrations/opsgenie/&lt;integration-id&gt;/` or use the &lt;span pulumi-lang-nodejs="`sentry.getOrganizationIntegration`" pulumi-lang-dotnet="`sentry.getOrganizationIntegration`" pulumi-lang-go="`getOrganizationIntegration`" pulumi-lang-python="`get_organization_integration`" pulumi-lang-yaml="`sentry.getOrganizationIntegration`" pulumi-lang-java="`sentry.getOrganizationIntegration`" pulumi-lang-hcl="`data.sentry_organization_integration`"&gt;`sentry.getOrganizationIntegration`&lt;/span&gt; data source.
         /// </summary>
         [Input("integrationId", required: true)]
         public Input<string> IntegrationId { get; set; } = null!;
 
-        /// <summary>
-        /// The integration key of the Opsgenie service.
-        /// </summary>
-        [Input("integrationKey", required: true)]
-        public Input<string> IntegrationKey { get; set; } = null!;
+        [Input("integrationKey")]
+        private Input<string>? _integrationKey;
 
         /// <summary>
-        /// The organization of this resource.
+        /// The integration key of the Opsgenie service. Exactly one of &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; must be set.
+        /// </summary>
+        public Input<string>? IntegrationKey
+        {
+            get => _integrationKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _integrationKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("integrationKeyWo")]
+        private Input<string>? _integrationKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The integration key of the Opsgenie service. Exactly one of &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; must be set. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`integrationKeyWoVersion`" pulumi-lang-dotnet="`IntegrationKeyWoVersion`" pulumi-lang-go="`integrationKeyWoVersion`" pulumi-lang-python="`integration_key_wo_version`" pulumi-lang-yaml="`integrationKeyWoVersion`" pulumi-lang-java="`integrationKeyWoVersion`" pulumi-lang-hcl="`integration_key_wo_version`"&gt;`integrationKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? IntegrationKeyWo
+        {
+            get => _integrationKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _integrationKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; value to Sentry. Ensure that if an attribute is set, also these are set: "&lt;span pulumi-lang-nodejs="[integrationKeyWo]" pulumi-lang-dotnet="[IntegrationKeyWo]" pulumi-lang-go="[integrationKeyWo]" pulumi-lang-python="[integration_key_wo]" pulumi-lang-yaml="[integrationKeyWo]" pulumi-lang-java="[integrationKeyWo]" pulumi-lang-hcl="[integration_key_wo]"&gt;[integrationKeyWo]&lt;/span&gt;".
+        /// </summary>
+        [Input("integrationKeyWoVersion")]
+        public Input<double>? IntegrationKeyWoVersion { get; set; }
+
+        /// <summary>
+        /// &lt;i style="color:red;font-weight: bold"&gt;(ForceNew)&lt;/i&gt; The organization of this resource.
         /// </summary>
         [Input("organization", required: true)]
         public Input<string> Organization { get; set; } = null!;
@@ -115,19 +166,52 @@ namespace Pulumi.Sentry
     public sealed class IntegrationOpsgenieState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Opsgenie integration. Source from the URL `https://&lt;organization&gt;.sentry.io/settings/integrations/opsgenie/&lt;integration-id&gt;/` or use the &lt;span pulumi-lang-nodejs="`sentry.getOrganizationIntegration`" pulumi-lang-dotnet="`sentry.getOrganizationIntegration`" pulumi-lang-go="`getOrganizationIntegration`" pulumi-lang-python="`get_organization_integration`" pulumi-lang-yaml="`sentry.getOrganizationIntegration`" pulumi-lang-java="`sentry.getOrganizationIntegration`" pulumi-lang-hcl="`data.sentry_organization_integration`"&gt;`sentry.getOrganizationIntegration`&lt;/span&gt; data source.
+        /// &lt;i style="color:red;font-weight: bold"&gt;(ForceNew)&lt;/i&gt; The ID of the Opsgenie integration. Source from the URL `https://&lt;organization&gt;.sentry.io/settings/integrations/opsgenie/&lt;integration-id&gt;/` or use the &lt;span pulumi-lang-nodejs="`sentry.getOrganizationIntegration`" pulumi-lang-dotnet="`sentry.getOrganizationIntegration`" pulumi-lang-go="`getOrganizationIntegration`" pulumi-lang-python="`get_organization_integration`" pulumi-lang-yaml="`sentry.getOrganizationIntegration`" pulumi-lang-java="`sentry.getOrganizationIntegration`" pulumi-lang-hcl="`data.sentry_organization_integration`"&gt;`sentry.getOrganizationIntegration`&lt;/span&gt; data source.
         /// </summary>
         [Input("integrationId")]
         public Input<string>? IntegrationId { get; set; }
 
-        /// <summary>
-        /// The integration key of the Opsgenie service.
-        /// </summary>
         [Input("integrationKey")]
-        public Input<string>? IntegrationKey { get; set; }
+        private Input<string>? _integrationKey;
 
         /// <summary>
-        /// The organization of this resource.
+        /// The integration key of the Opsgenie service. Exactly one of &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; must be set.
+        /// </summary>
+        public Input<string>? IntegrationKey
+        {
+            get => _integrationKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _integrationKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("integrationKeyWo")]
+        private Input<string>? _integrationKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The integration key of the Opsgenie service. Exactly one of &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt; or &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; must be set. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`integrationKey`" pulumi-lang-dotnet="`IntegrationKey`" pulumi-lang-go="`integrationKey`" pulumi-lang-python="`integration_key`" pulumi-lang-yaml="`integrationKey`" pulumi-lang-java="`integrationKey`" pulumi-lang-hcl="`integration_key`"&gt;`integrationKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`integrationKeyWoVersion`" pulumi-lang-dotnet="`IntegrationKeyWoVersion`" pulumi-lang-go="`integrationKeyWoVersion`" pulumi-lang-python="`integration_key_wo_version`" pulumi-lang-yaml="`integrationKeyWoVersion`" pulumi-lang-java="`integrationKeyWoVersion`" pulumi-lang-hcl="`integration_key_wo_version`"&gt;`integrationKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? IntegrationKeyWo
+        {
+            get => _integrationKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _integrationKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`integrationKeyWo`" pulumi-lang-dotnet="`IntegrationKeyWo`" pulumi-lang-go="`integrationKeyWo`" pulumi-lang-python="`integration_key_wo`" pulumi-lang-yaml="`integrationKeyWo`" pulumi-lang-java="`integrationKeyWo`" pulumi-lang-hcl="`integration_key_wo`"&gt;`integrationKeyWo`&lt;/span&gt; value to Sentry. Ensure that if an attribute is set, also these are set: "&lt;span pulumi-lang-nodejs="[integrationKeyWo]" pulumi-lang-dotnet="[IntegrationKeyWo]" pulumi-lang-go="[integrationKeyWo]" pulumi-lang-python="[integration_key_wo]" pulumi-lang-yaml="[integrationKeyWo]" pulumi-lang-java="[integrationKeyWo]" pulumi-lang-hcl="[integration_key_wo]"&gt;[integrationKeyWo]&lt;/span&gt;".
+        /// </summary>
+        [Input("integrationKeyWoVersion")]
+        public Input<double>? IntegrationKeyWoVersion { get; set; }
+
+        /// <summary>
+        /// &lt;i style="color:red;font-weight: bold"&gt;(ForceNew)&lt;/i&gt; The organization of this resource.
         /// </summary>
         [Input("organization")]
         public Input<string>? Organization { get; set; }

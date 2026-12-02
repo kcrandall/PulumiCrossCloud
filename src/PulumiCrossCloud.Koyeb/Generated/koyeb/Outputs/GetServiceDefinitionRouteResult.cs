@@ -13,14 +13,14 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionRouteResult
     {
-        public readonly string Path;
-        public readonly double Port;
+        public readonly string? Path;
+        public readonly double? Port;
 
         [OutputConstructor]
         private GetServiceDefinitionRouteResult(
-            string path,
+            string? path,
 
-            double port)
+            double? port)
         {
             Path = path;
             Port = port;

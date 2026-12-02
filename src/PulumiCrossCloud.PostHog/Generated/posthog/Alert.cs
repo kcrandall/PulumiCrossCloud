@@ -19,10 +19,16 @@ namespace Pulumi.Posthog
         public Output<string> CalculationInterval { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to check the ongoing (incomplete) interval. When false, only completed intervals are checked.
+        /// Whether to check the ongoing (incomplete) interval. When false, only completed intervals are checked. Trends alerts only.
         /// </summary>
         [Output("checkOngoingInterval")]
         public Output<bool> CheckOngoingInterval { get; private set; } = null!;
+
+        /// <summary>
+        /// Name of the result column to evaluate. When unset, the single numeric column is used, and PostHog errors if the result has more than one. SQL alerts only.
+        /// </summary>
+        [Output("column")]
+        public Output<string?> Column { get; private set; } = null!;
 
         /// <summary>
         /// Condition type: &lt;span pulumi-lang-nodejs="`absoluteValue`" pulumi-lang-dotnet="`AbsoluteValue`" pulumi-lang-go="`absoluteValue`" pulumi-lang-python="`absolute_value`" pulumi-lang-yaml="`absoluteValue`" pulumi-lang-java="`absoluteValue`" pulumi-lang-hcl="`absolute_value`"&gt;`absoluteValue`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`relativeIncrease`" pulumi-lang-dotnet="`RelativeIncrease`" pulumi-lang-go="`relativeIncrease`" pulumi-lang-python="`relative_increase`" pulumi-lang-yaml="`relativeIncrease`" pulumi-lang-java="`relativeIncrease`" pulumi-lang-hcl="`relative_increase`"&gt;`relativeIncrease`&lt;/span&gt;, or &lt;span pulumi-lang-nodejs="`relativeDecrease`" pulumi-lang-dotnet="`RelativeDecrease`" pulumi-lang-go="`relativeDecrease`" pulumi-lang-python="`relative_decrease`" pulumi-lang-yaml="`relativeDecrease`" pulumi-lang-java="`relativeDecrease`" pulumi-lang-hcl="`relative_decrease`"&gt;`relativeDecrease`&lt;/span&gt;.
@@ -37,10 +43,22 @@ namespace Pulumi.Posthog
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
+        /// How to read the rows a SQL (HogQL) insight returns: &lt;span pulumi-lang-nodejs="`lastRow`" pulumi-lang-dotnet="`LastRow`" pulumi-lang-go="`lastRow`" pulumi-lang-python="`last_row`" pulumi-lang-yaml="`lastRow`" pulumi-lang-java="`lastRow`" pulumi-lang-hcl="`last_row`"&gt;`lastRow`&lt;/span&gt; when the query is ordered oldest to newest, &lt;span pulumi-lang-nodejs="`firstRow`" pulumi-lang-dotnet="`FirstRow`" pulumi-lang-go="`firstRow`" pulumi-lang-python="`first_row`" pulumi-lang-yaml="`firstRow`" pulumi-lang-java="`firstRow`" pulumi-lang-hcl="`first_row`"&gt;`firstRow`&lt;/span&gt; when it is ordered newest to oldest, or &lt;span pulumi-lang-nodejs="`anyRow`" pulumi-lang-dotnet="`AnyRow`" pulumi-lang-go="`anyRow`" pulumi-lang-python="`any_row`" pulumi-lang-yaml="`anyRow`" pulumi-lang-java="`anyRow`" pulumi-lang-hcl="`any_row`"&gt;`anyRow`&lt;/span&gt; to fire if any row breaches. Setting this makes the alert a SQL alert; leave it unset and set &lt;span pulumi-lang-nodejs="`seriesIndex`" pulumi-lang-dotnet="`SeriesIndex`" pulumi-lang-go="`seriesIndex`" pulumi-lang-python="`series_index`" pulumi-lang-yaml="`seriesIndex`" pulumi-lang-java="`seriesIndex`" pulumi-lang-hcl="`series_index`"&gt;`seriesIndex`&lt;/span&gt; for a Trends alert. &lt;span pulumi-lang-nodejs="`anyRow`" pulumi-lang-dotnet="`AnyRow`" pulumi-lang-go="`anyRow`" pulumi-lang-python="`any_row`" pulumi-lang-yaml="`anyRow`" pulumi-lang-java="`anyRow`" pulumi-lang-hcl="`any_row`"&gt;`anyRow`&lt;/span&gt; only works with &lt;span pulumi-lang-nodejs="`conditionType " pulumi-lang-dotnet="`ConditionType " pulumi-lang-go="`conditionType " pulumi-lang-python="`condition_type " pulumi-lang-yaml="`conditionType " pulumi-lang-java="`conditionType " pulumi-lang-hcl="`condition_type "&gt;`conditionType &lt;/span&gt;= &lt;span pulumi-lang-nodejs=""absoluteValue"" pulumi-lang-dotnet=""AbsoluteValue"" pulumi-lang-go=""absoluteValue"" pulumi-lang-python=""absolute_value"" pulumi-lang-yaml=""absoluteValue"" pulumi-lang-java=""absoluteValue"" pulumi-lang-hcl=""absolute_value""&gt;"absoluteValue"&lt;/span&gt;`.
+        /// </summary>
+        [Output("evaluation")]
+        public Output<string?> Evaluation { get; private set; } = null!;
+
+        /// <summary>
         /// ID of the insight this alert monitors.
         /// </summary>
         [Output("insight")]
         public Output<double> Insight { get; private set; } = null!;
+
+        /// <summary>
+        /// Column whose value names the evaluated row in the notification. When unset, the first non-evaluated column is used. SQL alerts only.
+        /// </summary>
+        [Output("labelColumn")]
+        public Output<string?> LabelColumn { get; private set; } = null!;
 
         /// <summary>
         /// Name of the alert.
@@ -55,10 +73,16 @@ namespace Pulumi.Posthog
         public Output<string> ProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// Index of the trend series to monitor (0-based). Used for trends alerts.
+        /// Quiet hours: local time windows during which the alert is not evaluated. Times use the project timezone.
+        /// </summary>
+        [Output("scheduleRestriction")]
+        public Output<Outputs.AlertScheduleRestriction?> ScheduleRestriction { get; private set; } = null!;
+
+        /// <summary>
+        /// Index of the trend series to monitor (0-based). Required for alerts on a Trends insight, and mutually exclusive with &lt;span pulumi-lang-nodejs="`evaluation`" pulumi-lang-dotnet="`Evaluation`" pulumi-lang-go="`evaluation`" pulumi-lang-python="`evaluation`" pulumi-lang-yaml="`evaluation`" pulumi-lang-java="`evaluation`" pulumi-lang-hcl="`evaluation`"&gt;`evaluation`&lt;/span&gt;.
         /// </summary>
         [Output("seriesIndex")]
-        public Output<double> SeriesIndex { get; private set; } = null!;
+        public Output<double?> SeriesIndex { get; private set; } = null!;
 
         /// <summary>
         /// Whether to skip checking the alert on weekends.
@@ -143,10 +167,16 @@ namespace Pulumi.Posthog
         public Input<string>? CalculationInterval { get; set; }
 
         /// <summary>
-        /// Whether to check the ongoing (incomplete) interval. When false, only completed intervals are checked.
+        /// Whether to check the ongoing (incomplete) interval. When false, only completed intervals are checked. Trends alerts only.
         /// </summary>
         [Input("checkOngoingInterval")]
         public Input<bool>? CheckOngoingInterval { get; set; }
+
+        /// <summary>
+        /// Name of the result column to evaluate. When unset, the single numeric column is used, and PostHog errors if the result has more than one. SQL alerts only.
+        /// </summary>
+        [Input("column")]
+        public Input<string>? Column { get; set; }
 
         /// <summary>
         /// Condition type: &lt;span pulumi-lang-nodejs="`absoluteValue`" pulumi-lang-dotnet="`AbsoluteValue`" pulumi-lang-go="`absoluteValue`" pulumi-lang-python="`absolute_value`" pulumi-lang-yaml="`absoluteValue`" pulumi-lang-java="`absoluteValue`" pulumi-lang-hcl="`absolute_value`"&gt;`absoluteValue`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`relativeIncrease`" pulumi-lang-dotnet="`RelativeIncrease`" pulumi-lang-go="`relativeIncrease`" pulumi-lang-python="`relative_increase`" pulumi-lang-yaml="`relativeIncrease`" pulumi-lang-java="`relativeIncrease`" pulumi-lang-hcl="`relative_increase`"&gt;`relativeIncrease`&lt;/span&gt;, or &lt;span pulumi-lang-nodejs="`relativeDecrease`" pulumi-lang-dotnet="`RelativeDecrease`" pulumi-lang-go="`relativeDecrease`" pulumi-lang-python="`relative_decrease`" pulumi-lang-yaml="`relativeDecrease`" pulumi-lang-java="`relativeDecrease`" pulumi-lang-hcl="`relative_decrease`"&gt;`relativeDecrease`&lt;/span&gt;.
@@ -161,10 +191,22 @@ namespace Pulumi.Posthog
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
+        /// How to read the rows a SQL (HogQL) insight returns: &lt;span pulumi-lang-nodejs="`lastRow`" pulumi-lang-dotnet="`LastRow`" pulumi-lang-go="`lastRow`" pulumi-lang-python="`last_row`" pulumi-lang-yaml="`lastRow`" pulumi-lang-java="`lastRow`" pulumi-lang-hcl="`last_row`"&gt;`lastRow`&lt;/span&gt; when the query is ordered oldest to newest, &lt;span pulumi-lang-nodejs="`firstRow`" pulumi-lang-dotnet="`FirstRow`" pulumi-lang-go="`firstRow`" pulumi-lang-python="`first_row`" pulumi-lang-yaml="`firstRow`" pulumi-lang-java="`firstRow`" pulumi-lang-hcl="`first_row`"&gt;`firstRow`&lt;/span&gt; when it is ordered newest to oldest, or &lt;span pulumi-lang-nodejs="`anyRow`" pulumi-lang-dotnet="`AnyRow`" pulumi-lang-go="`anyRow`" pulumi-lang-python="`any_row`" pulumi-lang-yaml="`anyRow`" pulumi-lang-java="`anyRow`" pulumi-lang-hcl="`any_row`"&gt;`anyRow`&lt;/span&gt; to fire if any row breaches. Setting this makes the alert a SQL alert; leave it unset and set &lt;span pulumi-lang-nodejs="`seriesIndex`" pulumi-lang-dotnet="`SeriesIndex`" pulumi-lang-go="`seriesIndex`" pulumi-lang-python="`series_index`" pulumi-lang-yaml="`seriesIndex`" pulumi-lang-java="`seriesIndex`" pulumi-lang-hcl="`series_index`"&gt;`seriesIndex`&lt;/span&gt; for a Trends alert. &lt;span pulumi-lang-nodejs="`anyRow`" pulumi-lang-dotnet="`AnyRow`" pulumi-lang-go="`anyRow`" pulumi-lang-python="`any_row`" pulumi-lang-yaml="`anyRow`" pulumi-lang-java="`anyRow`" pulumi-lang-hcl="`any_row`"&gt;`anyRow`&lt;/span&gt; only works with &lt;span pulumi-lang-nodejs="`conditionType " pulumi-lang-dotnet="`ConditionType " pulumi-lang-go="`conditionType " pulumi-lang-python="`condition_type " pulumi-lang-yaml="`conditionType " pulumi-lang-java="`conditionType " pulumi-lang-hcl="`condition_type "&gt;`conditionType &lt;/span&gt;= &lt;span pulumi-lang-nodejs=""absoluteValue"" pulumi-lang-dotnet=""AbsoluteValue"" pulumi-lang-go=""absoluteValue"" pulumi-lang-python=""absolute_value"" pulumi-lang-yaml=""absoluteValue"" pulumi-lang-java=""absoluteValue"" pulumi-lang-hcl=""absolute_value""&gt;"absoluteValue"&lt;/span&gt;`.
+        /// </summary>
+        [Input("evaluation")]
+        public Input<string>? Evaluation { get; set; }
+
+        /// <summary>
         /// ID of the insight this alert monitors.
         /// </summary>
         [Input("insight", required: true)]
         public Input<double> Insight { get; set; } = null!;
+
+        /// <summary>
+        /// Column whose value names the evaluated row in the notification. When unset, the first non-evaluated column is used. SQL alerts only.
+        /// </summary>
+        [Input("labelColumn")]
+        public Input<string>? LabelColumn { get; set; }
 
         /// <summary>
         /// Name of the alert.
@@ -179,10 +221,16 @@ namespace Pulumi.Posthog
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Index of the trend series to monitor (0-based). Used for trends alerts.
+        /// Quiet hours: local time windows during which the alert is not evaluated. Times use the project timezone.
         /// </summary>
-        [Input("seriesIndex", required: true)]
-        public Input<double> SeriesIndex { get; set; } = null!;
+        [Input("scheduleRestriction")]
+        public Input<Inputs.AlertScheduleRestrictionArgs>? ScheduleRestriction { get; set; }
+
+        /// <summary>
+        /// Index of the trend series to monitor (0-based). Required for alerts on a Trends insight, and mutually exclusive with &lt;span pulumi-lang-nodejs="`evaluation`" pulumi-lang-dotnet="`Evaluation`" pulumi-lang-go="`evaluation`" pulumi-lang-python="`evaluation`" pulumi-lang-yaml="`evaluation`" pulumi-lang-java="`evaluation`" pulumi-lang-hcl="`evaluation`"&gt;`evaluation`&lt;/span&gt;.
+        /// </summary>
+        [Input("seriesIndex")]
+        public Input<double>? SeriesIndex { get; set; }
 
         /// <summary>
         /// Whether to skip checking the alert on weekends.
@@ -235,10 +283,16 @@ namespace Pulumi.Posthog
         public Input<string>? CalculationInterval { get; set; }
 
         /// <summary>
-        /// Whether to check the ongoing (incomplete) interval. When false, only completed intervals are checked.
+        /// Whether to check the ongoing (incomplete) interval. When false, only completed intervals are checked. Trends alerts only.
         /// </summary>
         [Input("checkOngoingInterval")]
         public Input<bool>? CheckOngoingInterval { get; set; }
+
+        /// <summary>
+        /// Name of the result column to evaluate. When unset, the single numeric column is used, and PostHog errors if the result has more than one. SQL alerts only.
+        /// </summary>
+        [Input("column")]
+        public Input<string>? Column { get; set; }
 
         /// <summary>
         /// Condition type: &lt;span pulumi-lang-nodejs="`absoluteValue`" pulumi-lang-dotnet="`AbsoluteValue`" pulumi-lang-go="`absoluteValue`" pulumi-lang-python="`absolute_value`" pulumi-lang-yaml="`absoluteValue`" pulumi-lang-java="`absoluteValue`" pulumi-lang-hcl="`absolute_value`"&gt;`absoluteValue`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`relativeIncrease`" pulumi-lang-dotnet="`RelativeIncrease`" pulumi-lang-go="`relativeIncrease`" pulumi-lang-python="`relative_increase`" pulumi-lang-yaml="`relativeIncrease`" pulumi-lang-java="`relativeIncrease`" pulumi-lang-hcl="`relative_increase`"&gt;`relativeIncrease`&lt;/span&gt;, or &lt;span pulumi-lang-nodejs="`relativeDecrease`" pulumi-lang-dotnet="`RelativeDecrease`" pulumi-lang-go="`relativeDecrease`" pulumi-lang-python="`relative_decrease`" pulumi-lang-yaml="`relativeDecrease`" pulumi-lang-java="`relativeDecrease`" pulumi-lang-hcl="`relative_decrease`"&gt;`relativeDecrease`&lt;/span&gt;.
@@ -253,10 +307,22 @@ namespace Pulumi.Posthog
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
+        /// How to read the rows a SQL (HogQL) insight returns: &lt;span pulumi-lang-nodejs="`lastRow`" pulumi-lang-dotnet="`LastRow`" pulumi-lang-go="`lastRow`" pulumi-lang-python="`last_row`" pulumi-lang-yaml="`lastRow`" pulumi-lang-java="`lastRow`" pulumi-lang-hcl="`last_row`"&gt;`lastRow`&lt;/span&gt; when the query is ordered oldest to newest, &lt;span pulumi-lang-nodejs="`firstRow`" pulumi-lang-dotnet="`FirstRow`" pulumi-lang-go="`firstRow`" pulumi-lang-python="`first_row`" pulumi-lang-yaml="`firstRow`" pulumi-lang-java="`firstRow`" pulumi-lang-hcl="`first_row`"&gt;`firstRow`&lt;/span&gt; when it is ordered newest to oldest, or &lt;span pulumi-lang-nodejs="`anyRow`" pulumi-lang-dotnet="`AnyRow`" pulumi-lang-go="`anyRow`" pulumi-lang-python="`any_row`" pulumi-lang-yaml="`anyRow`" pulumi-lang-java="`anyRow`" pulumi-lang-hcl="`any_row`"&gt;`anyRow`&lt;/span&gt; to fire if any row breaches. Setting this makes the alert a SQL alert; leave it unset and set &lt;span pulumi-lang-nodejs="`seriesIndex`" pulumi-lang-dotnet="`SeriesIndex`" pulumi-lang-go="`seriesIndex`" pulumi-lang-python="`series_index`" pulumi-lang-yaml="`seriesIndex`" pulumi-lang-java="`seriesIndex`" pulumi-lang-hcl="`series_index`"&gt;`seriesIndex`&lt;/span&gt; for a Trends alert. &lt;span pulumi-lang-nodejs="`anyRow`" pulumi-lang-dotnet="`AnyRow`" pulumi-lang-go="`anyRow`" pulumi-lang-python="`any_row`" pulumi-lang-yaml="`anyRow`" pulumi-lang-java="`anyRow`" pulumi-lang-hcl="`any_row`"&gt;`anyRow`&lt;/span&gt; only works with &lt;span pulumi-lang-nodejs="`conditionType " pulumi-lang-dotnet="`ConditionType " pulumi-lang-go="`conditionType " pulumi-lang-python="`condition_type " pulumi-lang-yaml="`conditionType " pulumi-lang-java="`conditionType " pulumi-lang-hcl="`condition_type "&gt;`conditionType &lt;/span&gt;= &lt;span pulumi-lang-nodejs=""absoluteValue"" pulumi-lang-dotnet=""AbsoluteValue"" pulumi-lang-go=""absoluteValue"" pulumi-lang-python=""absolute_value"" pulumi-lang-yaml=""absoluteValue"" pulumi-lang-java=""absoluteValue"" pulumi-lang-hcl=""absolute_value""&gt;"absoluteValue"&lt;/span&gt;`.
+        /// </summary>
+        [Input("evaluation")]
+        public Input<string>? Evaluation { get; set; }
+
+        /// <summary>
         /// ID of the insight this alert monitors.
         /// </summary>
         [Input("insight")]
         public Input<double>? Insight { get; set; }
+
+        /// <summary>
+        /// Column whose value names the evaluated row in the notification. When unset, the first non-evaluated column is used. SQL alerts only.
+        /// </summary>
+        [Input("labelColumn")]
+        public Input<string>? LabelColumn { get; set; }
 
         /// <summary>
         /// Name of the alert.
@@ -271,7 +337,13 @@ namespace Pulumi.Posthog
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Index of the trend series to monitor (0-based). Used for trends alerts.
+        /// Quiet hours: local time windows during which the alert is not evaluated. Times use the project timezone.
+        /// </summary>
+        [Input("scheduleRestriction")]
+        public Input<Inputs.AlertScheduleRestrictionGetArgs>? ScheduleRestriction { get; set; }
+
+        /// <summary>
+        /// Index of the trend series to monitor (0-based). Required for alerts on a Trends insight, and mutually exclusive with &lt;span pulumi-lang-nodejs="`evaluation`" pulumi-lang-dotnet="`Evaluation`" pulumi-lang-go="`evaluation`" pulumi-lang-python="`evaluation`" pulumi-lang-yaml="`evaluation`" pulumi-lang-java="`evaluation`" pulumi-lang-hcl="`evaluation`"&gt;`evaluation`&lt;/span&gt;.
         /// </summary>
         [Input("seriesIndex")]
         public Input<double>? SeriesIndex { get; set; }

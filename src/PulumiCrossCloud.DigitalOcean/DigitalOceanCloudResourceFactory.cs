@@ -1,10 +1,14 @@
+using System.Collections.Immutable;
 using Pulumi;
 using PulumiCrossCloud.Core;
 using DO = global::Pulumi.DigitalOcean;
 
 namespace PulumiCrossCloud.DigitalOcean;
 
-public sealed class DigitalOceanCloudResourceFactory : CloudResourceFactory
+public sealed class DigitalOceanCloudResourceFactory
+    : CloudResourceFactory,
+        IFixedMachineFactory<DO.DropletArgs>,
+        IKubernetesClusterFactory<DO.KubernetesClusterArgs>
 {
     private readonly string _defaultAppRegion;
     private readonly string _defaultRegistryRegion;
@@ -34,6 +38,56 @@ public sealed class DigitalOceanCloudResourceFactory : CloudResourceFactory
             providerArgs.Token = token;
 
         _digitalOceanProvider = new DO.Provider("digitalocean-provider", providerArgs);
+    }
+
+    /// <summary>Creates a DOKS cluster using native DigitalOcean settings.</summary>
+    public DigitalOceanKubernetesCluster CreateKubernetesCluster(
+        string name,
+        DO.KubernetesClusterArgs args,
+        CustomResourceOptions? options = null
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _digitalOceanProvider },
+            options
+        );
+        var cluster = new DO.KubernetesCluster(name, args, resourceOptions);
+        return new DigitalOceanKubernetesCluster(name, cluster, resourceOptions.Provider!);
+    }
+
+    IKubernetesCluster IKubernetesClusterFactory<DO.KubernetesClusterArgs>.CreateKubernetesCluster(
+        string name,
+        DO.KubernetesClusterArgs args,
+        CustomResourceOptions? options
+    ) => CreateKubernetesCluster(name, args, options);
+
+    /// <summary>Creates an individually managed Droplet with its native provider arguments.</summary>
+    public IFixedMachine CreateMachine(
+        string name,
+        DO.DropletArgs args,
+        CustomResourceOptions? options = null
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _digitalOceanProvider },
+            options
+        );
+        return new FixedMachine(name, new DO.Droplet(name, args, resourceOptions));
+    }
+
+    private sealed class FixedMachine(string name, DO.Droplet machine) : IFixedMachine
+    {
+        public string Name => name;
+        public CloudProvider Provider => CloudProvider.DigitalOcean;
+        public Output<string> Arn => machine.Id;
+        public Output<ImmutableArray<string>> PublicAddresses { get; } =
+            Output
+                .Tuple(machine.Ipv4Address, machine.Ipv6Address)
+                .Apply(addresses =>
+                    new[] { addresses.Item1, addresses.Item2 }
+                        .Where(address => !string.IsNullOrWhiteSpace(address))
+                        .ToImmutableArray()
+                );
     }
 
     public override ISecret CreateSecret(

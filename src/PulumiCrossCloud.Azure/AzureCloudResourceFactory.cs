@@ -1,10 +1,15 @@
 using Pulumi;
 using Pulumi.AzureNative;
+using Pulumi.AzureNative.Compute;
+using Pulumi.AzureNative.ContainerService;
 using PulumiCrossCloud.Core;
 
 namespace PulumiCrossCloud.Azure;
 
-public class AzureCloudResourceFactory : CloudResourceFactory
+public class AzureCloudResourceFactory
+    : CloudResourceFactory,
+        IFixedMachineFactory<VirtualMachineArgs>,
+        IKubernetesClusterFactory<ManagedClusterArgs>
 {
     private readonly string? _resourceGroupName;
     private readonly string? _serviceBusNamespace;
@@ -34,6 +39,47 @@ public class AzureCloudResourceFactory : CloudResourceFactory
                 )
                 : AzureProjectConfig.ResourceGroupName
         );
+
+    /// <summary>
+    /// Creates one VM with the supplied Azure-native arguments. Specify its resource group,
+    /// network interfaces and OS profile as you would for a native VirtualMachine.
+    /// </summary>
+    public IFixedMachine CreateMachine(
+        string name,
+        VirtualMachineArgs args,
+        CustomResourceOptions? options = null
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _azureProvider },
+            options
+        );
+        var vm = new VirtualMachine(name, args, resourceOptions);
+        return new AzureFixedMachine(name, vm, resourceOptions.Provider);
+    }
+
+    IKubernetesCluster IKubernetesClusterFactory<ManagedClusterArgs>.CreateKubernetesCluster(string name, ManagedClusterArgs args, CustomResourceOptions? options)
+        => CreateKubernetesCluster(name, args, options);
+
+    /// <inheritdoc cref="IKubernetesClusterFactory{TArgs}.CreateKubernetesCluster"/>
+    public AzureKubernetesCluster CreateKubernetesCluster(
+        string name,
+        ManagedClusterArgs args,
+        CustomResourceOptions? options = null
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _azureProvider },
+            options
+        );
+        var cluster = new ManagedCluster(name, args, resourceOptions);
+        return new AzureKubernetesCluster(
+            name,
+            cluster,
+            args.ResourceGroupName,
+            resourceOptions.Provider
+        );
+    }
 
     public override IPostgresDatabase CreatePostgresDatabase(
         string name,

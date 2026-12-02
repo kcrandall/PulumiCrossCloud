@@ -12,44 +12,44 @@ namespace Pulumi.Koyeb.Inputs
 
     public sealed class AppDomainArgs : global::Pulumi.ResourceArgs
     {
-        [Input("appName", required: true)]
-        public Input<string> AppName { get; set; } = null!;
+        [Input("appName")]
+        public Input<string>? AppName { get; set; }
 
-        [Input("createdAt", required: true)]
-        public Input<string> CreatedAt { get; set; } = null!;
+        [Input("createdAt")]
+        public Input<string>? CreatedAt { get; set; }
 
-        [Input("deploymentGroup", required: true)]
-        public Input<string> DeploymentGroup { get; set; } = null!;
+        [Input("deploymentGroup")]
+        public Input<string>? DeploymentGroup { get; set; }
 
-        [Input("id", required: true)]
-        public Input<string> Id { get; set; } = null!;
+        [Input("id")]
+        public Input<string>? Id { get; set; }
 
-        [Input("intendedCname", required: true)]
-        public Input<string> IntendedCname { get; set; } = null!;
+        [Input("intendedCname")]
+        public Input<string>? IntendedCname { get; set; }
 
-        [Input("messages", required: true)]
-        public Input<string> Messages { get; set; } = null!;
+        [Input("messages")]
+        public Input<string>? Messages { get; set; }
 
-        [Input("name", required: true)]
-        public Input<string> Name { get; set; } = null!;
+        [Input("name")]
+        public Input<string>? Name { get; set; }
 
-        [Input("organizationId", required: true)]
-        public Input<string> OrganizationId { get; set; } = null!;
+        [Input("organizationId")]
+        public Input<string>? OrganizationId { get; set; }
 
-        [Input("status", required: true)]
-        public Input<string> Status { get; set; } = null!;
+        [Input("status")]
+        public Input<string>? Status { get; set; }
 
-        [Input("type", required: true)]
-        public Input<string> Type { get; set; } = null!;
+        [Input("type")]
+        public Input<string>? Type { get; set; }
 
-        [Input("updatedAt", required: true)]
-        public Input<string> UpdatedAt { get; set; } = null!;
+        [Input("updatedAt")]
+        public Input<string>? UpdatedAt { get; set; }
 
-        [Input("verifiedAt", required: true)]
-        public Input<string> VerifiedAt { get; set; } = null!;
+        [Input("verifiedAt")]
+        public Input<string>? VerifiedAt { get; set; }
 
-        [Input("version", required: true)]
-        public Input<string> Version { get; set; } = null!;
+        [Input("version")]
+        public Input<string>? Version { get; set; }
 
         public AppDomainArgs()
         {

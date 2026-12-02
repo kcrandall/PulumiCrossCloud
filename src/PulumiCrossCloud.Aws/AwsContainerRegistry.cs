@@ -34,28 +34,26 @@ public class AwsContainerRegistry : IContainerRegistry
 
     public string RegistryUrl =>
         throw new NotImplementedException("Use RegistryUrlOutput property for Pulumi deployments");
+    public bool IsRepositoryScoped => true;
     public Output<string> RegistryUrlOutput => _repository.RepositoryUrl;
 
     public void PushImage(
         string imageName,
         string tag
-    )
-    { /* Implementation */
+    ) { /* Implementation */
     }
 
     public void PullImage(
         string imageName,
         string tag
-    )
-    { /* Implementation */
+    ) { /* Implementation */
     }
 
     public IEnumerable<string> ListRepositories() => new List<string>();
 
     public void DeleteRepository(
         string repositoryName
-    )
-    { /* Implementation */
+    ) { /* Implementation */
     }
 
     public InputList<RegistryArgs> GetDockerBuildRegistryConfig()

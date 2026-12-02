@@ -31,7 +31,7 @@ namespace Pulumi.Posthog
         public Output<string?> Host { get; private set; } = null!;
 
         /// <summary>
-        /// Default organization to target. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization). Slugs and `@current` are resolved to a UUID for API calls. Can be set via `POSTHOG_ORGANIZATION_ID` environment variable.
+        /// Default organization to target. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls. `@current` is not accepted. Can be set via `POSTHOG_ORGANIZATION_ID` environment variable.
         /// </summary>
         [Output("organizationId")]
         public Output<string?> OrganizationId { get; private set; } = null!;
@@ -103,7 +103,7 @@ namespace Pulumi.Posthog
         public Input<string>? Host { get; set; }
 
         /// <summary>
-        /// Default organization to target. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization). Slugs and `@current` are resolved to a UUID for API calls. Can be set via `POSTHOG_ORGANIZATION_ID` environment variable.
+        /// Default organization to target. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls. `@current` is not accepted. Can be set via `POSTHOG_ORGANIZATION_ID` environment variable.
         /// </summary>
         [Input("organizationId")]
         public Input<string>? OrganizationId { get; set; }

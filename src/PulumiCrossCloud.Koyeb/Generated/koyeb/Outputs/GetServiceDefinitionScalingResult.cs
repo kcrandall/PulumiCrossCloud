@@ -13,16 +13,16 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionScalingResult
     {
-        public readonly double Max;
-        public readonly double Min;
+        public readonly double? Max;
+        public readonly double? Min;
         public readonly ImmutableArray<string> Scopes;
         public readonly ImmutableArray<Outputs.GetServiceDefinitionScalingTargetResult> Targets;
 
         [OutputConstructor]
         private GetServiceDefinitionScalingResult(
-            double max,
+            double? max,
 
-            double min,
+            double? min,
 
             ImmutableArray<string> scopes,
 

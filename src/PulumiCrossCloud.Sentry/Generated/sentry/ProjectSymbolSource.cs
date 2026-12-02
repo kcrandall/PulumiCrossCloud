@@ -25,10 +25,23 @@ namespace Pulumi.Sentry
         public Output<string?> AppConnectIssuer { get; private set; } = null!;
 
         /// <summary>
-        /// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others.
+        /// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt;.
         /// </summary>
         [Output("appConnectPrivateKey")]
         public Output<string?> AppConnectPrivateKey { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The App Store Connect API Private Key. Required for AppStoreConnect sources unless &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWoVersion`" pulumi-lang-dotnet="`AppConnectPrivateKeyWoVersion`" pulumi-lang-go="`appConnectPrivateKeyWoVersion`" pulumi-lang-python="`app_connect_private_key_wo_version`" pulumi-lang-yaml="`appConnectPrivateKeyWoVersion`" pulumi-lang-java="`appConnectPrivateKeyWoVersion`" pulumi-lang-hcl="`app_connect_private_key_wo_version`"&gt;`appConnectPrivateKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        [Output("appConnectPrivateKeyWo")]
+        public Output<string?> AppConnectPrivateKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Output("appConnectPrivateKeyWoVersion")]
+        public Output<double?> AppConnectPrivateKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The App Store Connect App ID. Required for AppStoreConnect sources, invalid for all others.
@@ -67,10 +80,23 @@ namespace Pulumi.Sentry
         public Output<string> Organization { get; private set; } = null!;
 
         /// <summary>
-        /// The password for accessing the source. Optional for HTTP sources, invalid for all others.
+        /// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt;.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`password`" pulumi-lang-dotnet="`Password`" pulumi-lang-go="`password`" pulumi-lang-python="`password`" pulumi-lang-yaml="`password`" pulumi-lang-java="`password`" pulumi-lang-hcl="`password`"&gt;`password`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`password`" pulumi-lang-dotnet="`Password`" pulumi-lang-go="`password`" pulumi-lang-python="`password`" pulumi-lang-yaml="`password`" pulumi-lang-java="`password`" pulumi-lang-hcl="`password`"&gt;`password`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`passwordWoVersion`" pulumi-lang-dotnet="`PasswordWoVersion`" pulumi-lang-go="`passwordWoVersion`" pulumi-lang-python="`password_wo_version`" pulumi-lang-yaml="`passwordWoVersion`" pulumi-lang-java="`passwordWoVersion`" pulumi-lang-hcl="`password_wo_version`"&gt;`passwordWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        [Output("passwordWo")]
+        public Output<string?> PasswordWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Output("passwordWoVersion")]
+        public Output<double?> PasswordWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The GCS or S3 prefix. Optional for GCS and S3 sourcse, invalid for HTTP and AppStoreConnect sources.
@@ -79,10 +105,23 @@ namespace Pulumi.Sentry
         public Output<string?> Prefix { get; private set; } = null!;
 
         /// <summary>
-        /// The GCS private key. Required for GCS sources, invalid for all others.
+        /// The GCS private key. Required for GCS sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt;.
         /// </summary>
         [Output("privateKey")]
         public Output<string?> PrivateKey { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The GCS private key. Required for GCS sources unless &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`privateKeyWoVersion`" pulumi-lang-dotnet="`PrivateKeyWoVersion`" pulumi-lang-go="`privateKeyWoVersion`" pulumi-lang-python="`private_key_wo_version`" pulumi-lang-yaml="`privateKeyWoVersion`" pulumi-lang-java="`privateKeyWoVersion`" pulumi-lang-hcl="`private_key_wo_version`"&gt;`privateKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        [Output("privateKeyWo")]
+        public Output<string?> PrivateKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Output("privateKeyWoVersion")]
+        public Output<double?> PrivateKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The project of this resource.
@@ -97,10 +136,23 @@ namespace Pulumi.Sentry
         public Output<string?> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The AWS Secret Access Key.Required for S3 sources, invalid for all others.
+        /// The AWS Secret Access Key.Required for S3 sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt;.
         /// </summary>
         [Output("secretKey")]
         public Output<string?> SecretKey { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The AWS Secret Access Key. Required for S3 sources unless &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`secretKeyWoVersion`" pulumi-lang-dotnet="`SecretKeyWoVersion`" pulumi-lang-go="`secretKeyWoVersion`" pulumi-lang-python="`secret_key_wo_version`" pulumi-lang-yaml="`secretKeyWoVersion`" pulumi-lang-java="`secretKeyWoVersion`" pulumi-lang-hcl="`secret_key_wo_version`"&gt;`secretKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        [Output("secretKeyWo")]
+        public Output<string?> SecretKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Output("secretKeyWoVersion")]
+        public Output<double?> SecretKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The type of symbol source. One of `appStoreConnect` (App Store Connect), &lt;span pulumi-lang-nodejs="`http`" pulumi-lang-dotnet="`Http`" pulumi-lang-go="`http`" pulumi-lang-python="`http`" pulumi-lang-yaml="`http`" pulumi-lang-java="`http`" pulumi-lang-hcl="`http`"&gt;`http`&lt;/span&gt; (SymbolServer (HTTP)), &lt;span pulumi-lang-nodejs="`gcs`" pulumi-lang-dotnet="`Gcs`" pulumi-lang-go="`gcs`" pulumi-lang-python="`gcs`" pulumi-lang-yaml="`gcs`" pulumi-lang-java="`gcs`" pulumi-lang-hcl="`gcs`"&gt;`gcs`&lt;/span&gt; (Google Cloud Storage), &lt;span pulumi-lang-nodejs="`s3`" pulumi-lang-dotnet="`S3`" pulumi-lang-go="`s3`" pulumi-lang-python="`s3`" pulumi-lang-yaml="`s3`" pulumi-lang-java="`s3`" pulumi-lang-hcl="`s3`"&gt;`s3`&lt;/span&gt; (Amazon S3).
@@ -146,9 +198,13 @@ namespace Pulumi.Sentry
                 AdditionalSecretOutputs =
                 {
                     "appConnectPrivateKey",
+                    "appConnectPrivateKeyWo",
                     "password",
+                    "passwordWo",
                     "privateKey",
+                    "privateKeyWo",
                     "secretKey",
+                    "secretKeyWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -189,7 +245,7 @@ namespace Pulumi.Sentry
         private Input<string>? _appConnectPrivateKey;
 
         /// <summary>
-        /// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others.
+        /// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt;.
         /// </summary>
         public Input<string>? AppConnectPrivateKey
         {
@@ -200,6 +256,29 @@ namespace Pulumi.Sentry
                 _appConnectPrivateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("appConnectPrivateKeyWo")]
+        private Input<string>? _appConnectPrivateKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The App Store Connect API Private Key. Required for AppStoreConnect sources unless &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWoVersion`" pulumi-lang-dotnet="`AppConnectPrivateKeyWoVersion`" pulumi-lang-go="`appConnectPrivateKeyWoVersion`" pulumi-lang-python="`app_connect_private_key_wo_version`" pulumi-lang-yaml="`appConnectPrivateKeyWoVersion`" pulumi-lang-java="`appConnectPrivateKeyWoVersion`" pulumi-lang-hcl="`app_connect_private_key_wo_version`"&gt;`appConnectPrivateKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? AppConnectPrivateKeyWo
+        {
+            get => _appConnectPrivateKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _appConnectPrivateKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Input("appConnectPrivateKeyWoVersion")]
+        public Input<double>? AppConnectPrivateKeyWoVersion { get; set; }
 
         /// <summary>
         /// The App Store Connect App ID. Required for AppStoreConnect sources, invalid for all others.
@@ -241,7 +320,7 @@ namespace Pulumi.Sentry
         private Input<string>? _password;
 
         /// <summary>
-        /// The password for accessing the source. Optional for HTTP sources, invalid for all others.
+        /// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt;.
         /// </summary>
         public Input<string>? Password
         {
@@ -253,6 +332,29 @@ namespace Pulumi.Sentry
             }
         }
 
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`password`" pulumi-lang-dotnet="`Password`" pulumi-lang-go="`password`" pulumi-lang-python="`password`" pulumi-lang-yaml="`password`" pulumi-lang-java="`password`" pulumi-lang-hcl="`password`"&gt;`password`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`password`" pulumi-lang-dotnet="`Password`" pulumi-lang-go="`password`" pulumi-lang-python="`password`" pulumi-lang-yaml="`password`" pulumi-lang-java="`password`" pulumi-lang-hcl="`password`"&gt;`password`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`passwordWoVersion`" pulumi-lang-dotnet="`PasswordWoVersion`" pulumi-lang-go="`passwordWoVersion`" pulumi-lang-python="`password_wo_version`" pulumi-lang-yaml="`passwordWoVersion`" pulumi-lang-java="`passwordWoVersion`" pulumi-lang-hcl="`password_wo_version`"&gt;`passwordWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<double>? PasswordWoVersion { get; set; }
+
         /// <summary>
         /// The GCS or S3 prefix. Optional for GCS and S3 sourcse, invalid for HTTP and AppStoreConnect sources.
         /// </summary>
@@ -263,7 +365,7 @@ namespace Pulumi.Sentry
         private Input<string>? _privateKey;
 
         /// <summary>
-        /// The GCS private key. Required for GCS sources, invalid for all others.
+        /// The GCS private key. Required for GCS sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt;.
         /// </summary>
         public Input<string>? PrivateKey
         {
@@ -274,6 +376,29 @@ namespace Pulumi.Sentry
                 _privateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("privateKeyWo")]
+        private Input<string>? _privateKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The GCS private key. Required for GCS sources unless &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`privateKeyWoVersion`" pulumi-lang-dotnet="`PrivateKeyWoVersion`" pulumi-lang-go="`privateKeyWoVersion`" pulumi-lang-python="`private_key_wo_version`" pulumi-lang-yaml="`privateKeyWoVersion`" pulumi-lang-java="`privateKeyWoVersion`" pulumi-lang-hcl="`private_key_wo_version`"&gt;`privateKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? PrivateKeyWo
+        {
+            get => _privateKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _privateKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Input("privateKeyWoVersion")]
+        public Input<double>? PrivateKeyWoVersion { get; set; }
 
         /// <summary>
         /// The project of this resource.
@@ -291,7 +416,7 @@ namespace Pulumi.Sentry
         private Input<string>? _secretKey;
 
         /// <summary>
-        /// The AWS Secret Access Key.Required for S3 sources, invalid for all others.
+        /// The AWS Secret Access Key.Required for S3 sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt;.
         /// </summary>
         public Input<string>? SecretKey
         {
@@ -302,6 +427,29 @@ namespace Pulumi.Sentry
                 _secretKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("secretKeyWo")]
+        private Input<string>? _secretKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The AWS Secret Access Key. Required for S3 sources unless &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`secretKeyWoVersion`" pulumi-lang-dotnet="`SecretKeyWoVersion`" pulumi-lang-go="`secretKeyWoVersion`" pulumi-lang-python="`secret_key_wo_version`" pulumi-lang-yaml="`secretKeyWoVersion`" pulumi-lang-java="`secretKeyWoVersion`" pulumi-lang-hcl="`secret_key_wo_version`"&gt;`secretKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? SecretKeyWo
+        {
+            get => _secretKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _secretKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Input("secretKeyWoVersion")]
+        public Input<double>? SecretKeyWoVersion { get; set; }
 
         /// <summary>
         /// The type of symbol source. One of `appStoreConnect` (App Store Connect), &lt;span pulumi-lang-nodejs="`http`" pulumi-lang-dotnet="`Http`" pulumi-lang-go="`http`" pulumi-lang-python="`http`" pulumi-lang-yaml="`http`" pulumi-lang-java="`http`" pulumi-lang-hcl="`http`"&gt;`http`&lt;/span&gt; (SymbolServer (HTTP)), &lt;span pulumi-lang-nodejs="`gcs`" pulumi-lang-dotnet="`Gcs`" pulumi-lang-go="`gcs`" pulumi-lang-python="`gcs`" pulumi-lang-yaml="`gcs`" pulumi-lang-java="`gcs`" pulumi-lang-hcl="`gcs`"&gt;`gcs`&lt;/span&gt; (Google Cloud Storage), &lt;span pulumi-lang-nodejs="`s3`" pulumi-lang-dotnet="`S3`" pulumi-lang-go="`s3`" pulumi-lang-python="`s3`" pulumi-lang-yaml="`s3`" pulumi-lang-java="`s3`" pulumi-lang-hcl="`s3`"&gt;`s3`&lt;/span&gt; (Amazon S3).
@@ -345,7 +493,7 @@ namespace Pulumi.Sentry
         private Input<string>? _appConnectPrivateKey;
 
         /// <summary>
-        /// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others.
+        /// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt;.
         /// </summary>
         public Input<string>? AppConnectPrivateKey
         {
@@ -356,6 +504,29 @@ namespace Pulumi.Sentry
                 _appConnectPrivateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("appConnectPrivateKeyWo")]
+        private Input<string>? _appConnectPrivateKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The App Store Connect API Private Key. Required for AppStoreConnect sources unless &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`appConnectPrivateKey`" pulumi-lang-dotnet="`AppConnectPrivateKey`" pulumi-lang-go="`appConnectPrivateKey`" pulumi-lang-python="`app_connect_private_key`" pulumi-lang-yaml="`appConnectPrivateKey`" pulumi-lang-java="`appConnectPrivateKey`" pulumi-lang-hcl="`app_connect_private_key`"&gt;`appConnectPrivateKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWoVersion`" pulumi-lang-dotnet="`AppConnectPrivateKeyWoVersion`" pulumi-lang-go="`appConnectPrivateKeyWoVersion`" pulumi-lang-python="`app_connect_private_key_wo_version`" pulumi-lang-yaml="`appConnectPrivateKeyWoVersion`" pulumi-lang-java="`appConnectPrivateKeyWoVersion`" pulumi-lang-hcl="`app_connect_private_key_wo_version`"&gt;`appConnectPrivateKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? AppConnectPrivateKeyWo
+        {
+            get => _appConnectPrivateKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _appConnectPrivateKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`appConnectPrivateKeyWo`" pulumi-lang-dotnet="`AppConnectPrivateKeyWo`" pulumi-lang-go="`appConnectPrivateKeyWo`" pulumi-lang-python="`app_connect_private_key_wo`" pulumi-lang-yaml="`appConnectPrivateKeyWo`" pulumi-lang-java="`appConnectPrivateKeyWo`" pulumi-lang-hcl="`app_connect_private_key_wo`"&gt;`appConnectPrivateKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Input("appConnectPrivateKeyWoVersion")]
+        public Input<double>? AppConnectPrivateKeyWoVersion { get; set; }
 
         /// <summary>
         /// The App Store Connect App ID. Required for AppStoreConnect sources, invalid for all others.
@@ -397,7 +568,7 @@ namespace Pulumi.Sentry
         private Input<string>? _password;
 
         /// <summary>
-        /// The password for accessing the source. Optional for HTTP sources, invalid for all others.
+        /// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt;.
         /// </summary>
         public Input<string>? Password
         {
@@ -409,6 +580,29 @@ namespace Pulumi.Sentry
             }
         }
 
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`password`" pulumi-lang-dotnet="`Password`" pulumi-lang-go="`password`" pulumi-lang-python="`password`" pulumi-lang-yaml="`password`" pulumi-lang-java="`password`" pulumi-lang-hcl="`password`"&gt;`password`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`password`" pulumi-lang-dotnet="`Password`" pulumi-lang-go="`password`" pulumi-lang-python="`password`" pulumi-lang-yaml="`password`" pulumi-lang-java="`password`" pulumi-lang-hcl="`password`"&gt;`password`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`passwordWoVersion`" pulumi-lang-dotnet="`PasswordWoVersion`" pulumi-lang-go="`passwordWoVersion`" pulumi-lang-python="`password_wo_version`" pulumi-lang-yaml="`passwordWoVersion`" pulumi-lang-java="`passwordWoVersion`" pulumi-lang-hcl="`password_wo_version`"&gt;`passwordWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`passwordWo`" pulumi-lang-dotnet="`PasswordWo`" pulumi-lang-go="`passwordWo`" pulumi-lang-python="`password_wo`" pulumi-lang-yaml="`passwordWo`" pulumi-lang-java="`passwordWo`" pulumi-lang-hcl="`password_wo`"&gt;`passwordWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<double>? PasswordWoVersion { get; set; }
+
         /// <summary>
         /// The GCS or S3 prefix. Optional for GCS and S3 sourcse, invalid for HTTP and AppStoreConnect sources.
         /// </summary>
@@ -419,7 +613,7 @@ namespace Pulumi.Sentry
         private Input<string>? _privateKey;
 
         /// <summary>
-        /// The GCS private key. Required for GCS sources, invalid for all others.
+        /// The GCS private key. Required for GCS sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt;.
         /// </summary>
         public Input<string>? PrivateKey
         {
@@ -430,6 +624,29 @@ namespace Pulumi.Sentry
                 _privateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("privateKeyWo")]
+        private Input<string>? _privateKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The GCS private key. Required for GCS sources unless &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`"&gt;`privateKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`privateKeyWoVersion`" pulumi-lang-dotnet="`PrivateKeyWoVersion`" pulumi-lang-go="`privateKeyWoVersion`" pulumi-lang-python="`private_key_wo_version`" pulumi-lang-yaml="`privateKeyWoVersion`" pulumi-lang-java="`privateKeyWoVersion`" pulumi-lang-hcl="`private_key_wo_version`"&gt;`privateKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? PrivateKeyWo
+        {
+            get => _privateKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _privateKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`privateKeyWo`" pulumi-lang-dotnet="`PrivateKeyWo`" pulumi-lang-go="`privateKeyWo`" pulumi-lang-python="`private_key_wo`" pulumi-lang-yaml="`privateKeyWo`" pulumi-lang-java="`privateKeyWo`" pulumi-lang-hcl="`private_key_wo`"&gt;`privateKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Input("privateKeyWoVersion")]
+        public Input<double>? PrivateKeyWoVersion { get; set; }
 
         /// <summary>
         /// The project of this resource.
@@ -447,7 +664,7 @@ namespace Pulumi.Sentry
         private Input<string>? _secretKey;
 
         /// <summary>
-        /// The AWS Secret Access Key.Required for S3 sources, invalid for all others.
+        /// The AWS Secret Access Key.Required for S3 sources, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt;.
         /// </summary>
         public Input<string>? SecretKey
         {
@@ -458,6 +675,29 @@ namespace Pulumi.Sentry
                 _secretKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("secretKeyWo")]
+        private Input<string>? _secretKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The AWS Secret Access Key. Required for S3 sources unless &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt; is set, invalid for all others. Conflicts with &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt;. This value is write-only and is not stored in the Terraform state; it requires Terraform 1.11 or later. It is sent on create, when switching from &lt;span pulumi-lang-nodejs="`secretKey`" pulumi-lang-dotnet="`SecretKey`" pulumi-lang-go="`secretKey`" pulumi-lang-python="`secret_key`" pulumi-lang-yaml="`secretKey`" pulumi-lang-java="`secretKey`" pulumi-lang-hcl="`secret_key`"&gt;`secretKey`&lt;/span&gt;, and whenever &lt;span pulumi-lang-nodejs="`secretKeyWoVersion`" pulumi-lang-dotnet="`SecretKeyWoVersion`" pulumi-lang-go="`secretKeyWoVersion`" pulumi-lang-python="`secret_key_wo_version`" pulumi-lang-yaml="`secretKeyWoVersion`" pulumi-lang-java="`secretKeyWoVersion`" pulumi-lang-hcl="`secret_key_wo_version`"&gt;`secretKeyWoVersion`&lt;/span&gt; changes.
+        /// </summary>
+        public Input<string>? SecretKeyWo
+        {
+            get => _secretKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _secretKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt;. Terraform cannot detect changes to a write-only value, so change this number to send a new &lt;span pulumi-lang-nodejs="`secretKeyWo`" pulumi-lang-dotnet="`SecretKeyWo`" pulumi-lang-go="`secretKeyWo`" pulumi-lang-python="`secret_key_wo`" pulumi-lang-yaml="`secretKeyWo`" pulumi-lang-java="`secretKeyWo`" pulumi-lang-hcl="`secret_key_wo`"&gt;`secretKeyWo`&lt;/span&gt; value to Sentry.
+        /// </summary>
+        [Input("secretKeyWoVersion")]
+        public Input<double>? SecretKeyWoVersion { get; set; }
 
         /// <summary>
         /// The type of symbol source. One of `appStoreConnect` (App Store Connect), &lt;span pulumi-lang-nodejs="`http`" pulumi-lang-dotnet="`Http`" pulumi-lang-go="`http`" pulumi-lang-python="`http`" pulumi-lang-yaml="`http`" pulumi-lang-java="`http`" pulumi-lang-hcl="`http`"&gt;`http`&lt;/span&gt; (SymbolServer (HTTP)), &lt;span pulumi-lang-nodejs="`gcs`" pulumi-lang-dotnet="`Gcs`" pulumi-lang-go="`gcs`" pulumi-lang-python="`gcs`" pulumi-lang-yaml="`gcs`" pulumi-lang-java="`gcs`" pulumi-lang-hcl="`gcs`"&gt;`gcs`&lt;/span&gt; (Google Cloud Storage), &lt;span pulumi-lang-nodejs="`s3`" pulumi-lang-dotnet="`S3`" pulumi-lang-go="`s3`" pulumi-lang-python="`s3`" pulumi-lang-yaml="`s3`" pulumi-lang-java="`s3`" pulumi-lang-hcl="`s3`"&gt;`s3`&lt;/span&gt; (Amazon S3).

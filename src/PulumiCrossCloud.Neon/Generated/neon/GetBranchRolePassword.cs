@@ -15,10 +15,10 @@ namespace Pulumi.Neon
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetBranchRolePasswordResult>("neon:index/getBranchRolePassword:getBranchRolePassword", args ?? new GetBranchRolePasswordArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetBranchRolePasswordResult> Invoke(GetBranchRolePasswordInvokeArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetBranchRolePasswordResult>("neon:index/getBranchRolePassword:getBranchRolePassword", args ?? new GetBranchRolePasswordInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetBranchRolePasswordResult>("neon:index/getBranchRolePassword:getBranchRolePassword", args ?? new GetBranchRolePasswordInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetBranchRolePasswordResult> Invoke(GetBranchRolePasswordInvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetBranchRolePasswordResult>("neon:index/getBranchRolePassword:getBranchRolePassword", args ?? new GetBranchRolePasswordInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetBranchRolePasswordResult>("neon:index/getBranchRolePassword:getBranchRolePassword", args ?? new GetBranchRolePasswordInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
     }
 
 

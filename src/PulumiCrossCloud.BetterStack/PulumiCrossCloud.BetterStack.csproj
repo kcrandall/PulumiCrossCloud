@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="PulumiCrossCloud.Provider.Tests" />
+    <ProjectReference Include="../PulumiCrossCloud.Core/PulumiCrossCloud.Core.csproj" />
+    <PackageReference Include="Pulumi.Kubernetes" Version="4.35.0" />
+    <PackageReference Include="BetterStack.Pulumi" Version="1.5.9" />
+  </ItemGroup>
+</Project>

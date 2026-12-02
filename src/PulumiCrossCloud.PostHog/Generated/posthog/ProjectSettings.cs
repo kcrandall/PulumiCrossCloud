@@ -13,6 +13,12 @@ namespace Pulumi.Posthog
     public partial class ProjectSettings : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Whether to discard the client IP address at ingestion (shown in PostHog as **Discard client IP data**). Enabling this degrades IP-based event matching for destinations that rely on it (for example Meta Conversions API), since `$ip` is never stored.
+        /// </summary>
+        [Output("anonymizeIps")]
+        public Output<bool> AnonymizeIps { get; private set; } = null!;
+
+        /// <summary>
         /// The project's authorized domains — shown in PostHog settings as **Web analytics domains** (and used as the toolbar's Authorized URLs). These are the domains tracked in web analytics and where the toolbar is enabled. Maps to the team &lt;span pulumi-lang-nodejs="`appUrls`" pulumi-lang-dotnet="`AppUrls`" pulumi-lang-go="`appUrls`" pulumi-lang-python="`app_urls`" pulumi-lang-yaml="`appUrls`" pulumi-lang-java="`appUrls`" pulumi-lang-hcl="`app_urls`"&gt;`appUrls`&lt;/span&gt; field. Wildcards are not allowed; order is preserved.
         /// </summary>
         [Output("appUrls")]
@@ -31,10 +37,22 @@ namespace Pulumi.Posthog
         public Output<bool> AutocaptureWebVitalsOptIn { get; private set; } = null!;
 
         /// <summary>
+        /// Whether network performance capture is enabled for session replay. This must be &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt; for &lt;span pulumi-lang-nodejs="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-dotnet="`SessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-go="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-python="`session_recording_network_payload_capture_config`" pulumi-lang-yaml="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-java="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-hcl="`session_recording_network_payload_capture_config`"&gt;`sessionRecordingNetworkPayloadCaptureConfig`&lt;/span&gt; to have any effect — without it, session replay does not capture network requests at all.
+        /// </summary>
+        [Output("capturePerformanceOptIn")]
+        public Output<bool> CapturePerformanceOptIn { get; private set; } = null!;
+
+        /// <summary>
         /// The cookieless server hash mode. Known values: &lt;span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`"&gt;`0`&lt;/span&gt; (disabled), &lt;span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`"&gt;`1`&lt;/span&gt; (stateless), &lt;span pulumi-lang-nodejs="`2`" pulumi-lang-dotnet="`2`" pulumi-lang-go="`2`" pulumi-lang-python="`2`" pulumi-lang-yaml="`2`" pulumi-lang-java="`2`" pulumi-lang-hcl="`2`"&gt;`2`&lt;/span&gt; (stateful) — matching PostHog's `CookielessServerHashMode` enum. PostHog may add modes over time, so any non-negative value is accepted rather than a fixed set; consult the PostHog docs for the current options.
         /// </summary>
         [Output("cookielessServerHashMode")]
         public Output<double> CookielessServerHashMode { get; private set; } = null!;
+
+        /// <summary>
+        /// How many months of events this project keeps, overriding the organization's period. Null while the project uses the organization's period. PostHog currently accepts &lt;span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`"&gt;`1`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`3`" pulumi-lang-dotnet="`3`" pulumi-lang-go="`3`" pulumi-lang-python="`3`" pulumi-lang-yaml="`3`" pulumi-lang-java="`3`" pulumi-lang-hcl="`3`"&gt;`3`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`12`" pulumi-lang-dotnet="`12`" pulumi-lang-go="`12`" pulumi-lang-python="`12`" pulumi-lang-yaml="`12`" pulumi-lang-java="`12`" pulumi-lang-hcl="`12`"&gt;`12`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`24`" pulumi-lang-dotnet="`24`" pulumi-lang-go="`24`" pulumi-lang-python="`24`" pulumi-lang-yaml="`24`" pulumi-lang-java="`24`" pulumi-lang-hcl="`24`"&gt;`24`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`36`" pulumi-lang-dotnet="`36`" pulumi-lang-go="`36`" pulumi-lang-python="`36`" pulumi-lang-yaml="`36`" pulumi-lang-java="`36`" pulumi-lang-hcl="`36`"&gt;`36`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`60`" pulumi-lang-dotnet="`60`" pulumi-lang-go="`60`" pulumi-lang-python="`60`" pulumi-lang-yaml="`60`" pulumi-lang-java="`60`" pulumi-lang-hcl="`60`"&gt;`60`&lt;/span&gt; and &lt;span pulumi-lang-nodejs="`84`" pulumi-lang-dotnet="`84`" pulumi-lang-go="`84`" pulumi-lang-python="`84`" pulumi-lang-yaml="`84`" pulumi-lang-java="`84`" pulumi-lang-hcl="`84`"&gt;`84`&lt;/span&gt;, up to the longest period the organization's plan allows. PostHog checks the value when it's set, so a period it rejects fails the apply. Only organization admins can change it, and Terraform only sends it when it differs from PostHog's value. **A shorter period permanently deletes older events** at PostHog's next monthly cleanup, and they can't be restored. Queries may stop returning those events as soon as the period is set. The plan warns when it may shorten it, and an apply stops if the period changed in PostHog after its plan was made. Removing the attribute leaves the period as it is. To return the project to the organization's period, clear it in PostHog's project settings.
+        /// </summary>
+        [Output("eventsRetentionMonths")]
+        public Output<double> EventsRetentionMonths { get; private set; } = null!;
 
         /// <summary>
         /// Whether heatmaps are enabled for web (the PostHog toolbar heatmap feature).
@@ -55,6 +73,12 @@ namespace Pulumi.Posthog
         public Output<ImmutableArray<string>> RecordingDomains { get; private set; } = null!;
 
         /// <summary>
+        /// Controls whether session replay records the headers and bodies of captured network requests. Only takes effect when &lt;span pulumi-lang-nodejs="`capturePerformanceOptIn`" pulumi-lang-dotnet="`CapturePerformanceOptIn`" pulumi-lang-go="`capturePerformanceOptIn`" pulumi-lang-python="`capture_performance_opt_in`" pulumi-lang-yaml="`capturePerformanceOptIn`" pulumi-lang-java="`capturePerformanceOptIn`" pulumi-lang-hcl="`capture_performance_opt_in`"&gt;`capturePerformanceOptIn`&lt;/span&gt; is &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;. **Security:** recorded headers and bodies can contain sensitive data such as `Authorization` tokens, cookies, and PII from request/response payloads — enable these deliberately and review PostHog's network-capture redaction options in your SDK configuration. PostHog replaces this JSON object wholesale on update, so both &lt;span pulumi-lang-nodejs="`recordHeaders`" pulumi-lang-dotnet="`RecordHeaders`" pulumi-lang-go="`recordHeaders`" pulumi-lang-python="`record_headers`" pulumi-lang-yaml="`recordHeaders`" pulumi-lang-java="`recordHeaders`" pulumi-lang-hcl="`record_headers`"&gt;`recordHeaders`&lt;/span&gt; and &lt;span pulumi-lang-nodejs="`recordBody`" pulumi-lang-dotnet="`RecordBody`" pulumi-lang-go="`recordBody`" pulumi-lang-python="`record_body`" pulumi-lang-yaml="`recordBody`" pulumi-lang-java="`recordBody`" pulumi-lang-hcl="`record_body`"&gt;`recordBody`&lt;/span&gt; must be set when the block is configured; omitting the whole block leaves the current PostHog value untouched.
+        /// </summary>
+        [Output("sessionRecordingNetworkPayloadCaptureConfig")]
+        public Output<Outputs.ProjectSettingsSessionRecordingNetworkPayloadCaptureConfig> SessionRecordingNetworkPayloadCaptureConfig { get; private set; } = null!;
+
+        /// <summary>
         /// Whether session recording (recording user sessions) is enabled.
         /// </summary>
         [Output("sessionRecordingOptIn")]
@@ -65,6 +89,18 @@ namespace Pulumi.Posthog
         /// </summary>
         [Output("surveysOptIn")]
         public Output<bool> SurveysOptIn { get; private set; } = null!;
+
+        /// <summary>
+        /// The **internal and test users** filter list as a JSON array of filter objects — the definition every managed insight and hog function references through &lt;span pulumi-lang-nodejs="`filterTestAccounts`" pulumi-lang-dotnet="`FilterTestAccounts`" pulumi-lang-go="`filterTestAccounts`" pulumi-lang-python="`filter_test_accounts`" pulumi-lang-yaml="`filterTestAccounts`" pulumi-lang-java="`filterTestAccounts`" pulumi-lang-hcl="`filter_test_accounts`"&gt;`filterTestAccounts`&lt;/span&gt;. Managing it here makes that shared definition owned by Terraform, so a UI edit surfaces as drift instead of silently changing what all filtered insights measure. Compared semantically, so key ordering and whitespace differences from the PostHog API do not produce a diff. A filter object may reference a cohort (`{"key":"id","type":"cohort","value":&lt;cohort_id&gt;,"operator":"in"}`); PostHog injects a read-only &lt;span pulumi-lang-nodejs="`cohortName`" pulumi-lang-dotnet="`CohortName`" pulumi-lang-go="`cohortName`" pulumi-lang-python="`cohort_name`" pulumi-lang-yaml="`cohortName`" pulumi-lang-java="`cohortName`" pulumi-lang-hcl="`cohort_name`"&gt;`cohortName`&lt;/span&gt; into such objects, which this provider strips from state so the filter round-trips without a perpetual diff.
+        /// </summary>
+        [Output("testAccountFilters")]
+        public Output<string> TestAccountFilters { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether the **internal and test users** filters (&lt;span pulumi-lang-nodejs="`testAccountFilters`" pulumi-lang-dotnet="`TestAccountFilters`" pulumi-lang-go="`testAccountFilters`" pulumi-lang-python="`test_account_filters`" pulumi-lang-yaml="`testAccountFilters`" pulumi-lang-java="`testAccountFilters`" pulumi-lang-hcl="`test_account_filters`"&gt;`testAccountFilters`&lt;/span&gt;) are applied by default across the project. PostHog may report this as null until it is first set.
+        /// </summary>
+        [Output("testAccountFiltersDefaultChecked")]
+        public Output<bool> TestAccountFiltersDefaultChecked { get; private set; } = null!;
 
 
         /// <summary>
@@ -112,6 +148,12 @@ namespace Pulumi.Posthog
 
     public sealed class ProjectSettingsArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Whether to discard the client IP address at ingestion (shown in PostHog as **Discard client IP data**). Enabling this degrades IP-based event matching for destinations that rely on it (for example Meta Conversions API), since `$ip` is never stored.
+        /// </summary>
+        [Input("anonymizeIps")]
+        public Input<bool>? AnonymizeIps { get; set; }
+
         [Input("appUrls")]
         private InputList<string>? _appUrls;
 
@@ -137,10 +179,22 @@ namespace Pulumi.Posthog
         public Input<bool>? AutocaptureWebVitalsOptIn { get; set; }
 
         /// <summary>
+        /// Whether network performance capture is enabled for session replay. This must be &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt; for &lt;span pulumi-lang-nodejs="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-dotnet="`SessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-go="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-python="`session_recording_network_payload_capture_config`" pulumi-lang-yaml="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-java="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-hcl="`session_recording_network_payload_capture_config`"&gt;`sessionRecordingNetworkPayloadCaptureConfig`&lt;/span&gt; to have any effect — without it, session replay does not capture network requests at all.
+        /// </summary>
+        [Input("capturePerformanceOptIn")]
+        public Input<bool>? CapturePerformanceOptIn { get; set; }
+
+        /// <summary>
         /// The cookieless server hash mode. Known values: &lt;span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`"&gt;`0`&lt;/span&gt; (disabled), &lt;span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`"&gt;`1`&lt;/span&gt; (stateless), &lt;span pulumi-lang-nodejs="`2`" pulumi-lang-dotnet="`2`" pulumi-lang-go="`2`" pulumi-lang-python="`2`" pulumi-lang-yaml="`2`" pulumi-lang-java="`2`" pulumi-lang-hcl="`2`"&gt;`2`&lt;/span&gt; (stateful) — matching PostHog's `CookielessServerHashMode` enum. PostHog may add modes over time, so any non-negative value is accepted rather than a fixed set; consult the PostHog docs for the current options.
         /// </summary>
         [Input("cookielessServerHashMode")]
         public Input<double>? CookielessServerHashMode { get; set; }
+
+        /// <summary>
+        /// How many months of events this project keeps, overriding the organization's period. Null while the project uses the organization's period. PostHog currently accepts &lt;span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`"&gt;`1`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`3`" pulumi-lang-dotnet="`3`" pulumi-lang-go="`3`" pulumi-lang-python="`3`" pulumi-lang-yaml="`3`" pulumi-lang-java="`3`" pulumi-lang-hcl="`3`"&gt;`3`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`12`" pulumi-lang-dotnet="`12`" pulumi-lang-go="`12`" pulumi-lang-python="`12`" pulumi-lang-yaml="`12`" pulumi-lang-java="`12`" pulumi-lang-hcl="`12`"&gt;`12`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`24`" pulumi-lang-dotnet="`24`" pulumi-lang-go="`24`" pulumi-lang-python="`24`" pulumi-lang-yaml="`24`" pulumi-lang-java="`24`" pulumi-lang-hcl="`24`"&gt;`24`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`36`" pulumi-lang-dotnet="`36`" pulumi-lang-go="`36`" pulumi-lang-python="`36`" pulumi-lang-yaml="`36`" pulumi-lang-java="`36`" pulumi-lang-hcl="`36`"&gt;`36`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`60`" pulumi-lang-dotnet="`60`" pulumi-lang-go="`60`" pulumi-lang-python="`60`" pulumi-lang-yaml="`60`" pulumi-lang-java="`60`" pulumi-lang-hcl="`60`"&gt;`60`&lt;/span&gt; and &lt;span pulumi-lang-nodejs="`84`" pulumi-lang-dotnet="`84`" pulumi-lang-go="`84`" pulumi-lang-python="`84`" pulumi-lang-yaml="`84`" pulumi-lang-java="`84`" pulumi-lang-hcl="`84`"&gt;`84`&lt;/span&gt;, up to the longest period the organization's plan allows. PostHog checks the value when it's set, so a period it rejects fails the apply. Only organization admins can change it, and Terraform only sends it when it differs from PostHog's value. **A shorter period permanently deletes older events** at PostHog's next monthly cleanup, and they can't be restored. Queries may stop returning those events as soon as the period is set. The plan warns when it may shorten it, and an apply stops if the period changed in PostHog after its plan was made. Removing the attribute leaves the period as it is. To return the project to the organization's period, clear it in PostHog's project settings.
+        /// </summary>
+        [Input("eventsRetentionMonths")]
+        public Input<double>? EventsRetentionMonths { get; set; }
 
         /// <summary>
         /// Whether heatmaps are enabled for web (the PostHog toolbar heatmap feature).
@@ -167,6 +221,12 @@ namespace Pulumi.Posthog
         }
 
         /// <summary>
+        /// Controls whether session replay records the headers and bodies of captured network requests. Only takes effect when &lt;span pulumi-lang-nodejs="`capturePerformanceOptIn`" pulumi-lang-dotnet="`CapturePerformanceOptIn`" pulumi-lang-go="`capturePerformanceOptIn`" pulumi-lang-python="`capture_performance_opt_in`" pulumi-lang-yaml="`capturePerformanceOptIn`" pulumi-lang-java="`capturePerformanceOptIn`" pulumi-lang-hcl="`capture_performance_opt_in`"&gt;`capturePerformanceOptIn`&lt;/span&gt; is &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;. **Security:** recorded headers and bodies can contain sensitive data such as `Authorization` tokens, cookies, and PII from request/response payloads — enable these deliberately and review PostHog's network-capture redaction options in your SDK configuration. PostHog replaces this JSON object wholesale on update, so both &lt;span pulumi-lang-nodejs="`recordHeaders`" pulumi-lang-dotnet="`RecordHeaders`" pulumi-lang-go="`recordHeaders`" pulumi-lang-python="`record_headers`" pulumi-lang-yaml="`recordHeaders`" pulumi-lang-java="`recordHeaders`" pulumi-lang-hcl="`record_headers`"&gt;`recordHeaders`&lt;/span&gt; and &lt;span pulumi-lang-nodejs="`recordBody`" pulumi-lang-dotnet="`RecordBody`" pulumi-lang-go="`recordBody`" pulumi-lang-python="`record_body`" pulumi-lang-yaml="`recordBody`" pulumi-lang-java="`recordBody`" pulumi-lang-hcl="`record_body`"&gt;`recordBody`&lt;/span&gt; must be set when the block is configured; omitting the whole block leaves the current PostHog value untouched.
+        /// </summary>
+        [Input("sessionRecordingNetworkPayloadCaptureConfig")]
+        public Input<Inputs.ProjectSettingsSessionRecordingNetworkPayloadCaptureConfigArgs>? SessionRecordingNetworkPayloadCaptureConfig { get; set; }
+
+        /// <summary>
         /// Whether session recording (recording user sessions) is enabled.
         /// </summary>
         [Input("sessionRecordingOptIn")]
@@ -177,6 +237,18 @@ namespace Pulumi.Posthog
         /// </summary>
         [Input("surveysOptIn")]
         public Input<bool>? SurveysOptIn { get; set; }
+
+        /// <summary>
+        /// The **internal and test users** filter list as a JSON array of filter objects — the definition every managed insight and hog function references through &lt;span pulumi-lang-nodejs="`filterTestAccounts`" pulumi-lang-dotnet="`FilterTestAccounts`" pulumi-lang-go="`filterTestAccounts`" pulumi-lang-python="`filter_test_accounts`" pulumi-lang-yaml="`filterTestAccounts`" pulumi-lang-java="`filterTestAccounts`" pulumi-lang-hcl="`filter_test_accounts`"&gt;`filterTestAccounts`&lt;/span&gt;. Managing it here makes that shared definition owned by Terraform, so a UI edit surfaces as drift instead of silently changing what all filtered insights measure. Compared semantically, so key ordering and whitespace differences from the PostHog API do not produce a diff. A filter object may reference a cohort (`{"key":"id","type":"cohort","value":&lt;cohort_id&gt;,"operator":"in"}`); PostHog injects a read-only &lt;span pulumi-lang-nodejs="`cohortName`" pulumi-lang-dotnet="`CohortName`" pulumi-lang-go="`cohortName`" pulumi-lang-python="`cohort_name`" pulumi-lang-yaml="`cohortName`" pulumi-lang-java="`cohortName`" pulumi-lang-hcl="`cohort_name`"&gt;`cohortName`&lt;/span&gt; into such objects, which this provider strips from state so the filter round-trips without a perpetual diff.
+        /// </summary>
+        [Input("testAccountFilters")]
+        public Input<string>? TestAccountFilters { get; set; }
+
+        /// <summary>
+        /// Whether the **internal and test users** filters (&lt;span pulumi-lang-nodejs="`testAccountFilters`" pulumi-lang-dotnet="`TestAccountFilters`" pulumi-lang-go="`testAccountFilters`" pulumi-lang-python="`test_account_filters`" pulumi-lang-yaml="`testAccountFilters`" pulumi-lang-java="`testAccountFilters`" pulumi-lang-hcl="`test_account_filters`"&gt;`testAccountFilters`&lt;/span&gt;) are applied by default across the project. PostHog may report this as null until it is first set.
+        /// </summary>
+        [Input("testAccountFiltersDefaultChecked")]
+        public Input<bool>? TestAccountFiltersDefaultChecked { get; set; }
 
         public ProjectSettingsArgs()
         {
@@ -186,6 +258,12 @@ namespace Pulumi.Posthog
 
     public sealed class ProjectSettingsState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Whether to discard the client IP address at ingestion (shown in PostHog as **Discard client IP data**). Enabling this degrades IP-based event matching for destinations that rely on it (for example Meta Conversions API), since `$ip` is never stored.
+        /// </summary>
+        [Input("anonymizeIps")]
+        public Input<bool>? AnonymizeIps { get; set; }
+
         [Input("appUrls")]
         private InputList<string>? _appUrls;
 
@@ -211,10 +289,22 @@ namespace Pulumi.Posthog
         public Input<bool>? AutocaptureWebVitalsOptIn { get; set; }
 
         /// <summary>
+        /// Whether network performance capture is enabled for session replay. This must be &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt; for &lt;span pulumi-lang-nodejs="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-dotnet="`SessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-go="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-python="`session_recording_network_payload_capture_config`" pulumi-lang-yaml="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-java="`sessionRecordingNetworkPayloadCaptureConfig`" pulumi-lang-hcl="`session_recording_network_payload_capture_config`"&gt;`sessionRecordingNetworkPayloadCaptureConfig`&lt;/span&gt; to have any effect — without it, session replay does not capture network requests at all.
+        /// </summary>
+        [Input("capturePerformanceOptIn")]
+        public Input<bool>? CapturePerformanceOptIn { get; set; }
+
+        /// <summary>
         /// The cookieless server hash mode. Known values: &lt;span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`"&gt;`0`&lt;/span&gt; (disabled), &lt;span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`"&gt;`1`&lt;/span&gt; (stateless), &lt;span pulumi-lang-nodejs="`2`" pulumi-lang-dotnet="`2`" pulumi-lang-go="`2`" pulumi-lang-python="`2`" pulumi-lang-yaml="`2`" pulumi-lang-java="`2`" pulumi-lang-hcl="`2`"&gt;`2`&lt;/span&gt; (stateful) — matching PostHog's `CookielessServerHashMode` enum. PostHog may add modes over time, so any non-negative value is accepted rather than a fixed set; consult the PostHog docs for the current options.
         /// </summary>
         [Input("cookielessServerHashMode")]
         public Input<double>? CookielessServerHashMode { get; set; }
+
+        /// <summary>
+        /// How many months of events this project keeps, overriding the organization's period. Null while the project uses the organization's period. PostHog currently accepts &lt;span pulumi-lang-nodejs="`1`" pulumi-lang-dotnet="`1`" pulumi-lang-go="`1`" pulumi-lang-python="`1`" pulumi-lang-yaml="`1`" pulumi-lang-java="`1`" pulumi-lang-hcl="`1`"&gt;`1`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`3`" pulumi-lang-dotnet="`3`" pulumi-lang-go="`3`" pulumi-lang-python="`3`" pulumi-lang-yaml="`3`" pulumi-lang-java="`3`" pulumi-lang-hcl="`3`"&gt;`3`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`12`" pulumi-lang-dotnet="`12`" pulumi-lang-go="`12`" pulumi-lang-python="`12`" pulumi-lang-yaml="`12`" pulumi-lang-java="`12`" pulumi-lang-hcl="`12`"&gt;`12`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`24`" pulumi-lang-dotnet="`24`" pulumi-lang-go="`24`" pulumi-lang-python="`24`" pulumi-lang-yaml="`24`" pulumi-lang-java="`24`" pulumi-lang-hcl="`24`"&gt;`24`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`36`" pulumi-lang-dotnet="`36`" pulumi-lang-go="`36`" pulumi-lang-python="`36`" pulumi-lang-yaml="`36`" pulumi-lang-java="`36`" pulumi-lang-hcl="`36`"&gt;`36`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`60`" pulumi-lang-dotnet="`60`" pulumi-lang-go="`60`" pulumi-lang-python="`60`" pulumi-lang-yaml="`60`" pulumi-lang-java="`60`" pulumi-lang-hcl="`60`"&gt;`60`&lt;/span&gt; and &lt;span pulumi-lang-nodejs="`84`" pulumi-lang-dotnet="`84`" pulumi-lang-go="`84`" pulumi-lang-python="`84`" pulumi-lang-yaml="`84`" pulumi-lang-java="`84`" pulumi-lang-hcl="`84`"&gt;`84`&lt;/span&gt;, up to the longest period the organization's plan allows. PostHog checks the value when it's set, so a period it rejects fails the apply. Only organization admins can change it, and Terraform only sends it when it differs from PostHog's value. **A shorter period permanently deletes older events** at PostHog's next monthly cleanup, and they can't be restored. Queries may stop returning those events as soon as the period is set. The plan warns when it may shorten it, and an apply stops if the period changed in PostHog after its plan was made. Removing the attribute leaves the period as it is. To return the project to the organization's period, clear it in PostHog's project settings.
+        /// </summary>
+        [Input("eventsRetentionMonths")]
+        public Input<double>? EventsRetentionMonths { get; set; }
 
         /// <summary>
         /// Whether heatmaps are enabled for web (the PostHog toolbar heatmap feature).
@@ -241,6 +331,12 @@ namespace Pulumi.Posthog
         }
 
         /// <summary>
+        /// Controls whether session replay records the headers and bodies of captured network requests. Only takes effect when &lt;span pulumi-lang-nodejs="`capturePerformanceOptIn`" pulumi-lang-dotnet="`CapturePerformanceOptIn`" pulumi-lang-go="`capturePerformanceOptIn`" pulumi-lang-python="`capture_performance_opt_in`" pulumi-lang-yaml="`capturePerformanceOptIn`" pulumi-lang-java="`capturePerformanceOptIn`" pulumi-lang-hcl="`capture_performance_opt_in`"&gt;`capturePerformanceOptIn`&lt;/span&gt; is &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;. **Security:** recorded headers and bodies can contain sensitive data such as `Authorization` tokens, cookies, and PII from request/response payloads — enable these deliberately and review PostHog's network-capture redaction options in your SDK configuration. PostHog replaces this JSON object wholesale on update, so both &lt;span pulumi-lang-nodejs="`recordHeaders`" pulumi-lang-dotnet="`RecordHeaders`" pulumi-lang-go="`recordHeaders`" pulumi-lang-python="`record_headers`" pulumi-lang-yaml="`recordHeaders`" pulumi-lang-java="`recordHeaders`" pulumi-lang-hcl="`record_headers`"&gt;`recordHeaders`&lt;/span&gt; and &lt;span pulumi-lang-nodejs="`recordBody`" pulumi-lang-dotnet="`RecordBody`" pulumi-lang-go="`recordBody`" pulumi-lang-python="`record_body`" pulumi-lang-yaml="`recordBody`" pulumi-lang-java="`recordBody`" pulumi-lang-hcl="`record_body`"&gt;`recordBody`&lt;/span&gt; must be set when the block is configured; omitting the whole block leaves the current PostHog value untouched.
+        /// </summary>
+        [Input("sessionRecordingNetworkPayloadCaptureConfig")]
+        public Input<Inputs.ProjectSettingsSessionRecordingNetworkPayloadCaptureConfigGetArgs>? SessionRecordingNetworkPayloadCaptureConfig { get; set; }
+
+        /// <summary>
         /// Whether session recording (recording user sessions) is enabled.
         /// </summary>
         [Input("sessionRecordingOptIn")]
@@ -251,6 +347,18 @@ namespace Pulumi.Posthog
         /// </summary>
         [Input("surveysOptIn")]
         public Input<bool>? SurveysOptIn { get; set; }
+
+        /// <summary>
+        /// The **internal and test users** filter list as a JSON array of filter objects — the definition every managed insight and hog function references through &lt;span pulumi-lang-nodejs="`filterTestAccounts`" pulumi-lang-dotnet="`FilterTestAccounts`" pulumi-lang-go="`filterTestAccounts`" pulumi-lang-python="`filter_test_accounts`" pulumi-lang-yaml="`filterTestAccounts`" pulumi-lang-java="`filterTestAccounts`" pulumi-lang-hcl="`filter_test_accounts`"&gt;`filterTestAccounts`&lt;/span&gt;. Managing it here makes that shared definition owned by Terraform, so a UI edit surfaces as drift instead of silently changing what all filtered insights measure. Compared semantically, so key ordering and whitespace differences from the PostHog API do not produce a diff. A filter object may reference a cohort (`{"key":"id","type":"cohort","value":&lt;cohort_id&gt;,"operator":"in"}`); PostHog injects a read-only &lt;span pulumi-lang-nodejs="`cohortName`" pulumi-lang-dotnet="`CohortName`" pulumi-lang-go="`cohortName`" pulumi-lang-python="`cohort_name`" pulumi-lang-yaml="`cohortName`" pulumi-lang-java="`cohortName`" pulumi-lang-hcl="`cohort_name`"&gt;`cohortName`&lt;/span&gt; into such objects, which this provider strips from state so the filter round-trips without a perpetual diff.
+        /// </summary>
+        [Input("testAccountFilters")]
+        public Input<string>? TestAccountFilters { get; set; }
+
+        /// <summary>
+        /// Whether the **internal and test users** filters (&lt;span pulumi-lang-nodejs="`testAccountFilters`" pulumi-lang-dotnet="`TestAccountFilters`" pulumi-lang-go="`testAccountFilters`" pulumi-lang-python="`test_account_filters`" pulumi-lang-yaml="`testAccountFilters`" pulumi-lang-java="`testAccountFilters`" pulumi-lang-hcl="`test_account_filters`"&gt;`testAccountFilters`&lt;/span&gt;) are applied by default across the project. PostHog may report this as null until it is first set.
+        /// </summary>
+        [Input("testAccountFiltersDefaultChecked")]
+        public Input<bool>? TestAccountFiltersDefaultChecked { get; set; }
 
         public ProjectSettingsState()
         {

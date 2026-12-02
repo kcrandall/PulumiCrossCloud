@@ -170,6 +170,9 @@ public sealed class AwsFargateOptions : IComputeProviderOptions
     /// </summary>
     public Input<string>? Kubeconfig { get; init; }
 
+    /// <summary>AWS CLI credentials for the generated EKS kubeconfig.</summary>
+    public AwsEksExecAuthOptions? EksExecAuth { get; init; }
+
     /// <summary>
     /// Gets tags applied to AWS resources created for the Fargate workload.
     /// </summary>

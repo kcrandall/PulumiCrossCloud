@@ -19,19 +19,19 @@ namespace Pulumi.Sentry
         public Output<ImmutableDictionary<string, string>> Dsn { get; private set; } = null!;
 
         /// <summary>
-        /// Security header endpoint for features like CSP and Expect-CT reports.
+        /// Security header endpoint for features like CSP and Expect-CT reports. **Deprecated** Use `dsn["csp"]` instead.
         /// </summary>
         [Output("dsnCsp")]
         public Output<string> DsnCsp { get; private set; } = null!;
 
         /// <summary>
-        /// The DSN tells the SDK where to send the events to.
+        /// The DSN tells the SDK where to send the events to. **Deprecated** Use `dsn["public"]` instead.
         /// </summary>
         [Output("dsnPublic")]
         public Output<string> DsnPublic { get; private set; } = null!;
 
         /// <summary>
-        /// Deprecated DSN includes a secret which is no longer required by newer SDK versions. If you are unsure which to use, follow installation instructions for your language.
+        /// Deprecated DSN includes a secret which is no longer required by newer SDK versions. If you are unsure which to use, follow installation instructions for your language. **Deprecated** Use `dsn["secret"] instead.
         /// </summary>
         [Output("dsnSecret")]
         public Output<string> DsnSecret { get; private set; } = null!;
@@ -73,13 +73,13 @@ namespace Pulumi.Sentry
         public Output<string> Public { get; private set; } = null!;
 
         /// <summary>
-        /// Number of events that can be reported within the rate limit window.
+        /// Number of events that can be reported within the rate limit window. Requires a Sentry plan that supports per-key rate limits.
         /// </summary>
         [Output("rateLimitCount")]
         public Output<double> RateLimitCount { get; private set; } = null!;
 
         /// <summary>
-        /// Length of time in seconds that will be considered when checking the rate limit.
+        /// Length of time in seconds that will be considered when checking the rate limit. Requires a Sentry plan that supports per-key rate limits.
         /// </summary>
         [Output("rateLimitWindow")]
         public Output<double> RateLimitWindow { get; private set; } = null!;
@@ -167,13 +167,13 @@ namespace Pulumi.Sentry
         public Input<string> Project { get; set; } = null!;
 
         /// <summary>
-        /// Number of events that can be reported within the rate limit window.
+        /// Number of events that can be reported within the rate limit window. Requires a Sentry plan that supports per-key rate limits.
         /// </summary>
         [Input("rateLimitCount")]
         public Input<double>? RateLimitCount { get; set; }
 
         /// <summary>
-        /// Length of time in seconds that will be considered when checking the rate limit.
+        /// Length of time in seconds that will be considered when checking the rate limit. Requires a Sentry plan that supports per-key rate limits.
         /// </summary>
         [Input("rateLimitWindow")]
         public Input<double>? RateLimitWindow { get; set; }
@@ -203,13 +203,13 @@ namespace Pulumi.Sentry
         }
 
         /// <summary>
-        /// Security header endpoint for features like CSP and Expect-CT reports.
+        /// Security header endpoint for features like CSP and Expect-CT reports. **Deprecated** Use `dsn["csp"]` instead.
         /// </summary>
         [Input("dsnCsp")]
         public Input<string>? DsnCsp { get; set; }
 
         /// <summary>
-        /// The DSN tells the SDK where to send the events to.
+        /// The DSN tells the SDK where to send the events to. **Deprecated** Use `dsn["public"]` instead.
         /// </summary>
         [Input("dsnPublic")]
         public Input<string>? DsnPublic { get; set; }
@@ -218,7 +218,7 @@ namespace Pulumi.Sentry
         private Input<string>? _dsnSecret;
 
         /// <summary>
-        /// Deprecated DSN includes a secret which is no longer required by newer SDK versions. If you are unsure which to use, follow installation instructions for your language.
+        /// Deprecated DSN includes a secret which is no longer required by newer SDK versions. If you are unsure which to use, follow installation instructions for your language. **Deprecated** Use `dsn["secret"] instead.
         /// </summary>
         [Obsolete(@"Deprecated")]
         public Input<string>? DsnSecret
@@ -268,13 +268,13 @@ namespace Pulumi.Sentry
         public Input<string>? Public { get; set; }
 
         /// <summary>
-        /// Number of events that can be reported within the rate limit window.
+        /// Number of events that can be reported within the rate limit window. Requires a Sentry plan that supports per-key rate limits.
         /// </summary>
         [Input("rateLimitCount")]
         public Input<double>? RateLimitCount { get; set; }
 
         /// <summary>
-        /// Length of time in seconds that will be considered when checking the rate limit.
+        /// Length of time in seconds that will be considered when checking the rate limit. Requires a Sentry plan that supports per-key rate limits.
         /// </summary>
         [Input("rateLimitWindow")]
         public Input<double>? RateLimitWindow { get; set; }

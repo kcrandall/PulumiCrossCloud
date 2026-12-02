@@ -13,14 +13,14 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionPortResult
     {
-        public readonly double Port;
-        public readonly string Protocol;
+        public readonly double? Port;
+        public readonly string? Protocol;
 
         [OutputConstructor]
         private GetServiceDefinitionPortResult(
-            double port,
+            double? port,
 
-            string protocol)
+            string? protocol)
         {
             Port = port;
             Protocol = protocol;

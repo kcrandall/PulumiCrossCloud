@@ -13,10 +13,10 @@ namespace Pulumi.Posthog
     public partial class HogFunction : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Description of the Hog function.
+        /// Description of the Hog function. When omitted, the function keeps the description it has in PostHog; a new function created from a template gets the template's. Set it to an empty string to clear it. To clear a template's description, first create the function without &lt;span pulumi-lang-nodejs="`description`" pulumi-lang-dotnet="`Description`" pulumi-lang-go="`description`" pulumi-lang-python="`description`" pulumi-lang-yaml="`description`" pulumi-lang-java="`description`" pulumi-lang-hcl="`description`"&gt;`description`&lt;/span&gt;: creating it with an empty string fails, because PostHog fills in the template's.
         /// </summary>
         [Output("description")]
-        public Output<string?> Description { get; private set; } = null!;
+        public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
         /// Whether the Hog function is enabled. Defaults to true.
@@ -153,7 +153,7 @@ namespace Pulumi.Posthog
     public sealed class HogFunctionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Description of the Hog function.
+        /// Description of the Hog function. When omitted, the function keeps the description it has in PostHog; a new function created from a template gets the template's. Set it to an empty string to clear it. To clear a template's description, first create the function without &lt;span pulumi-lang-nodejs="`description`" pulumi-lang-dotnet="`Description`" pulumi-lang-go="`description`" pulumi-lang-python="`description`" pulumi-lang-yaml="`description`" pulumi-lang-java="`description`" pulumi-lang-hcl="`description`"&gt;`description`&lt;/span&gt;: creating it with an empty string fails, because PostHog fills in the template's.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -261,7 +261,7 @@ namespace Pulumi.Posthog
     public sealed class HogFunctionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Description of the Hog function.
+        /// Description of the Hog function. When omitted, the function keeps the description it has in PostHog; a new function created from a template gets the template's. Set it to an empty string to clear it. To clear a template's description, first create the function without &lt;span pulumi-lang-nodejs="`description`" pulumi-lang-dotnet="`Description`" pulumi-lang-go="`description`" pulumi-lang-python="`description`" pulumi-lang-yaml="`description`" pulumi-lang-java="`description`" pulumi-lang-hcl="`description`"&gt;`description`&lt;/span&gt;: creating it with an empty string fails, because PostHog fills in the template's.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }

@@ -15,10 +15,10 @@ namespace Pulumi.Neon
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetBranchRolesResult>("neon:index/getBranchRoles:getBranchRoles", args ?? new GetBranchRolesArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetBranchRolesResult> Invoke(GetBranchRolesInvokeArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetBranchRolesResult>("neon:index/getBranchRoles:getBranchRoles", args ?? new GetBranchRolesInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetBranchRolesResult>("neon:index/getBranchRoles:getBranchRoles", args ?? new GetBranchRolesInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
 
         public static Output<GetBranchRolesResult> Invoke(GetBranchRolesInvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetBranchRolesResult>("neon:index/getBranchRoles:getBranchRoles", args ?? new GetBranchRolesInvokeArgs(), options.WithDefaults());
+            => global::Pulumi.Deployment.Instance.Invoke<GetBranchRolesResult>("neon:index/getBranchRoles:getBranchRoles", args ?? new GetBranchRolesInvokeArgs(), options.WithDefaults(), Utilities.PackageParameterization());
     }
 
 

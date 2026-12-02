@@ -14,6 +14,18 @@ namespace Pulumi.Sentry.Outputs
     public sealed class AlertTriggerCondition
     {
         /// <summary>
+        /// Number of events seen by the workflow exceeds a threshold within an interval.
+        /// </summary>
+        public readonly Outputs.AlertTriggerConditionEventFrequencyCount? EventFrequencyCount;
+        /// <summary>
+        /// Percent change in event count compared to a previous interval.
+        /// </summary>
+        public readonly Outputs.AlertTriggerConditionEventFrequencyPercent? EventFrequencyPercent;
+        /// <summary>
+        /// Number of unique users affected by the workflow exceeds a threshold within an interval.
+        /// </summary>
+        public readonly Outputs.AlertTriggerConditionEventUniqueUserFrequencyCount? EventUniqueUserFrequencyCount;
+        /// <summary>
         /// A new issue is created.
         /// </summary>
         public readonly Outputs.AlertTriggerConditionFirstSeenEvent? FirstSeenEvent;
@@ -22,6 +34,14 @@ namespace Pulumi.Sentry.Outputs
         /// </summary>
         public readonly Outputs.AlertTriggerConditionIssueResolvedTrigger? IssueResolvedTrigger;
         /// <summary>
+        /// Percentage of sessions affected by the workflow exceeds a threshold within an interval.
+        /// </summary>
+        public readonly Outputs.AlertTriggerConditionPercentSessionsCount? PercentSessionsCount;
+        /// <summary>
+        /// Percent change in session-affected percentage compared to a previous interval.
+        /// </summary>
+        public readonly Outputs.AlertTriggerConditionPercentSessionsPercent? PercentSessionsPercent;
+        /// <summary>
         /// An issue escalates.
         /// </summary>
         public readonly Outputs.AlertTriggerConditionReappearedEvent? ReappearedEvent;
@@ -29,21 +49,43 @@ namespace Pulumi.Sentry.Outputs
         /// A resolved issue becomes unresolved.
         /// </summary>
         public readonly Outputs.AlertTriggerConditionRegressionEvent? RegressionEvent;
+        /// <summary>
+        /// Seer runs on an issue and reaches one of the given stages.
+        /// </summary>
+        public readonly Outputs.AlertTriggerConditionSeerActivityTrigger? SeerActivityTrigger;
 
         [OutputConstructor]
         private AlertTriggerCondition(
+            Outputs.AlertTriggerConditionEventFrequencyCount? eventFrequencyCount,
+
+            Outputs.AlertTriggerConditionEventFrequencyPercent? eventFrequencyPercent,
+
+            Outputs.AlertTriggerConditionEventUniqueUserFrequencyCount? eventUniqueUserFrequencyCount,
+
             Outputs.AlertTriggerConditionFirstSeenEvent? firstSeenEvent,
 
             Outputs.AlertTriggerConditionIssueResolvedTrigger? issueResolvedTrigger,
 
+            Outputs.AlertTriggerConditionPercentSessionsCount? percentSessionsCount,
+
+            Outputs.AlertTriggerConditionPercentSessionsPercent? percentSessionsPercent,
+
             Outputs.AlertTriggerConditionReappearedEvent? reappearedEvent,
 
-            Outputs.AlertTriggerConditionRegressionEvent? regressionEvent)
+            Outputs.AlertTriggerConditionRegressionEvent? regressionEvent,
+
+            Outputs.AlertTriggerConditionSeerActivityTrigger? seerActivityTrigger)
         {
+            EventFrequencyCount = eventFrequencyCount;
+            EventFrequencyPercent = eventFrequencyPercent;
+            EventUniqueUserFrequencyCount = eventUniqueUserFrequencyCount;
             FirstSeenEvent = firstSeenEvent;
             IssueResolvedTrigger = issueResolvedTrigger;
+            PercentSessionsCount = percentSessionsCount;
+            PercentSessionsPercent = percentSessionsPercent;
             ReappearedEvent = reappearedEvent;
             RegressionEvent = regressionEvent;
+            SeerActivityTrigger = seerActivityTrigger;
         }
     }
 }

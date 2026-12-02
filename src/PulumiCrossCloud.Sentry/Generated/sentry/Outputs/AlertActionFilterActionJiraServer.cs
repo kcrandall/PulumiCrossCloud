@@ -14,6 +14,14 @@ namespace Pulumi.Sentry.Outputs
     public sealed class AlertActionFilterActionJiraServer
     {
         /// <summary>
+        /// Additional Jira Server fields to set on the created issue, keyed by Jira Server field ID (e.g. &lt;span pulumi-lang-nodejs="`customfield10101`" pulumi-lang-dotnet="`Customfield10101`" pulumi-lang-go="`customfield10101`" pulumi-lang-python="`customfield_10101`" pulumi-lang-yaml="`customfield10101`" pulumi-lang-java="`customfield10101`" pulumi-lang-hcl="`customfield_10101`"&gt;`customfield10101`&lt;/span&gt;). Use this for custom fields and any built-in field not exposed above. Sentry's API converts camelCase keys to&lt;span pulumi-lang-nodejs=" snakeCase " pulumi-lang-dotnet=" SnakeCase " pulumi-lang-go=" snakeCase " pulumi-lang-python=" snake_case " pulumi-lang-yaml=" snakeCase " pulumi-lang-java=" snakeCase " pulumi-lang-hcl=" snake_case "&gt; snakeCase &lt;/span&gt;on write, which corrupts them, so camelCase field IDs must be written all-lowercase: use &lt;span pulumi-lang-nodejs="`fixversions`" pulumi-lang-dotnet="`Fixversions`" pulumi-lang-go="`fixversions`" pulumi-lang-python="`fixversions`" pulumi-lang-yaml="`fixversions`" pulumi-lang-java="`fixversions`" pulumi-lang-hcl="`fixversions`"&gt;`fixversions`&lt;/span&gt;, not `fixVersions`. Jira matches field IDs case-insensitively, so the lowercase spelling resolves to the same field.
+        /// </summary>
+        public readonly ImmutableDictionary<string, string>? AdditionalFields;
+        /// <summary>
+        /// The IDs of the Jira Server components to assign to the issue, used for triage routing. These are component IDs, not names.
+        /// </summary>
+        public readonly ImmutableArray<string> Components;
+        /// <summary>
         /// The ID of the Jira Server integration.
         /// </summary>
         public readonly string IntegrationId;
@@ -22,21 +30,48 @@ namespace Pulumi.Sentry.Outputs
         /// </summary>
         public readonly string IssueType;
         /// <summary>
+        /// A comma-separated list of labels to add to the issue (e.g. `oncall,triage`). Note: unlike the &lt;span pulumi-lang-nodejs="`github`" pulumi-lang-dotnet="`Github`" pulumi-lang-go="`github`" pulumi-lang-python="`github`" pulumi-lang-yaml="`github`" pulumi-lang-java="`github`" pulumi-lang-hcl="`github`"&gt;`github`&lt;/span&gt; action's &lt;span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`"&gt;`labels`&lt;/span&gt;, Jira Server expects a single comma-separated string rather than a list.
+        /// </summary>
+        public readonly string? Labels;
+        /// <summary>
+        /// The ID of the priority to set on the issue. This is a priority ID, not a name.
+        /// </summary>
+        public readonly string? Priority;
+        /// <summary>
         /// The ID of the Jira project.
         /// </summary>
         public readonly string Project;
+        /// <summary>
+        /// The Jira Server username of the user to set as the reporter of the issue. Useful for attributing automated tickets to a service account.
+        /// </summary>
+        public readonly string? Reporter;
 
         [OutputConstructor]
         private AlertActionFilterActionJiraServer(
+            ImmutableDictionary<string, string>? additionalFields,
+
+            ImmutableArray<string> components,
+
             string integrationId,
 
             string issueType,
 
-            string project)
+            string? labels,
+
+            string? priority,
+
+            string project,
+
+            string? reporter)
         {
+            AdditionalFields = additionalFields;
+            Components = components;
             IntegrationId = integrationId;
             IssueType = issueType;
+            Labels = labels;
+            Priority = priority;
             Project = project;
+            Reporter = reporter;
         }
     }
 }

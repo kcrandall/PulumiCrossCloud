@@ -61,7 +61,7 @@ namespace Pulumi.Sentry.Inputs
         public Input<Inputs.AlertActionFilterActionPagerdutyArgs>? Pagerduty { get; set; }
 
         /// <summary>
-        /// Send a notification to all legacy integrations (plugins).
+        /// Send a notification to all legacy integrations (plugins). **Deprecated** Action type plugin is deprecated and cannot be created.
         /// </summary>
         [Input("plugin")]
         public Input<Inputs.AlertActionFilterActionPluginArgs>? Plugin { get; set; }

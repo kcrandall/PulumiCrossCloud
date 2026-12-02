@@ -14,6 +14,9 @@
     <Project Path="providers/PulumiCrossCloud.Plugin.PostHog/PulumiCrossCloud.Plugin.PostHog.csproj" />
   </Folder>
   <Folder Name="/samples/">
+    <Project Path="samples/PulumiCrossCloud.Samples.BetterStack/PulumiCrossCloud.Samples.BetterStack.csproj" />
+    <Project Path="samples/PulumiCrossCloud.Samples.BetterStackKafka/PulumiCrossCloud.Samples.BetterStackKafka.csproj" />
+    <Project Path="samples/PulumiCrossCloud.Samples.BetterStackKubernetes/PulumiCrossCloud.Samples.BetterStackKubernetes.csproj" />
     <Project Path="samples/PulumiCrossCloud.Samples.Aws/PulumiCrossCloud.Samples.Aws.csproj" />
     <Project Path="samples/PulumiCrossCloud.Samples.Azure/PulumiCrossCloud.Samples.Azure.csproj" />
     <Project Path="samples/PulumiCrossCloud.Samples.Gcp/PulumiCrossCloud.Samples.Gcp.csproj" />
@@ -24,6 +27,7 @@
     <Project Path="src/PulumiCrossCloud.Aws/PulumiCrossCloud.Aws.csproj" />
     <Project Path="src/PulumiCrossCloud.Azure/PulumiCrossCloud.Azure.csproj" />
     <Project Path="src/PulumiCrossCloud.Aiven/PulumiCrossCloud.Aiven.csproj" />
+    <Project Path="src/PulumiCrossCloud.BetterStack/PulumiCrossCloud.BetterStack.csproj" />
     <Project Path="src/PulumiCrossCloud.Bird/PulumiCrossCloud.Bird.csproj" />
     <Project Path="src/PulumiCrossCloud.Cloudflare/PulumiCrossCloud.Cloudflare.csproj" />
     <Project Path="src/PulumiCrossCloud.Core/PulumiCrossCloud.Core.csproj" />

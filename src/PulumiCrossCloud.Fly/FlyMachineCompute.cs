@@ -11,6 +11,7 @@ public sealed class FlyMachineCompute : ICompute
     private readonly List<IPolicyStatement> _customPolicyStatements = [];
     private readonly List<Func<ICompute, Task>> _onHealthyActions = [];
     private readonly List<Func<ICompute, Task>> _onReadyActions = [];
+    private readonly IContainerImage? _containerImage;
     private readonly string _imageName;
     private readonly string _imageTag;
     private readonly string _orgSlug;
@@ -32,6 +33,7 @@ public sealed class FlyMachineCompute : ICompute
     {
         Name = name;
         ContainerRegistry = containerRegistry;
+        _containerImage = containerImage;
         _imageName =
             imageName
             ?? containerImage?.Name
@@ -208,11 +210,9 @@ public sealed class FlyMachineCompute : ICompute
     }
 
     private Output<string> BuildImageUri() =>
-        ContainerRegistry.RegistryUrlOutput.Apply(registryUrl =>
-            string.IsNullOrWhiteSpace(registryUrl)
-                ? $"{_imageName}:{_imageTag}"
-                : $"{registryUrl.TrimEnd('/')}/{_imageName}:{_imageTag}"
-        );
+        _containerImage?.DeploymentResult is { } pushed
+            ? pushed.Apply(result => result.ImageUrl ?? throw new InvalidOperationException("Pushed image has no URL."))
+            : ContainerRegistry.GetImageRepository(_imageName).Apply(repository => $"{repository}:{_imageTag}");
 
     private static double? ParseMemoryMb(string? memoryLimit)
     {

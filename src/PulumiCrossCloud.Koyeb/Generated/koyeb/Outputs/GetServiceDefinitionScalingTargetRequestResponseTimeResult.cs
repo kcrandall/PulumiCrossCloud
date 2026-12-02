@@ -13,10 +13,10 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionScalingTargetRequestResponseTimeResult
     {
-        public readonly double Value;
+        public readonly double? Value;
 
         [OutputConstructor]
-        private GetServiceDefinitionScalingTargetRequestResponseTimeResult(double value)
+        private GetServiceDefinitionScalingTargetRequestResponseTimeResult(double? value)
         {
             Value = value;
         }

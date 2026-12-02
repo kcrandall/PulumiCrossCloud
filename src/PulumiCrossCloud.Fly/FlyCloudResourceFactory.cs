@@ -1,9 +1,13 @@
+using System.Collections.Immutable;
 using Pulumi;
+using Pulumi.Fly;
 using PulumiCrossCloud.Core;
 
 namespace PulumiCrossCloud.Fly;
 
-public sealed class FlyCloudResourceFactory : CloudResourceFactory
+public sealed class FlyCloudResourceFactory
+    : CloudResourceFactory,
+        IFixedMachineFactory<MachineArgs>
 {
     private readonly string _orgSlug;
     private readonly string _region;
@@ -27,6 +31,50 @@ public sealed class FlyCloudResourceFactory : CloudResourceFactory
             providerArgs.FlyctlPath = flyctlPath;
 
         _flyProvider = new global::Pulumi.Fly.Provider("fly-provider", providerArgs);
+    }
+
+    /// <summary>Creates one Fly Machine in the app and region specified by its native arguments.</summary>
+    public IFixedMachine CreateMachine(
+        string name,
+        MachineArgs args,
+        CustomResourceOptions? options = null
+    )
+    {
+        var resourceOptions = CustomResourceOptions.Merge(
+            new CustomResourceOptions { Provider = _flyProvider },
+            options
+        );
+        return new FixedMachine(name, new Machine(name, args, resourceOptions));
+    }
+
+    private sealed class FixedMachine(string name, Machine machine) : IFixedMachine
+    {
+        public string Name => name;
+        public Output<string> Arn => machine.Id;
+        public CloudProvider Provider => CloudProvider.Fly;
+
+        // Fly assigns public service addresses to the app. The individual machine has a private IP.
+        public Output<ImmutableArray<string>> PublicAddresses { get; } =
+            Output.Create(ImmutableArray<string>.Empty);
+    }
+
+    /// <summary>References an existing FKS cluster by its Fly cluster name.</summary>
+    /// <param name="name">The cluster name accepted by flyctl.</param>
+    /// <param name="kubeconfig">Contents of the file produced by <c>fly ext k8s save-kubeconfig</c>.</param>
+    public IKubernetesCluster ReferenceKubernetesCluster(string name, Input<string> kubeconfig)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentNullException.ThrowIfNull(kubeconfig);
+        return new ExistingKubernetesCluster(name, kubeconfig);
+    }
+
+    private sealed class ExistingKubernetesCluster(string name, Input<string> kubeconfig)
+        : IKubernetesCluster
+    {
+        public string Name => name;
+        public Output<string> Arn { get; } = Output.Create(name);
+        public CloudProvider Provider => CloudProvider.Fly;
+        public Output<string> Kubeconfig { get; } = Output.CreateSecret((Output<string>)kubeconfig);
     }
 
     public override ISecret CreateSecret(

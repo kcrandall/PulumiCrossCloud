@@ -13,20 +13,20 @@ namespace Pulumi.Koyeb.Outputs
     [OutputType]
     public sealed class GetServiceDefinitionEnvResult
     {
-        public readonly string Key;
+        public readonly string? Key;
         public readonly ImmutableArray<string> Scopes;
-        public readonly string Secret;
-        public readonly string Value;
+        public readonly string? Secret;
+        public readonly string? Value;
 
         [OutputConstructor]
         private GetServiceDefinitionEnvResult(
-            string key,
+            string? key,
 
             ImmutableArray<string> scopes,
 
-            string secret,
+            string? secret,
 
-            string value)
+            string? value)
         {
             Key = key;
             Scopes = scopes;

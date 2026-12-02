@@ -9,7 +9,7 @@
     <PackageProjectUrl></PackageProjectUrl>
     <RepositoryUrl>https://github.com/stategraph/terraform-provider-fly</RepositoryUrl>
     <PackageIcon>logo.png</PackageIcon>
-    <Version>0.2.3</Version>
+    <Version>0.2.4</Version>
 
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -47,7 +47,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Pulumi" Version="3.116.1" />
+    <PackageReference Include="Pulumi" Version="3.121.0" />
   </ItemGroup>
 
   <ItemGroup>

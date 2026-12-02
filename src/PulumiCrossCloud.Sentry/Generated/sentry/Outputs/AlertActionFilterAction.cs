@@ -46,7 +46,7 @@ namespace Pulumi.Sentry.Outputs
         /// </summary>
         public readonly Outputs.AlertActionFilterActionPagerduty? Pagerduty;
         /// <summary>
-        /// Send a notification to all legacy integrations (plugins).
+        /// Send a notification to all legacy integrations (plugins). **Deprecated** Action type plugin is deprecated and cannot be created.
         /// </summary>
         public readonly Outputs.AlertActionFilterActionPlugin? Plugin;
         /// <summary>
