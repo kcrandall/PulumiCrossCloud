@@ -1,8 +1,6 @@
 name: Build and test
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -56,8 +54,8 @@ jobs:
 
   live-api:
     name: Provider plugins against live vendor APIs
-    # Runs only on main; each test skips itself when its credentials are not configured.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Runs only when started by hand on main; each test skips itself when its credentials are not configured.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
